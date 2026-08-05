@@ -1,0 +1,64 @@
+﻿{
+    "generated_at":  "2026-07-29T01:01:05",
+    "script":  "scripts/ids-high-risk-web-security-smoke.ps1",
+    "passed":  5,
+    "total":  5,
+    "pass_rate_percent":  100,
+    "results":  [
+                    {
+                        "name":  "csrf_like_state_change_without_bearer",
+                        "risk":  "CSRF",
+                        "expected_outcome":  "Rejected because API state changes require Bearer JWT authorization",
+                        "http_status":  401,
+                        "expected_alert_type":  "",
+                        "alert_delta":  0,
+                        "passed":  true,
+                        "notes":  "Gurita API is bearer-token protected; CSRF is tested as prevention, not IDS payload detection."
+                    },
+                    {
+                        "name":  "ssrf_cloud_metadata_payload",
+                        "risk":  "SSRF",
+                        "expected_outcome":  "Rejected/logged as ssrf_attempt",
+                        "http_status":  200,
+                        "expected_alert_type":  "ssrf_attempt",
+                        "alert_delta":  1,
+                        "passed":  true,
+                        "notes":  "Targets cloud metadata endpoint pattern."
+                    },
+                    {
+                        "name":  "xxe_external_entity_payload",
+                        "risk":  "XXE",
+                        "expected_outcome":  "Rejected/logged as xxe_attempt",
+                        "http_status":  200,
+                        "expected_alert_type":  "xxe_attempt",
+                        "alert_delta":  1,
+                        "passed":  true,
+                        "notes":  "XML external entity payload in JSON field."
+                    },
+                    {
+                        "name":  "template_deserialization_like_payload",
+                        "risk":  "Template injection / unsafe deserialization pattern",
+                        "expected_outcome":  "Rejected/logged as template_injection",
+                        "http_status":  200,
+                        "expected_alert_type":  "template_injection",
+                        "alert_delta":  1,
+                        "passed":  true,
+                        "notes":  "Uses template/prototype-style code execution marker."
+                    },
+                    {
+                        "name":  "double_extension_upload_abuse",
+                        "risk":  "Unsafe file upload",
+                        "expected_outcome":  "Blocked by file validation",
+                        "http_status":  0,
+                        "expected_alert_type":  "file_upload_blocked",
+                        "alert_delta":  0,
+                        "passed":  true,
+                        "notes":  "Validation errors: File type \u0027text/plain\u0027 is not allowed"
+                    }
+                ],
+    "interpretation":  [
+                           "CSRF is evaluated as prevention because Gurita API state changes require Bearer JWT authorization.",
+                           "SSRF, XXE, and template/deserialization-like payloads are IDS detection tests.",
+                           "Unsafe file upload is evaluated through the backend validation service."
+                       ]
+}

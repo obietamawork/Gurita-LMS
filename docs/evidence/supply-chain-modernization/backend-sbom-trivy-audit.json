@@ -1,0 +1,4253 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.72.0"
+  },
+  "ReportID": "019faaa4-a2cd-7ee7-ad7a-aca885437c02",
+  "CreatedAt": "2026-07-28T21:32:24.141980911Z",
+  "ArtifactName": "/workspace/docs/evidence/supply-chain-modernization/backend-cyclonedx.json",
+  "ArtifactType": "cyclonedx",
+  "Results": [
+    {
+      "Target": "composer.lock",
+      "Class": "lang-pkgs",
+      "Type": "composer",
+      "Packages": [
+        {
+          "ID": "aws/aws-crt-php@v1.2.7",
+          "Name": "aws/aws-crt-php",
+          "Identifier": {
+            "PURL": "pkg:composer/aws/aws-crt-php@v1.2.7",
+            "UID": "f7c2eb1adb54ea53",
+            "BOMRef": "pkg:composer/aws/aws-crt-php@v1.2.7"
+          },
+          "Version": "v1.2.7",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "aws/aws-sdk-php@3.389.2",
+          "Name": "aws/aws-sdk-php",
+          "Identifier": {
+            "PURL": "pkg:composer/aws/aws-sdk-php@3.389.2",
+            "UID": "c82c40d9d3df5016",
+            "BOMRef": "pkg:composer/aws/aws-sdk-php@3.389.2"
+          },
+          "Version": "3.389.2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "DependsOn": [
+            "aws/aws-crt-php@v1.2.7",
+            "guzzlehttp/guzzle@7.15.2",
+            "guzzlehttp/promises@2.5.1",
+            "guzzlehttp/psr7@2.13.0",
+            "mtdowling/jmespath.php@2.9.2",
+            "psr/http-message@2.0",
+            "symfony/filesystem@v8.1.0"
+          ]
+        },
+        {
+          "ID": "bacon/bacon-qr-code@v3.1.1",
+          "Name": "bacon/bacon-qr-code",
+          "Identifier": {
+            "PURL": "pkg:composer/bacon/bacon-qr-code@v3.1.1",
+            "UID": "4699bc7b44da1b36",
+            "BOMRef": "pkg:composer/bacon/bacon-qr-code@v3.1.1"
+          },
+          "Version": "v3.1.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "DependsOn": [
+            "dasprid/enum@1.0.7"
+          ]
+        },
+        {
+          "ID": "brick/math@0.18.0",
+          "Name": "brick/math",
+          "Identifier": {
+            "PURL": "pkg:composer/brick/math@0.18.0",
+            "UID": "cc1a801901ad2f06",
+            "BOMRef": "pkg:composer/brick/math@0.18.0"
+          },
+          "Version": "0.18.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "carbonphp/carbon-doctrine-types@3.2.0",
+          "Name": "carbonphp/carbon-doctrine-types",
+          "Identifier": {
+            "PURL": "pkg:composer/carbonphp/carbon-doctrine-types@3.2.0",
+            "UID": "7388493ef7c888b1",
+            "BOMRef": "pkg:composer/carbonphp/carbon-doctrine-types@3.2.0"
+          },
+          "Version": "3.2.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "dasprid/enum@1.0.7",
+          "Name": "dasprid/enum",
+          "Identifier": {
+            "PURL": "pkg:composer/dasprid/enum@1.0.7",
+            "UID": "8d04d53d5a6f4452",
+            "BOMRef": "pkg:composer/dasprid/enum@1.0.7"
+          },
+          "Version": "1.0.7",
+          "Licenses": [
+            "BSD-2-Clause"
+          ]
+        },
+        {
+          "ID": "dflydev/dot-access-data@v3.0.3",
+          "Name": "dflydev/dot-access-data",
+          "Identifier": {
+            "PURL": "pkg:composer/dflydev/dot-access-data@v3.0.3",
+            "UID": "46324eb27c2f1aa0",
+            "BOMRef": "pkg:composer/dflydev/dot-access-data@v3.0.3"
+          },
+          "Version": "v3.0.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "doctrine/inflector@2.1.0",
+          "Name": "doctrine/inflector",
+          "Identifier": {
+            "PURL": "pkg:composer/doctrine/inflector@2.1.0",
+            "UID": "87cadf14bf8bf2f0",
+            "BOMRef": "pkg:composer/doctrine/inflector@2.1.0"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "doctrine/lexer@3.0.1",
+          "Name": "doctrine/lexer",
+          "Identifier": {
+            "PURL": "pkg:composer/doctrine/lexer@3.0.1",
+            "UID": "d3670bb7c13169cb",
+            "BOMRef": "pkg:composer/doctrine/lexer@3.0.1"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "dragonmantank/cron-expression@v3.6.0",
+          "Name": "dragonmantank/cron-expression",
+          "Identifier": {
+            "PURL": "pkg:composer/dragonmantank/cron-expression@v3.6.0",
+            "UID": "80651e8c7e17bdef",
+            "BOMRef": "pkg:composer/dragonmantank/cron-expression@v3.6.0"
+          },
+          "Version": "v3.6.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "egulias/email-validator@4.0.4",
+          "Name": "egulias/email-validator",
+          "Identifier": {
+            "PURL": "pkg:composer/egulias/email-validator@4.0.4",
+            "UID": "f23b4f3a4ad2af0e",
+            "BOMRef": "pkg:composer/egulias/email-validator@4.0.4"
+          },
+          "Version": "4.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "doctrine/lexer@3.0.1",
+            "symfony/polyfill-intl-idn@v1.38.1"
+          ]
+        },
+        {
+          "ID": "fruitcake/php-cors@v1.4.0",
+          "Name": "fruitcake/php-cors",
+          "Identifier": {
+            "PURL": "pkg:composer/fruitcake/php-cors@v1.4.0",
+            "UID": "f2a164a8cdbec18d",
+            "BOMRef": "pkg:composer/fruitcake/php-cors@v1.4.0"
+          },
+          "Version": "v1.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/http-foundation@v8.1.1"
+          ]
+        },
+        {
+          "ID": "graham-campbell/result-type@v1.1.4",
+          "Name": "graham-campbell/result-type",
+          "Identifier": {
+            "PURL": "pkg:composer/graham-campbell/result-type@v1.1.4",
+            "UID": "e9123804bc395616",
+            "BOMRef": "pkg:composer/graham-campbell/result-type@v1.1.4"
+          },
+          "Version": "v1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "phpoption/phpoption@1.9.5"
+          ]
+        },
+        {
+          "ID": "guzzlehttp/guzzle@7.15.2",
+          "Name": "guzzlehttp/guzzle",
+          "Identifier": {
+            "PURL": "pkg:composer/guzzlehttp/guzzle@7.15.2",
+            "UID": "d396889146849b36",
+            "BOMRef": "pkg:composer/guzzlehttp/guzzle@7.15.2"
+          },
+          "Version": "7.15.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "guzzlehttp/promises@2.5.1",
+            "guzzlehttp/psr7@2.13.0",
+            "psr/http-client@1.0.3",
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-php80@v1.37.0"
+          ]
+        },
+        {
+          "ID": "guzzlehttp/promises@2.5.1",
+          "Name": "guzzlehttp/promises",
+          "Identifier": {
+            "PURL": "pkg:composer/guzzlehttp/promises@2.5.1",
+            "UID": "eeef9fa57c25d19f",
+            "BOMRef": "pkg:composer/guzzlehttp/promises@2.5.1"
+          },
+          "Version": "2.5.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "guzzlehttp/psr7@2.13.0",
+          "Name": "guzzlehttp/psr7",
+          "Identifier": {
+            "PURL": "pkg:composer/guzzlehttp/psr7@2.13.0",
+            "UID": "9fc69b2f199af9d",
+            "BOMRef": "pkg:composer/guzzlehttp/psr7@2.13.0"
+          },
+          "Version": "2.13.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/http-factory@1.1.0",
+            "psr/http-message@2.0",
+            "ralouphie/getallheaders@3.0.3",
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-php80@v1.37.0"
+          ]
+        },
+        {
+          "ID": "guzzlehttp/uri-template@v1.0.10",
+          "Name": "guzzlehttp/uri-template",
+          "Identifier": {
+            "PURL": "pkg:composer/guzzlehttp/uri-template@v1.0.10",
+            "UID": "b4aa1ad39c555f8e",
+            "BOMRef": "pkg:composer/guzzlehttp/uri-template@v1.0.10"
+          },
+          "Version": "v1.0.10",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-php80@v1.37.0"
+          ]
+        },
+        {
+          "ID": "intervention/gif@5.0.1",
+          "Name": "intervention/gif",
+          "Identifier": {
+            "PURL": "pkg:composer/intervention/gif@5.0.1",
+            "UID": "2edae08ab2c9897",
+            "BOMRef": "pkg:composer/intervention/gif@5.0.1"
+          },
+          "Version": "5.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "intervention/image@4.2.0",
+          "Name": "intervention/image",
+          "Identifier": {
+            "PURL": "pkg:composer/intervention/image@4.2.0",
+            "UID": "1bb19d47ab26bcf6",
+            "BOMRef": "pkg:composer/intervention/image@4.2.0"
+          },
+          "Version": "4.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "intervention/gif@5.0.1"
+          ]
+        },
+        {
+          "ID": "laravel/framework@v13.23.0",
+          "Name": "laravel/framework",
+          "Identifier": {
+            "PURL": "pkg:composer/laravel/framework@v13.23.0",
+            "UID": "cdaf3c7f437e971d",
+            "BOMRef": "pkg:composer/laravel/framework@v13.23.0"
+          },
+          "Version": "v13.23.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "brick/math@0.18.0",
+            "doctrine/inflector@2.1.0",
+            "dragonmantank/cron-expression@v3.6.0",
+            "egulias/email-validator@4.0.4",
+            "fruitcake/php-cors@v1.4.0",
+            "guzzlehttp/guzzle@7.15.2",
+            "guzzlehttp/promises@2.5.1",
+            "guzzlehttp/uri-template@v1.0.10",
+            "laravel/prompts@v0.3.21",
+            "laravel/serializable-closure@v2.0.15",
+            "league/commonmark@2.8.3",
+            "league/flysystem-local@3.31.0",
+            "league/flysystem@3.35.2",
+            "league/uri@7.8.1",
+            "monolog/monolog@3.10.0",
+            "nesbot/carbon@3.13.1",
+            "nunomaduro/termwind@v2.4.0",
+            "psr/container@2.0.2",
+            "psr/log@3.0.2",
+            "psr/simple-cache@3.0.0",
+            "ramsey/uuid@4.9.3",
+            "symfony/console@v8.1.1",
+            "symfony/error-handler@v8.1.0",
+            "symfony/finder@v8.1.1",
+            "symfony/http-foundation@v8.1.1",
+            "symfony/http-kernel@v8.1.1",
+            "symfony/mailer@v8.1.1",
+            "symfony/mime@v8.1.0",
+            "symfony/polyfill-php84@v1.38.1",
+            "symfony/polyfill-php85@v1.41.0",
+            "symfony/polyfill-php86@v1.41.0",
+            "symfony/process@v8.1.0",
+            "symfony/routing@v8.1.0",
+            "symfony/uid@v8.1.0",
+            "symfony/var-dumper@v8.1.1",
+            "tijsverkoyen/css-to-inline-styles@v2.4.0",
+            "vlucas/phpdotenv@v5.6.4",
+            "voku/portable-ascii@2.1.1"
+          ]
+        },
+        {
+          "ID": "laravel/prompts@v0.3.21",
+          "Name": "laravel/prompts",
+          "Identifier": {
+            "PURL": "pkg:composer/laravel/prompts@v0.3.21",
+            "UID": "386ca45905690a1e",
+            "BOMRef": "pkg:composer/laravel/prompts@v0.3.21"
+          },
+          "Version": "v0.3.21",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/console@v8.1.1"
+          ]
+        },
+        {
+          "ID": "laravel/sanctum@v4.3.3",
+          "Name": "laravel/sanctum",
+          "Identifier": {
+            "PURL": "pkg:composer/laravel/sanctum@v4.3.3",
+            "UID": "bb865dfd3134e364",
+            "BOMRef": "pkg:composer/laravel/sanctum@v4.3.3"
+          },
+          "Version": "v4.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/console@v8.1.1"
+          ]
+        },
+        {
+          "ID": "laravel/serializable-closure@v2.0.15",
+          "Name": "laravel/serializable-closure",
+          "Identifier": {
+            "PURL": "pkg:composer/laravel/serializable-closure@v2.0.15",
+            "UID": "817928314f3aec07",
+            "BOMRef": "pkg:composer/laravel/serializable-closure@v2.0.15"
+          },
+          "Version": "v2.0.15",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "laravel/tinker@v3.0.2",
+          "Name": "laravel/tinker",
+          "Identifier": {
+            "PURL": "pkg:composer/laravel/tinker@v3.0.2",
+            "UID": "394ca985d11dae8b",
+            "BOMRef": "pkg:composer/laravel/tinker@v3.0.2"
+          },
+          "Version": "v3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psy/psysh@v0.12.24",
+            "symfony/var-dumper@v8.1.1"
+          ]
+        },
+        {
+          "ID": "lcobucci/jwt@5.6.0",
+          "Name": "lcobucci/jwt",
+          "Identifier": {
+            "PURL": "pkg:composer/lcobucci/jwt@5.6.0",
+            "UID": "b8fd8bfae5e86ad1",
+            "BOMRef": "pkg:composer/lcobucci/jwt@5.6.0"
+          },
+          "Version": "5.6.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "psr/clock@1.0.0"
+          ]
+        },
+        {
+          "ID": "league/commonmark@2.8.3",
+          "Name": "league/commonmark",
+          "Identifier": {
+            "PURL": "pkg:composer/league/commonmark@2.8.3",
+            "UID": "1a18382f96066759",
+            "BOMRef": "pkg:composer/league/commonmark@2.8.3"
+          },
+          "Version": "2.8.3",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "league/config@v1.2.0",
+            "psr/event-dispatcher@1.0.0",
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-php80@v1.37.0"
+          ]
+        },
+        {
+          "ID": "league/config@v1.2.0",
+          "Name": "league/config",
+          "Identifier": {
+            "PURL": "pkg:composer/league/config@v1.2.0",
+            "UID": "73cfe2a4cf33ab8e",
+            "BOMRef": "pkg:composer/league/config@v1.2.0"
+          },
+          "Version": "v1.2.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "dflydev/dot-access-data@v3.0.3",
+            "nette/schema@v1.3.5"
+          ]
+        },
+        {
+          "ID": "league/flysystem@3.35.2",
+          "Name": "league/flysystem",
+          "Identifier": {
+            "PURL": "pkg:composer/league/flysystem@3.35.2",
+            "UID": "828fbdb7900d065c",
+            "BOMRef": "pkg:composer/league/flysystem@3.35.2"
+          },
+          "Version": "3.35.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "league/flysystem-local@3.31.0",
+            "league/mime-type-detection@1.17.0"
+          ]
+        },
+        {
+          "ID": "league/flysystem-aws-s3-v3@3.35.2",
+          "Name": "league/flysystem-aws-s3-v3",
+          "Identifier": {
+            "PURL": "pkg:composer/league/flysystem-aws-s3-v3@3.35.2",
+            "UID": "5c5e1b525ec439bd",
+            "BOMRef": "pkg:composer/league/flysystem-aws-s3-v3@3.35.2"
+          },
+          "Version": "3.35.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "aws/aws-sdk-php@3.389.2",
+            "league/flysystem@3.35.2",
+            "league/mime-type-detection@1.17.0"
+          ]
+        },
+        {
+          "ID": "league/flysystem-local@3.31.0",
+          "Name": "league/flysystem-local",
+          "Identifier": {
+            "PURL": "pkg:composer/league/flysystem-local@3.31.0",
+            "UID": "7bfb6ccb59fd98e",
+            "BOMRef": "pkg:composer/league/flysystem-local@3.31.0"
+          },
+          "Version": "3.31.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "league/flysystem@3.35.2",
+            "league/mime-type-detection@1.17.0"
+          ]
+        },
+        {
+          "ID": "league/mime-type-detection@1.17.0",
+          "Name": "league/mime-type-detection",
+          "Identifier": {
+            "PURL": "pkg:composer/league/mime-type-detection@1.17.0",
+            "UID": "be61dd902075064",
+            "BOMRef": "pkg:composer/league/mime-type-detection@1.17.0"
+          },
+          "Version": "1.17.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "league/uri@7.8.1",
+          "Name": "league/uri",
+          "Identifier": {
+            "PURL": "pkg:composer/league/uri@7.8.1",
+            "UID": "e501706405057fd3",
+            "BOMRef": "pkg:composer/league/uri@7.8.1"
+          },
+          "Version": "7.8.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "league/uri-interfaces@7.8.1",
+            "psr/http-factory@1.1.0"
+          ]
+        },
+        {
+          "ID": "league/uri-interfaces@7.8.1",
+          "Name": "league/uri-interfaces",
+          "Identifier": {
+            "PURL": "pkg:composer/league/uri-interfaces@7.8.1",
+            "UID": "af7c26250712ad6d",
+            "BOMRef": "pkg:composer/league/uri-interfaces@7.8.1"
+          },
+          "Version": "7.8.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/http-message@2.0"
+          ]
+        },
+        {
+          "ID": "monolog/monolog@3.10.0",
+          "Name": "monolog/monolog",
+          "Identifier": {
+            "PURL": "pkg:composer/monolog/monolog@3.10.0",
+            "UID": "57bdcc0db22f8f78",
+            "BOMRef": "pkg:composer/monolog/monolog@3.10.0"
+          },
+          "Version": "3.10.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/log@3.0.2"
+          ]
+        },
+        {
+          "ID": "mtdowling/jmespath.php@2.9.2",
+          "Name": "mtdowling/jmespath.php",
+          "Identifier": {
+            "PURL": "pkg:composer/mtdowling/jmespath.php@2.9.2",
+            "UID": "327816b16af56452",
+            "BOMRef": "pkg:composer/mtdowling/jmespath.php@2.9.2"
+          },
+          "Version": "2.9.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "nesbot/carbon@3.13.1",
+          "Name": "nesbot/carbon",
+          "Identifier": {
+            "PURL": "pkg:composer/nesbot/carbon@3.13.1",
+            "UID": "aa9c7ddc00c15324",
+            "BOMRef": "pkg:composer/nesbot/carbon@3.13.1"
+          },
+          "Version": "3.13.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "carbonphp/carbon-doctrine-types@3.2.0",
+            "psr/clock@1.0.0",
+            "symfony/clock@v8.1.0",
+            "symfony/polyfill-mbstring@v1.38.2",
+            "symfony/translation@v8.1.1"
+          ]
+        },
+        {
+          "ID": "nette/schema@v1.3.5",
+          "Name": "nette/schema",
+          "Identifier": {
+            "PURL": "pkg:composer/nette/schema@v1.3.5",
+            "UID": "cfc7e462310ec52f",
+            "BOMRef": "pkg:composer/nette/schema@v1.3.5"
+          },
+          "Version": "v1.3.5",
+          "Licenses": [
+            "BSD-3-Clause",
+            "GPL-2.0-only",
+            "GPL-3.0-only"
+          ],
+          "DependsOn": [
+            "nette/utils@v4.1.5"
+          ]
+        },
+        {
+          "ID": "nette/utils@v4.1.5",
+          "Name": "nette/utils",
+          "Identifier": {
+            "PURL": "pkg:composer/nette/utils@v4.1.5",
+            "UID": "2265483f0994da44",
+            "BOMRef": "pkg:composer/nette/utils@v4.1.5"
+          },
+          "Version": "v4.1.5",
+          "Licenses": [
+            "BSD-3-Clause",
+            "GPL-2.0-only",
+            "GPL-3.0-only"
+          ]
+        },
+        {
+          "ID": "nikic/php-parser@v5.8.0",
+          "Name": "nikic/php-parser",
+          "Identifier": {
+            "PURL": "pkg:composer/nikic/php-parser@v5.8.0",
+            "UID": "6a4483dfed448829",
+            "BOMRef": "pkg:composer/nikic/php-parser@v5.8.0"
+          },
+          "Version": "v5.8.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ]
+        },
+        {
+          "ID": "nunomaduro/termwind@v2.4.0",
+          "Name": "nunomaduro/termwind",
+          "Identifier": {
+            "PURL": "pkg:composer/nunomaduro/termwind@v2.4.0",
+            "UID": "5f754be5c55f01f4",
+            "BOMRef": "pkg:composer/nunomaduro/termwind@v2.4.0"
+          },
+          "Version": "v2.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/console@v8.1.1"
+          ]
+        },
+        {
+          "ID": "paragonie/constant_time_encoding@v3.1.3",
+          "Name": "paragonie/constant_time_encoding",
+          "Identifier": {
+            "PURL": "pkg:composer/paragonie/constant_time_encoding@v3.1.3",
+            "UID": "335e24f96c327198",
+            "BOMRef": "pkg:composer/paragonie/constant_time_encoding@v3.1.3"
+          },
+          "Version": "v3.1.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "phpoption/phpoption@1.9.5",
+          "Name": "phpoption/phpoption",
+          "Identifier": {
+            "PURL": "pkg:composer/phpoption/phpoption@1.9.5",
+            "UID": "568e724d214ab190",
+            "BOMRef": "pkg:composer/phpoption/phpoption@1.9.5"
+          },
+          "Version": "1.9.5",
+          "Licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "ID": "pragmarx/google2fa@v8.0.3",
+          "Name": "pragmarx/google2fa",
+          "Identifier": {
+            "PURL": "pkg:composer/pragmarx/google2fa@v8.0.3",
+            "UID": "66d8915f1cb97475",
+            "BOMRef": "pkg:composer/pragmarx/google2fa@v8.0.3"
+          },
+          "Version": "v8.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "paragonie/constant_time_encoding@v3.1.3"
+          ]
+        },
+        {
+          "ID": "pragmarx/google2fa-laravel@v3.0.1",
+          "Name": "pragmarx/google2fa-laravel",
+          "Identifier": {
+            "PURL": "pkg:composer/pragmarx/google2fa-laravel@v3.0.1",
+            "UID": "458dc106f6d91b2b",
+            "BOMRef": "pkg:composer/pragmarx/google2fa-laravel@v3.0.1"
+          },
+          "Version": "v3.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "laravel/framework@v13.23.0",
+            "pragmarx/google2fa-qrcode@v3.0.1"
+          ]
+        },
+        {
+          "ID": "pragmarx/google2fa-qrcode@v3.0.1",
+          "Name": "pragmarx/google2fa-qrcode",
+          "Identifier": {
+            "PURL": "pkg:composer/pragmarx/google2fa-qrcode@v3.0.1",
+            "UID": "3137917a91338a3e",
+            "BOMRef": "pkg:composer/pragmarx/google2fa-qrcode@v3.0.1"
+          },
+          "Version": "v3.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "pragmarx/google2fa@v8.0.3"
+          ]
+        },
+        {
+          "ID": "predis/predis@v3.5.1",
+          "Name": "predis/predis",
+          "Identifier": {
+            "PURL": "pkg:composer/predis/predis@v3.5.1",
+            "UID": "bec1099391fffac1",
+            "BOMRef": "pkg:composer/predis/predis@v3.5.1"
+          },
+          "Version": "v3.5.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/http-message@2.0"
+          ]
+        },
+        {
+          "ID": "psr/clock@1.0.0",
+          "Name": "psr/clock",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/clock@1.0.0",
+            "UID": "b903a9d660c96cd7",
+            "BOMRef": "pkg:composer/psr/clock@1.0.0"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psr/container@2.0.2",
+          "Name": "psr/container",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/container@2.0.2",
+            "UID": "1361d5c2e4f312fe",
+            "BOMRef": "pkg:composer/psr/container@2.0.2"
+          },
+          "Version": "2.0.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psr/event-dispatcher@1.0.0",
+          "Name": "psr/event-dispatcher",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/event-dispatcher@1.0.0",
+            "UID": "48b6e48401651637",
+            "BOMRef": "pkg:composer/psr/event-dispatcher@1.0.0"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psr/http-client@1.0.3",
+          "Name": "psr/http-client",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/http-client@1.0.3",
+            "UID": "e33c78bd0595dff2",
+            "BOMRef": "pkg:composer/psr/http-client@1.0.3"
+          },
+          "Version": "1.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/http-message@2.0"
+          ]
+        },
+        {
+          "ID": "psr/http-factory@1.1.0",
+          "Name": "psr/http-factory",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/http-factory@1.1.0",
+            "UID": "15e07825a74a82db",
+            "BOMRef": "pkg:composer/psr/http-factory@1.1.0"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/http-message@2.0"
+          ]
+        },
+        {
+          "ID": "psr/http-message@2.0",
+          "Name": "psr/http-message",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/http-message@2.0",
+            "UID": "b04323070411f362",
+            "BOMRef": "pkg:composer/psr/http-message@2.0"
+          },
+          "Version": "2.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psr/log@3.0.2",
+          "Name": "psr/log",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/log@3.0.2",
+            "UID": "263c4c92a5761379",
+            "BOMRef": "pkg:composer/psr/log@3.0.2"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psr/simple-cache@3.0.0",
+          "Name": "psr/simple-cache",
+          "Identifier": {
+            "PURL": "pkg:composer/psr/simple-cache@3.0.0",
+            "UID": "7d94cd2b14e55c8f",
+            "BOMRef": "pkg:composer/psr/simple-cache@3.0.0"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "psy/psysh@v0.12.24",
+          "Name": "psy/psysh",
+          "Identifier": {
+            "PURL": "pkg:composer/psy/psysh@v0.12.24",
+            "UID": "1ed41b5146b9f867",
+            "BOMRef": "pkg:composer/psy/psysh@v0.12.24"
+          },
+          "Version": "v0.12.24",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "nikic/php-parser@v5.8.0",
+            "symfony/console@v8.1.1",
+            "symfony/var-dumper@v8.1.1"
+          ]
+        },
+        {
+          "ID": "ralouphie/getallheaders@3.0.3",
+          "Name": "ralouphie/getallheaders",
+          "Identifier": {
+            "PURL": "pkg:composer/ralouphie/getallheaders@3.0.3",
+            "UID": "ef0155116ad7219d",
+            "BOMRef": "pkg:composer/ralouphie/getallheaders@3.0.3"
+          },
+          "Version": "3.0.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "ramsey/collection@2.1.1",
+          "Name": "ramsey/collection",
+          "Identifier": {
+            "PURL": "pkg:composer/ramsey/collection@2.1.1",
+            "UID": "d5ba0447c8bec323",
+            "BOMRef": "pkg:composer/ramsey/collection@2.1.1"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "ramsey/uuid@4.9.3",
+          "Name": "ramsey/uuid",
+          "Identifier": {
+            "PURL": "pkg:composer/ramsey/uuid@4.9.3",
+            "UID": "490af43aa70c8549",
+            "BOMRef": "pkg:composer/ramsey/uuid@4.9.3"
+          },
+          "Version": "4.9.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "brick/math@0.18.0",
+            "ramsey/collection@2.1.1"
+          ]
+        },
+        {
+          "ID": "spatie/laravel-activitylog@5.0.0",
+          "Name": "spatie/laravel-activitylog",
+          "Identifier": {
+            "PURL": "pkg:composer/spatie/laravel-activitylog@5.0.0",
+            "UID": "43f3a91f591688dc",
+            "BOMRef": "pkg:composer/spatie/laravel-activitylog@5.0.0"
+          },
+          "Version": "5.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "spatie/laravel-package-tools@1.93.1"
+          ]
+        },
+        {
+          "ID": "spatie/laravel-package-tools@1.93.1",
+          "Name": "spatie/laravel-package-tools",
+          "Identifier": {
+            "PURL": "pkg:composer/spatie/laravel-package-tools@1.93.1",
+            "UID": "6f8fda41f93091e6",
+            "BOMRef": "pkg:composer/spatie/laravel-package-tools@1.93.1"
+          },
+          "Version": "1.93.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "spatie/laravel-permission@8.3.0",
+          "Name": "spatie/laravel-permission",
+          "Identifier": {
+            "PURL": "pkg:composer/spatie/laravel-permission@8.3.0",
+            "UID": "12e9013848878fdb",
+            "BOMRef": "pkg:composer/spatie/laravel-permission@8.3.0"
+          },
+          "Version": "8.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "spatie/laravel-package-tools@1.93.1"
+          ]
+        },
+        {
+          "ID": "symfony/clock@v8.1.0",
+          "Name": "symfony/clock",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/clock@v8.1.0",
+            "UID": "151d504fa1299c2f",
+            "BOMRef": "pkg:composer/symfony/clock@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/clock@1.0.0"
+          ]
+        },
+        {
+          "ID": "symfony/console@v8.1.1",
+          "Name": "symfony/console",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/console@v8.1.1",
+            "UID": "6a1277afe7ad3ef5",
+            "BOMRef": "pkg:composer/symfony/console@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-mbstring@v1.38.2",
+            "symfony/polyfill-php85@v1.41.0",
+            "symfony/service-contracts@v3.7.1",
+            "symfony/string@v8.1.0"
+          ]
+        },
+        {
+          "ID": "symfony/css-selector@v8.1.0",
+          "Name": "symfony/css-selector",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/css-selector@v8.1.0",
+            "UID": "d2b11cbb28ecc064",
+            "BOMRef": "pkg:composer/symfony/css-selector@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/deprecation-contracts@v3.7.1",
+          "Name": "symfony/deprecation-contracts",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/deprecation-contracts@v3.7.1",
+            "UID": "cfff44c301e4ace9",
+            "BOMRef": "pkg:composer/symfony/deprecation-contracts@v3.7.1"
+          },
+          "Version": "v3.7.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/error-handler@v8.1.0",
+          "Name": "symfony/error-handler",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/error-handler@v8.1.0",
+            "UID": "2ca723f781720ae",
+            "BOMRef": "pkg:composer/symfony/error-handler@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/log@3.0.2",
+            "symfony/polyfill-php85@v1.41.0",
+            "symfony/var-dumper@v8.1.1"
+          ]
+        },
+        {
+          "ID": "symfony/event-dispatcher@v8.1.1",
+          "Name": "symfony/event-dispatcher",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/event-dispatcher@v8.1.1",
+            "UID": "8290e9032cbdb693",
+            "BOMRef": "pkg:composer/symfony/event-dispatcher@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/event-dispatcher-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "symfony/event-dispatcher-contracts@v3.7.1",
+          "Name": "symfony/event-dispatcher-contracts",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/event-dispatcher-contracts@v3.7.1",
+            "UID": "452d53ca89e67c2d",
+            "BOMRef": "pkg:composer/symfony/event-dispatcher-contracts@v3.7.1"
+          },
+          "Version": "v3.7.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/event-dispatcher@1.0.0"
+          ]
+        },
+        {
+          "ID": "symfony/filesystem@v8.1.0",
+          "Name": "symfony/filesystem",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/filesystem@v8.1.0",
+            "UID": "f631f7580be9c680",
+            "BOMRef": "pkg:composer/symfony/filesystem@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-ctype@v1.37.0",
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "symfony/finder@v8.1.1",
+          "Name": "symfony/finder",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/finder@v8.1.1",
+            "UID": "29dfd9c95b120143",
+            "BOMRef": "pkg:composer/symfony/finder@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/http-foundation@v8.1.1",
+          "Name": "symfony/http-foundation",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/http-foundation@v8.1.1",
+            "UID": "eea7d517f14260f7",
+            "BOMRef": "pkg:composer/symfony/http-foundation@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "symfony/http-kernel@v8.1.1",
+          "Name": "symfony/http-kernel",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/http-kernel@v8.1.1",
+            "UID": "89a362bdc416a0fd",
+            "BOMRef": "pkg:composer/symfony/http-kernel@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/log@3.0.2",
+            "symfony/deprecation-contracts@v3.7.1",
+            "symfony/error-handler@v8.1.0",
+            "symfony/event-dispatcher@v8.1.1",
+            "symfony/http-foundation@v8.1.1",
+            "symfony/polyfill-ctype@v1.37.0"
+          ]
+        },
+        {
+          "ID": "symfony/mailer@v8.1.1",
+          "Name": "symfony/mailer",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/mailer@v8.1.1",
+            "UID": "2f576f979d93e89e",
+            "BOMRef": "pkg:composer/symfony/mailer@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "egulias/email-validator@4.0.4",
+            "psr/event-dispatcher@1.0.0",
+            "psr/log@3.0.2",
+            "symfony/event-dispatcher@v8.1.1",
+            "symfony/mime@v8.1.0",
+            "symfony/service-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "symfony/mime@v8.1.0",
+          "Name": "symfony/mime",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/mime@v8.1.0",
+            "UID": "5ad0c4985206c506",
+            "BOMRef": "pkg:composer/symfony/mime@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-intl-idn@v1.38.1",
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-ctype@v1.37.0",
+          "Name": "symfony/polyfill-ctype",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-ctype@v1.37.0",
+            "UID": "91cf454a990fef8d",
+            "BOMRef": "pkg:composer/symfony/polyfill-ctype@v1.37.0"
+          },
+          "Version": "v1.37.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-intl-grapheme@v1.41.0",
+          "Name": "symfony/polyfill-intl-grapheme",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-intl-grapheme@v1.41.0",
+            "UID": "ba21ff6e2c16b2ba",
+            "BOMRef": "pkg:composer/symfony/polyfill-intl-grapheme@v1.41.0"
+          },
+          "Version": "v1.41.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-intl-idn@v1.38.1",
+          "Name": "symfony/polyfill-intl-idn",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-intl-idn@v1.38.1",
+            "UID": "f5bbcf4e5b39db1f",
+            "BOMRef": "pkg:composer/symfony/polyfill-intl-idn@v1.38.1"
+          },
+          "Version": "v1.38.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-intl-normalizer@v1.38.0"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-intl-normalizer@v1.38.0",
+          "Name": "symfony/polyfill-intl-normalizer",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-intl-normalizer@v1.38.0",
+            "UID": "b03311364cc3aa6c",
+            "BOMRef": "pkg:composer/symfony/polyfill-intl-normalizer@v1.38.0"
+          },
+          "Version": "v1.38.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-mbstring@v1.38.2",
+          "Name": "symfony/polyfill-mbstring",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-mbstring@v1.38.2",
+            "UID": "7e74e9e9bb3c0f97",
+            "BOMRef": "pkg:composer/symfony/polyfill-mbstring@v1.38.2"
+          },
+          "Version": "v1.38.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-php80@v1.37.0",
+          "Name": "symfony/polyfill-php80",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-php80@v1.37.0",
+            "UID": "3c3957f1d7b9b8f0",
+            "BOMRef": "pkg:composer/symfony/polyfill-php80@v1.37.0"
+          },
+          "Version": "v1.37.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-php84@v1.38.1",
+          "Name": "symfony/polyfill-php84",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-php84@v1.38.1",
+            "UID": "31773e8faca6dda2",
+            "BOMRef": "pkg:composer/symfony/polyfill-php84@v1.38.1"
+          },
+          "Version": "v1.38.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-php85@v1.41.0",
+          "Name": "symfony/polyfill-php85",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-php85@v1.41.0",
+            "UID": "75570c552f74855a",
+            "BOMRef": "pkg:composer/symfony/polyfill-php85@v1.41.0"
+          },
+          "Version": "v1.41.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-php86@v1.41.0",
+          "Name": "symfony/polyfill-php86",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-php86@v1.41.0",
+            "UID": "f58ef4dc4d30a5a5",
+            "BOMRef": "pkg:composer/symfony/polyfill-php86@v1.41.0"
+          },
+          "Version": "v1.41.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/polyfill-uuid@v1.37.0",
+          "Name": "symfony/polyfill-uuid",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/polyfill-uuid@v1.37.0",
+            "UID": "3dfa0e017be01c2b",
+            "BOMRef": "pkg:composer/symfony/polyfill-uuid@v1.37.0"
+          },
+          "Version": "v1.37.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/process@v8.1.0",
+          "Name": "symfony/process",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/process@v8.1.0",
+            "UID": "88e49de2b8c21a92",
+            "BOMRef": "pkg:composer/symfony/process@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/routing@v8.1.0",
+          "Name": "symfony/routing",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/routing@v8.1.0",
+            "UID": "598b6b1342fd3120",
+            "BOMRef": "pkg:composer/symfony/routing@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/deprecation-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "symfony/service-contracts@v3.7.1",
+          "Name": "symfony/service-contracts",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/service-contracts@v3.7.1",
+            "UID": "682d538d374a42a5",
+            "BOMRef": "pkg:composer/symfony/service-contracts@v3.7.1"
+          },
+          "Version": "v3.7.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "psr/container@2.0.2",
+            "symfony/deprecation-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "symfony/string@v8.1.0",
+          "Name": "symfony/string",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/string@v8.1.0",
+            "UID": "d032d359ba62465c",
+            "BOMRef": "pkg:composer/symfony/string@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-ctype@v1.37.0",
+            "symfony/polyfill-intl-grapheme@v1.41.0",
+            "symfony/polyfill-intl-normalizer@v1.38.0",
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "symfony/translation@v8.1.1",
+          "Name": "symfony/translation",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/translation@v8.1.1",
+            "UID": "fb90270c31072c61",
+            "BOMRef": "pkg:composer/symfony/translation@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-mbstring@v1.38.2",
+            "symfony/translation-contracts@v3.7.1"
+          ]
+        },
+        {
+          "ID": "symfony/translation-contracts@v3.7.1",
+          "Name": "symfony/translation-contracts",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/translation-contracts@v3.7.1",
+            "UID": "c477379af2b43f4c",
+            "BOMRef": "pkg:composer/symfony/translation-contracts@v3.7.1"
+          },
+          "Version": "v3.7.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "symfony/uid@v8.1.0",
+          "Name": "symfony/uid",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/uid@v8.1.0",
+            "UID": "f6305cac70fe8c44",
+            "BOMRef": "pkg:composer/symfony/uid@v8.1.0"
+          },
+          "Version": "v8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-uuid@v1.37.0"
+          ]
+        },
+        {
+          "ID": "symfony/var-dumper@v8.1.1",
+          "Name": "symfony/var-dumper",
+          "Identifier": {
+            "PURL": "pkg:composer/symfony/var-dumper@v8.1.1",
+            "UID": "66dbfe05e8acbcd5",
+            "BOMRef": "pkg:composer/symfony/var-dumper@v8.1.1"
+          },
+          "Version": "v8.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "symfony/polyfill-mbstring@v1.38.2"
+          ]
+        },
+        {
+          "ID": "tijsverkoyen/css-to-inline-styles@v2.4.0",
+          "Name": "tijsverkoyen/css-to-inline-styles",
+          "Identifier": {
+            "PURL": "pkg:composer/tijsverkoyen/css-to-inline-styles@v2.4.0",
+            "UID": "53dc4460643705ce",
+            "BOMRef": "pkg:composer/tijsverkoyen/css-to-inline-styles@v2.4.0"
+          },
+          "Version": "v2.4.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "symfony/css-selector@v8.1.0"
+          ]
+        },
+        {
+          "ID": "tymon/jwt-auth@2.3.0",
+          "Name": "tymon/jwt-auth",
+          "Identifier": {
+            "PURL": "pkg:composer/tymon/jwt-auth@2.3.0",
+            "UID": "a905037eaa895aae",
+            "BOMRef": "pkg:composer/tymon/jwt-auth@2.3.0"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "lcobucci/jwt@5.6.0",
+            "nesbot/carbon@3.13.1"
+          ]
+        },
+        {
+          "ID": "vlucas/phpdotenv@v5.6.4",
+          "Name": "vlucas/phpdotenv",
+          "Identifier": {
+            "PURL": "pkg:composer/vlucas/phpdotenv@v5.6.4",
+            "UID": "a90af237f04ba308",
+            "BOMRef": "pkg:composer/vlucas/phpdotenv@v5.6.4"
+          },
+          "Version": "v5.6.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "DependsOn": [
+            "graham-campbell/result-type@v1.1.4",
+            "phpoption/phpoption@1.9.5",
+            "symfony/polyfill-ctype@v1.37.0",
+            "symfony/polyfill-mbstring@v1.38.2",
+            "symfony/polyfill-php80@v1.37.0"
+          ]
+        },
+        {
+          "ID": "voku/portable-ascii@2.1.1",
+          "Name": "voku/portable-ascii",
+          "Identifier": {
+            "PURL": "pkg:composer/voku/portable-ascii@2.1.1",
+            "UID": "c461111e591b422a",
+            "BOMRef": "pkg:composer/voku/portable-ascii@2.1.1"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ]
+        }
+      ]
+    },
+    {
+      "Target": "vendor/laravel/framework/src/Illuminate/Foundation/resources/exceptions/renderer/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@popperjs/core@2.11.8",
+          "Name": "@popperjs/core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40popperjs/core@2.11.8",
+            "UID": "83871672a5be04cb",
+            "BOMRef": "pkg:npm/%40popperjs/core@2.11.8"
+          },
+          "Version": "2.11.8",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "@shikijs/core@3.22.0",
+          "Name": "@shikijs/core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/core@3.22.0",
+            "UID": "4624cfbf194f5985",
+            "BOMRef": "pkg:npm/%40shikijs/core@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/types@3.22.0",
+            "@shikijs/vscode-textmate@10.0.2",
+            "@types/hast@3.0.4",
+            "hast-util-to-html@9.0.5"
+          ]
+        },
+        {
+          "ID": "@shikijs/engine-javascript@3.22.0",
+          "Name": "@shikijs/engine-javascript",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/engine-javascript@3.22.0",
+            "UID": "650afb5e1c823de4",
+            "BOMRef": "pkg:npm/%40shikijs/engine-javascript@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/types@3.22.0",
+            "@shikijs/vscode-textmate@10.0.2",
+            "oniguruma-to-es@4.3.4"
+          ]
+        },
+        {
+          "ID": "@shikijs/engine-oniguruma@3.22.0",
+          "Name": "@shikijs/engine-oniguruma",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/engine-oniguruma@3.22.0",
+            "UID": "cbc43f8708f92796",
+            "BOMRef": "pkg:npm/%40shikijs/engine-oniguruma@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/types@3.22.0",
+            "@shikijs/vscode-textmate@10.0.2"
+          ]
+        },
+        {
+          "ID": "@shikijs/langs@3.22.0",
+          "Name": "@shikijs/langs",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/langs@3.22.0",
+            "UID": "8f29456b03afd0c8",
+            "BOMRef": "pkg:npm/%40shikijs/langs@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/types@3.22.0"
+          ]
+        },
+        {
+          "ID": "@shikijs/themes@3.22.0",
+          "Name": "@shikijs/themes",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/themes@3.22.0",
+            "UID": "ab6a6f2b47a4d2c1",
+            "BOMRef": "pkg:npm/%40shikijs/themes@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/types@3.22.0"
+          ]
+        },
+        {
+          "ID": "@shikijs/types@3.22.0",
+          "Name": "@shikijs/types",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/types@3.22.0",
+            "UID": "e286d392b8c9b096",
+            "BOMRef": "pkg:npm/%40shikijs/types@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/vscode-textmate@10.0.2",
+            "@types/hast@3.0.4"
+          ]
+        },
+        {
+          "ID": "@shikijs/vscode-textmate@10.0.2",
+          "Name": "@shikijs/vscode-textmate",
+          "Identifier": {
+            "PURL": "pkg:npm/%40shikijs/vscode-textmate@10.0.2",
+            "UID": "de881ba34940085a",
+            "BOMRef": "pkg:npm/%40shikijs/vscode-textmate@10.0.2"
+          },
+          "Version": "10.0.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "@types/hast@3.0.4",
+          "Name": "@types/hast",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/hast@3.0.4",
+            "UID": "387c2dcccbd16684",
+            "BOMRef": "pkg:npm/%40types/hast@3.0.4"
+          },
+          "Version": "3.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3"
+          ]
+        },
+        {
+          "ID": "@types/mdast@4.0.4",
+          "Name": "@types/mdast",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/mdast@4.0.4",
+            "UID": "2a064b635ac2b79f",
+            "BOMRef": "pkg:npm/%40types/mdast@4.0.4"
+          },
+          "Version": "4.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3"
+          ]
+        },
+        {
+          "ID": "@types/unist@3.0.3",
+          "Name": "@types/unist",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/unist@3.0.3",
+            "UID": "445ebe2498224f46",
+            "BOMRef": "pkg:npm/%40types/unist@3.0.3"
+          },
+          "Version": "3.0.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "@ungap/structured-clone@1.3.0",
+          "Name": "@ungap/structured-clone",
+          "Identifier": {
+            "PURL": "pkg:npm/%40ungap/structured-clone@1.3.0",
+            "UID": "f267169bf430cd12",
+            "BOMRef": "pkg:npm/%40ungap/structured-clone@1.3.0"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "ISC"
+          ]
+        },
+        {
+          "ID": "@vue/reactivity@3.1.5",
+          "Name": "@vue/reactivity",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vue/reactivity@3.1.5",
+            "UID": "d8f38914fcddad22",
+            "BOMRef": "pkg:npm/%40vue/reactivity@3.1.5"
+          },
+          "Version": "3.1.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@vue/shared@3.1.5"
+          ]
+        },
+        {
+          "ID": "@vue/shared@3.1.5",
+          "Name": "@vue/shared",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vue/shared@3.1.5",
+            "UID": "8392269048604b58",
+            "BOMRef": "pkg:npm/%40vue/shared@3.1.5"
+          },
+          "Version": "3.1.5",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "alpinejs@3.15.8",
+          "Name": "alpinejs",
+          "Identifier": {
+            "PURL": "pkg:npm/alpinejs@3.15.8",
+            "UID": "4545d1bb8c0a8478",
+            "BOMRef": "pkg:npm/alpinejs@3.15.8"
+          },
+          "Version": "3.15.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@vue/reactivity@3.1.5"
+          ]
+        },
+        {
+          "ID": "ccount@2.0.1",
+          "Name": "ccount",
+          "Identifier": {
+            "PURL": "pkg:npm/ccount@2.0.1",
+            "UID": "858cada4731fe369",
+            "BOMRef": "pkg:npm/ccount@2.0.1"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "character-entities-html4@2.1.0",
+          "Name": "character-entities-html4",
+          "Identifier": {
+            "PURL": "pkg:npm/character-entities-html4@2.1.0",
+            "UID": "cc9120c2e43a7e8b",
+            "BOMRef": "pkg:npm/character-entities-html4@2.1.0"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "character-entities-legacy@3.0.0",
+          "Name": "character-entities-legacy",
+          "Identifier": {
+            "PURL": "pkg:npm/character-entities-legacy@3.0.0",
+            "UID": "db151cabb5d55d2",
+            "BOMRef": "pkg:npm/character-entities-legacy@3.0.0"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "comma-separated-tokens@2.0.3",
+          "Name": "comma-separated-tokens",
+          "Identifier": {
+            "PURL": "pkg:npm/comma-separated-tokens@2.0.3",
+            "UID": "9393abe799de6277",
+            "BOMRef": "pkg:npm/comma-separated-tokens@2.0.3"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "dequal@2.0.3",
+          "Name": "dequal",
+          "Identifier": {
+            "PURL": "pkg:npm/dequal@2.0.3",
+            "UID": "5cb1e07547954d2c",
+            "BOMRef": "pkg:npm/dequal@2.0.3"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "devlop@1.1.0",
+          "Name": "devlop",
+          "Identifier": {
+            "PURL": "pkg:npm/devlop@1.1.0",
+            "UID": "840b9988d9aa09bc",
+            "BOMRef": "pkg:npm/devlop@1.1.0"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "dequal@2.0.3"
+          ]
+        },
+        {
+          "ID": "hast-util-to-html@9.0.5",
+          "Name": "hast-util-to-html",
+          "Identifier": {
+            "PURL": "pkg:npm/hast-util-to-html@9.0.5",
+            "UID": "3b88f4a1e06002dd",
+            "BOMRef": "pkg:npm/hast-util-to-html@9.0.5"
+          },
+          "Version": "9.0.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/hast@3.0.4",
+            "@types/unist@3.0.3",
+            "ccount@2.0.1",
+            "comma-separated-tokens@2.0.3",
+            "hast-util-whitespace@3.0.0",
+            "html-void-elements@3.0.0",
+            "mdast-util-to-hast@13.2.1",
+            "property-information@7.1.0",
+            "space-separated-tokens@2.0.2",
+            "stringify-entities@4.0.4",
+            "zwitch@2.0.4"
+          ]
+        },
+        {
+          "ID": "hast-util-whitespace@3.0.0",
+          "Name": "hast-util-whitespace",
+          "Identifier": {
+            "PURL": "pkg:npm/hast-util-whitespace@3.0.0",
+            "UID": "a42f4675aaacd3d5",
+            "BOMRef": "pkg:npm/hast-util-whitespace@3.0.0"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/hast@3.0.4"
+          ]
+        },
+        {
+          "ID": "html-void-elements@3.0.0",
+          "Name": "html-void-elements",
+          "Identifier": {
+            "PURL": "pkg:npm/html-void-elements@3.0.0",
+            "UID": "fdebbd1eb6c51158",
+            "BOMRef": "pkg:npm/html-void-elements@3.0.0"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "mdast-util-to-hast@13.2.1",
+          "Name": "mdast-util-to-hast",
+          "Identifier": {
+            "PURL": "pkg:npm/mdast-util-to-hast@13.2.1",
+            "UID": "de6608b4f3579aa",
+            "BOMRef": "pkg:npm/mdast-util-to-hast@13.2.1"
+          },
+          "Version": "13.2.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/hast@3.0.4",
+            "@types/mdast@4.0.4",
+            "@ungap/structured-clone@1.3.0",
+            "devlop@1.1.0",
+            "micromark-util-sanitize-uri@2.0.1",
+            "trim-lines@3.0.1",
+            "unist-util-position@5.0.0",
+            "unist-util-visit@5.1.0",
+            "vfile@6.0.3"
+          ]
+        },
+        {
+          "ID": "micromark-util-character@2.1.1",
+          "Name": "micromark-util-character",
+          "Identifier": {
+            "PURL": "pkg:npm/micromark-util-character@2.1.1",
+            "UID": "a64c9e9a1552db9d",
+            "BOMRef": "pkg:npm/micromark-util-character@2.1.1"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "micromark-util-symbol@2.0.1",
+            "micromark-util-types@2.0.2"
+          ]
+        },
+        {
+          "ID": "micromark-util-encode@2.0.1",
+          "Name": "micromark-util-encode",
+          "Identifier": {
+            "PURL": "pkg:npm/micromark-util-encode@2.0.1",
+            "UID": "8a041991af7e208",
+            "BOMRef": "pkg:npm/micromark-util-encode@2.0.1"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "micromark-util-sanitize-uri@2.0.1",
+          "Name": "micromark-util-sanitize-uri",
+          "Identifier": {
+            "PURL": "pkg:npm/micromark-util-sanitize-uri@2.0.1",
+            "UID": "2c9283b53870130a",
+            "BOMRef": "pkg:npm/micromark-util-sanitize-uri@2.0.1"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "micromark-util-character@2.1.1",
+            "micromark-util-encode@2.0.1",
+            "micromark-util-symbol@2.0.1"
+          ]
+        },
+        {
+          "ID": "micromark-util-symbol@2.0.1",
+          "Name": "micromark-util-symbol",
+          "Identifier": {
+            "PURL": "pkg:npm/micromark-util-symbol@2.0.1",
+            "UID": "a027ca1e785f7eef",
+            "BOMRef": "pkg:npm/micromark-util-symbol@2.0.1"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "micromark-util-types@2.0.2",
+          "Name": "micromark-util-types",
+          "Identifier": {
+            "PURL": "pkg:npm/micromark-util-types@2.0.2",
+            "UID": "ff372bd14f044351",
+            "BOMRef": "pkg:npm/micromark-util-types@2.0.2"
+          },
+          "Version": "2.0.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "oniguruma-parser@0.12.1",
+          "Name": "oniguruma-parser",
+          "Identifier": {
+            "PURL": "pkg:npm/oniguruma-parser@0.12.1",
+            "UID": "f1ed5427434ea6b3",
+            "BOMRef": "pkg:npm/oniguruma-parser@0.12.1"
+          },
+          "Version": "0.12.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "oniguruma-to-es@4.3.4",
+          "Name": "oniguruma-to-es",
+          "Identifier": {
+            "PURL": "pkg:npm/oniguruma-to-es@4.3.4",
+            "UID": "e17afd9b310f93f4",
+            "BOMRef": "pkg:npm/oniguruma-to-es@4.3.4"
+          },
+          "Version": "4.3.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "oniguruma-parser@0.12.1",
+            "regex-recursion@6.0.2",
+            "regex@6.1.0"
+          ]
+        },
+        {
+          "ID": "property-information@7.1.0",
+          "Name": "property-information",
+          "Identifier": {
+            "PURL": "pkg:npm/property-information@7.1.0",
+            "UID": "8c86de7f009c68c7",
+            "BOMRef": "pkg:npm/property-information@7.1.0"
+          },
+          "Version": "7.1.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "regex@6.1.0",
+          "Name": "regex",
+          "Identifier": {
+            "PURL": "pkg:npm/regex@6.1.0",
+            "UID": "4173c6ef251bf53d",
+            "BOMRef": "pkg:npm/regex@6.1.0"
+          },
+          "Version": "6.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "regex-utilities@2.3.0"
+          ]
+        },
+        {
+          "ID": "regex-recursion@6.0.2",
+          "Name": "regex-recursion",
+          "Identifier": {
+            "PURL": "pkg:npm/regex-recursion@6.0.2",
+            "UID": "9d9f9b2d7fbb599c",
+            "BOMRef": "pkg:npm/regex-recursion@6.0.2"
+          },
+          "Version": "6.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "regex-utilities@2.3.0"
+          ]
+        },
+        {
+          "ID": "regex-utilities@2.3.0",
+          "Name": "regex-utilities",
+          "Identifier": {
+            "PURL": "pkg:npm/regex-utilities@2.3.0",
+            "UID": "ec5be428a9aaf6de",
+            "BOMRef": "pkg:npm/regex-utilities@2.3.0"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "shiki@3.22.0",
+          "Name": "shiki",
+          "Identifier": {
+            "PURL": "pkg:npm/shiki@3.22.0",
+            "UID": "f4e66dbc77e35ea4",
+            "BOMRef": "pkg:npm/shiki@3.22.0"
+          },
+          "Version": "3.22.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@shikijs/core@3.22.0",
+            "@shikijs/engine-javascript@3.22.0",
+            "@shikijs/engine-oniguruma@3.22.0",
+            "@shikijs/langs@3.22.0",
+            "@shikijs/themes@3.22.0",
+            "@shikijs/types@3.22.0",
+            "@shikijs/vscode-textmate@10.0.2",
+            "@types/hast@3.0.4"
+          ]
+        },
+        {
+          "ID": "space-separated-tokens@2.0.2",
+          "Name": "space-separated-tokens",
+          "Identifier": {
+            "PURL": "pkg:npm/space-separated-tokens@2.0.2",
+            "UID": "2f7bb7ac78190a6e",
+            "BOMRef": "pkg:npm/space-separated-tokens@2.0.2"
+          },
+          "Version": "2.0.2",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "stringify-entities@4.0.4",
+          "Name": "stringify-entities",
+          "Identifier": {
+            "PURL": "pkg:npm/stringify-entities@4.0.4",
+            "UID": "410e76a9b0443e22",
+            "BOMRef": "pkg:npm/stringify-entities@4.0.4"
+          },
+          "Version": "4.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "character-entities-html4@2.1.0",
+            "character-entities-legacy@3.0.0"
+          ]
+        },
+        {
+          "ID": "tailwindcss@4.3.1",
+          "Name": "tailwindcss",
+          "Identifier": {
+            "PURL": "pkg:npm/tailwindcss@4.3.1",
+            "UID": "46c7bb90d5dac148",
+            "BOMRef": "pkg:npm/tailwindcss@4.3.1"
+          },
+          "Version": "4.3.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "tippy.js@6.3.7",
+          "Name": "tippy.js",
+          "Identifier": {
+            "PURL": "pkg:npm/tippy.js@6.3.7",
+            "UID": "b5147da38c304aff",
+            "BOMRef": "pkg:npm/tippy.js@6.3.7"
+          },
+          "Version": "6.3.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@popperjs/core@2.11.8"
+          ]
+        },
+        {
+          "ID": "trim-lines@3.0.1",
+          "Name": "trim-lines",
+          "Identifier": {
+            "PURL": "pkg:npm/trim-lines@3.0.1",
+            "UID": "1aa8a4ecc7f3f132",
+            "BOMRef": "pkg:npm/trim-lines@3.0.1"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "tw-animate-css@1.4.0",
+          "Name": "tw-animate-css",
+          "Identifier": {
+            "PURL": "pkg:npm/tw-animate-css@1.4.0",
+            "UID": "6e4ecfa5cd2b72b7",
+            "BOMRef": "pkg:npm/tw-animate-css@1.4.0"
+          },
+          "Version": "1.4.0",
+          "Licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "ID": "unist-util-is@6.0.1",
+          "Name": "unist-util-is",
+          "Identifier": {
+            "PURL": "pkg:npm/unist-util-is@6.0.1",
+            "UID": "3bc974182830d49f",
+            "BOMRef": "pkg:npm/unist-util-is@6.0.1"
+          },
+          "Version": "6.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3"
+          ]
+        },
+        {
+          "ID": "unist-util-position@5.0.0",
+          "Name": "unist-util-position",
+          "Identifier": {
+            "PURL": "pkg:npm/unist-util-position@5.0.0",
+            "UID": "c52be26d30ba7736",
+            "BOMRef": "pkg:npm/unist-util-position@5.0.0"
+          },
+          "Version": "5.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3"
+          ]
+        },
+        {
+          "ID": "unist-util-stringify-position@4.0.0",
+          "Name": "unist-util-stringify-position",
+          "Identifier": {
+            "PURL": "pkg:npm/unist-util-stringify-position@4.0.0",
+            "UID": "87b83222f5eec438",
+            "BOMRef": "pkg:npm/unist-util-stringify-position@4.0.0"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3"
+          ]
+        },
+        {
+          "ID": "unist-util-visit@5.1.0",
+          "Name": "unist-util-visit",
+          "Identifier": {
+            "PURL": "pkg:npm/unist-util-visit@5.1.0",
+            "UID": "a085d68b7b7b6961",
+            "BOMRef": "pkg:npm/unist-util-visit@5.1.0"
+          },
+          "Version": "5.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3",
+            "unist-util-is@6.0.1",
+            "unist-util-visit-parents@6.0.2"
+          ]
+        },
+        {
+          "ID": "unist-util-visit-parents@6.0.2",
+          "Name": "unist-util-visit-parents",
+          "Identifier": {
+            "PURL": "pkg:npm/unist-util-visit-parents@6.0.2",
+            "UID": "76cab050694be35c",
+            "BOMRef": "pkg:npm/unist-util-visit-parents@6.0.2"
+          },
+          "Version": "6.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3",
+            "unist-util-is@6.0.1"
+          ]
+        },
+        {
+          "ID": "vfile@6.0.3",
+          "Name": "vfile",
+          "Identifier": {
+            "PURL": "pkg:npm/vfile@6.0.3",
+            "UID": "3a49ed86d499824a",
+            "BOMRef": "pkg:npm/vfile@6.0.3"
+          },
+          "Version": "6.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3",
+            "vfile-message@4.0.3"
+          ]
+        },
+        {
+          "ID": "vfile-message@4.0.3",
+          "Name": "vfile-message",
+          "Identifier": {
+            "PURL": "pkg:npm/vfile-message@4.0.3",
+            "UID": "b6236695d950072",
+            "BOMRef": "pkg:npm/vfile-message@4.0.3"
+          },
+          "Version": "4.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "DependsOn": [
+            "@types/unist@3.0.3",
+            "unist-util-stringify-position@4.0.0"
+          ]
+        },
+        {
+          "ID": "zwitch@2.0.4",
+          "Name": "zwitch",
+          "Identifier": {
+            "PURL": "pkg:npm/zwitch@2.0.4",
+            "UID": "357652bd41ed5852",
+            "BOMRef": "pkg:npm/zwitch@2.0.4"
+          },
+          "Version": "2.0.4",
+          "Licenses": [
+            "MIT"
+          ]
+        }
+      ]
+    },
+    {
+      "Target": "vendor/mockery/mockery/docs/requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Packages": [
+        {
+          "ID": "Babel@2.14.0",
+          "Name": "Babel",
+          "Identifier": {
+            "PURL": "pkg:pypi/babel@2.14.0",
+            "UID": "f8809d3e0914d8b7",
+            "BOMRef": "pkg:pypi/babel@2.14.0"
+          },
+          "Version": "2.14.0"
+        },
+        {
+          "ID": "Jinja2@3.1.4",
+          "Name": "Jinja2",
+          "Identifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.4",
+            "UID": "a7515174eb7260d8",
+            "BOMRef": "pkg:pypi/jinja2@3.1.4"
+          },
+          "Version": "3.1.4"
+        },
+        {
+          "ID": "MarkupSafe@2.1.5",
+          "Name": "MarkupSafe",
+          "Identifier": {
+            "PURL": "pkg:pypi/markupsafe@2.1.5",
+            "UID": "d0798235ff32ab99",
+            "BOMRef": "pkg:pypi/markupsafe@2.1.5"
+          },
+          "Version": "2.1.5"
+        },
+        {
+          "ID": "Pygments@2.17.2",
+          "Name": "Pygments",
+          "Identifier": {
+            "PURL": "pkg:pypi/pygments@2.17.2",
+            "UID": "6464b126f283291b",
+            "BOMRef": "pkg:pypi/pygments@2.17.2"
+          },
+          "Version": "2.17.2"
+        },
+        {
+          "ID": "Sphinx@7.3.7",
+          "Name": "Sphinx",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinx@7.3.7",
+            "UID": "f3a2521c24bddca",
+            "BOMRef": "pkg:pypi/sphinx@7.3.7"
+          },
+          "Version": "7.3.7"
+        },
+        {
+          "ID": "alabaster@0.7.16",
+          "Name": "alabaster",
+          "Identifier": {
+            "PURL": "pkg:pypi/alabaster@0.7.16",
+            "UID": "691057b45bea7aa8",
+            "BOMRef": "pkg:pypi/alabaster@0.7.16"
+          },
+          "Version": "0.7.16"
+        },
+        {
+          "ID": "certifi@2024.2.2",
+          "Name": "certifi",
+          "Identifier": {
+            "PURL": "pkg:pypi/certifi@2024.2.2",
+            "UID": "352296bad3dd10f8",
+            "BOMRef": "pkg:pypi/certifi@2024.2.2"
+          },
+          "Version": "2024.2.2"
+        },
+        {
+          "ID": "charset-normalizer@3.3.2",
+          "Name": "charset-normalizer",
+          "Identifier": {
+            "PURL": "pkg:pypi/charset-normalizer@3.3.2",
+            "UID": "bed00ed8bc0b513f",
+            "BOMRef": "pkg:pypi/charset-normalizer@3.3.2"
+          },
+          "Version": "3.3.2"
+        },
+        {
+          "ID": "docutils@0.20.1",
+          "Name": "docutils",
+          "Identifier": {
+            "PURL": "pkg:pypi/docutils@0.20.1",
+            "UID": "bb7d3255de8920a4",
+            "BOMRef": "pkg:pypi/docutils@0.20.1"
+          },
+          "Version": "0.20.1"
+        },
+        {
+          "ID": "idna@3.7",
+          "Name": "idna",
+          "Identifier": {
+            "PURL": "pkg:pypi/idna@3.7",
+            "UID": "25b79d4011a74c49",
+            "BOMRef": "pkg:pypi/idna@3.7"
+          },
+          "Version": "3.7"
+        },
+        {
+          "ID": "imagesize@1.4.1",
+          "Name": "imagesize",
+          "Identifier": {
+            "PURL": "pkg:pypi/imagesize@1.4.1",
+            "UID": "c882f42d69698c35",
+            "BOMRef": "pkg:pypi/imagesize@1.4.1"
+          },
+          "Version": "1.4.1"
+        },
+        {
+          "ID": "packaging@24.0",
+          "Name": "packaging",
+          "Identifier": {
+            "PURL": "pkg:pypi/packaging@24.0",
+            "UID": "21f5bfd73d9e1677",
+            "BOMRef": "pkg:pypi/packaging@24.0"
+          },
+          "Version": "24.0"
+        },
+        {
+          "ID": "requests@2.31.0",
+          "Name": "requests",
+          "Identifier": {
+            "PURL": "pkg:pypi/requests@2.31.0",
+            "UID": "6df26ab3f572c126",
+            "BOMRef": "pkg:pypi/requests@2.31.0"
+          },
+          "Version": "2.31.0"
+        },
+        {
+          "ID": "setuptools@69.2.0",
+          "Name": "setuptools",
+          "Identifier": {
+            "PURL": "pkg:pypi/setuptools@69.2.0",
+            "UID": "ebba53542386a454",
+            "BOMRef": "pkg:pypi/setuptools@69.2.0"
+          },
+          "Version": "69.2.0"
+        },
+        {
+          "ID": "snowballstemmer@2.2.0",
+          "Name": "snowballstemmer",
+          "Identifier": {
+            "PURL": "pkg:pypi/snowballstemmer@2.2.0",
+            "UID": "2b66296e4726a96e",
+            "BOMRef": "pkg:pypi/snowballstemmer@2.2.0"
+          },
+          "Version": "2.2.0"
+        },
+        {
+          "ID": "sphinx-rtd-theme@2.0.0",
+          "Name": "sphinx-rtd-theme",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinx-rtd-theme@2.0.0",
+            "UID": "45292faf5d4a4083",
+            "BOMRef": "pkg:pypi/sphinx-rtd-theme@2.0.0"
+          },
+          "Version": "2.0.0"
+        },
+        {
+          "ID": "sphinxcontrib-applehelp@1.0.8",
+          "Name": "sphinxcontrib-applehelp",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-applehelp@1.0.8",
+            "UID": "a78b1808059126b2",
+            "BOMRef": "pkg:pypi/sphinxcontrib-applehelp@1.0.8"
+          },
+          "Version": "1.0.8"
+        },
+        {
+          "ID": "sphinxcontrib-devhelp@1.0.6",
+          "Name": "sphinxcontrib-devhelp",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-devhelp@1.0.6",
+            "UID": "ce9494c3335be63f",
+            "BOMRef": "pkg:pypi/sphinxcontrib-devhelp@1.0.6"
+          },
+          "Version": "1.0.6"
+        },
+        {
+          "ID": "sphinxcontrib-htmlhelp@2.0.5",
+          "Name": "sphinxcontrib-htmlhelp",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-htmlhelp@2.0.5",
+            "UID": "fd5d61209d3e2ba1",
+            "BOMRef": "pkg:pypi/sphinxcontrib-htmlhelp@2.0.5"
+          },
+          "Version": "2.0.5"
+        },
+        {
+          "ID": "sphinxcontrib-jquery@4.1",
+          "Name": "sphinxcontrib-jquery",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-jquery@4.1",
+            "UID": "76618d2b573b6ed",
+            "BOMRef": "pkg:pypi/sphinxcontrib-jquery@4.1"
+          },
+          "Version": "4.1"
+        },
+        {
+          "ID": "sphinxcontrib-jsmath@1.0.1",
+          "Name": "sphinxcontrib-jsmath",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-jsmath@1.0.1",
+            "UID": "288ed5c5545cb7f2",
+            "BOMRef": "pkg:pypi/sphinxcontrib-jsmath@1.0.1"
+          },
+          "Version": "1.0.1"
+        },
+        {
+          "ID": "sphinxcontrib-qthelp@1.0.7",
+          "Name": "sphinxcontrib-qthelp",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-qthelp@1.0.7",
+            "UID": "f11bb7e52148b28c",
+            "BOMRef": "pkg:pypi/sphinxcontrib-qthelp@1.0.7"
+          },
+          "Version": "1.0.7"
+        },
+        {
+          "ID": "sphinxcontrib-serializinghtml@1.1.10",
+          "Name": "sphinxcontrib-serializinghtml",
+          "Identifier": {
+            "PURL": "pkg:pypi/sphinxcontrib-serializinghtml@1.1.10",
+            "UID": "90ae259656d34b78",
+            "BOMRef": "pkg:pypi/sphinxcontrib-serializinghtml@1.1.10"
+          },
+          "Version": "1.1.10"
+        },
+        {
+          "ID": "urllib3@2.2.1",
+          "Name": "urllib3",
+          "Identifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "Version": "2.2.1"
+        },
+        {
+          "ID": "wheel@0.43.0",
+          "Name": "wheel",
+          "Identifier": {
+            "PURL": "pkg:pypi/wheel@0.43.0",
+            "UID": "e20738215eb1e6e8",
+            "BOMRef": "pkg:pypi/wheel@0.43.0"
+          },
+          "Version": "0.43.0"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-56201",
+          "VendorIDs": [
+            "GHSA-gmj6-6f8f-6699"
+          ],
+          "PkgID": "Jinja2@3.1.4",
+          "PkgName": "Jinja2",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.4",
+            "UID": "a7515174eb7260d8",
+            "BOMRef": "pkg:pypi/jinja2@3.1.4"
+          },
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.5",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56201",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:245fa07f391291a9fc2a4f0a0b4077d6e36df5f4edd5d7f884b781422e40a8f0",
+          "Title": "jinja2: Jinja has a sandbox breakout through malicious filenames",
+          "Description": "Jinja is an extensible templating engine. In versions on the 3.x branch prior to 3.1.5, a bug in the Jinja compiler allows an attacker that controls both the content and filename of a template to execute arbitrary Python code, regardless of if Jinja's sandbox is used. To exploit the vulnerability, an attacker needs to control both the filename and the contents of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates where the template author can also choose the template filename. This vulnerability is fixed in 3.1.5.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-150"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 8.8,
+              "V40Score": 5.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:0308",
+            "https://access.redhat.com/security/cve/CVE-2024-56201",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56201",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56326",
+            "https://errata.almalinux.org/9/ALSA-2025-0308.html",
+            "https://errata.rockylinux.org/RLSA-2025:0308",
+            "https://github.com/pallets/jinja",
+            "https://github.com/pallets/jinja/commit/767b23617628419ae3709ccfb02f9602ae9fe51f",
+            "https://github.com/pallets/jinja/issues/1792",
+            "https://github.com/pallets/jinja/releases/tag/3.1.5",
+            "https://github.com/pallets/jinja/security/advisories/GHSA-gmj6-6f8f-6699",
+            "https://linux.oracle.com/cve/CVE-2024-56201.html",
+            "https://linux.oracle.com/errata/ELSA-2025-0308.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-56201",
+            "https://ubuntu.com/security/notices/USN-7244-1",
+            "https://ubuntu.com/security/notices/USN-7343-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-56201"
+          ],
+          "PublishedDate": "2024-12-23T16:15:07.41Z",
+          "LastModifiedDate": "2026-06-17T08:11:50.353Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-56326",
+          "VendorIDs": [
+            "GHSA-q2x7-8rv6-6q7h"
+          ],
+          "PkgID": "Jinja2@3.1.4",
+          "PkgName": "Jinja2",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.4",
+            "UID": "a7515174eb7260d8",
+            "BOMRef": "pkg:pypi/jinja2@3.1.4"
+          },
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.5",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-56326",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:c8c8b07000be524bc18852eda1f8e402dbf1882e55c5efa018259088d3666e93",
+          "Title": "jinja2: Jinja has a sandbox breakout through indirect reference to format method",
+          "Description": "Jinja is an extensible templating engine. Prior to 3.1.5, An oversight in how the Jinja sandboxed environment detects calls to str.format allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to store a reference to a malicious string's format method, then pass that to a filter that calls it. No such filters are built-in to Jinja, but could be present through custom filters in an application. After the fix, such indirect calls are also handled by the sandbox. This vulnerability is fixed in 3.1.5.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-693",
+            "CWE-1336"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "oracle-oval": 2,
+            "photon": 3,
+            "redhat": 2,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 7.8,
+              "V40Score": 5.4
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 6.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:0667",
+            "https://access.redhat.com/security/cve/CVE-2024-56326",
+            "https://bugzilla.redhat.com/2333856",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2333856",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56326",
+            "https://errata.almalinux.org/9/ALSA-2025-0667.html",
+            "https://errata.rockylinux.org/RLSA-2025:0667",
+            "https://github.com/pallets/jinja",
+            "https://github.com/pallets/jinja/commit/48b0687e05a5466a91cd5812d604fa37ad0943b4",
+            "https://github.com/pallets/jinja/releases/tag/3.1.5",
+            "https://github.com/pallets/jinja/security/advisories/GHSA-q2x7-8rv6-6q7h",
+            "https://linux.oracle.com/cve/CVE-2024-56326.html",
+            "https://linux.oracle.com/errata/ELSA-2025-1250.html",
+            "https://lists.debian.org/debian-lts-announce/2025/04/msg00022.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-56326",
+            "https://ubuntu.com/security/notices/USN-7244-1",
+            "https://ubuntu.com/security/notices/USN-7343-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-56326"
+          ],
+          "PublishedDate": "2024-12-23T16:15:07.59Z",
+          "LastModifiedDate": "2026-06-17T08:12:03.003Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-27516",
+          "VendorIDs": [
+            "GHSA-cpwx-vrp4-4pq7"
+          ],
+          "PkgID": "Jinja2@3.1.4",
+          "PkgName": "Jinja2",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/jinja2@3.1.4",
+            "UID": "a7515174eb7260d8",
+            "BOMRef": "pkg:pypi/jinja2@3.1.4"
+          },
+          "InstalledVersion": "3.1.4",
+          "FixedVersion": "3.1.6",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-27516",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:de32fc0450b8ded6ca9327ee6de2aa6a52a182edca5036397c9ba29223dc1c23",
+          "Title": "jinja2: Jinja sandbox breakout through attr filter selecting format method",
+          "Description": "Jinja is an extensible templating engine. Prior to 3.1.6, an oversight in how the Jinja sandboxed environment interacts with the |attr filter allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to use the |attr filter to get a reference to a string's plain format method, bypassing the sandbox. After the fix, the |attr filter no longer bypasses the environment's attribute lookup. This vulnerability is fixed in 3.1.6.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-1336"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V40Score": 5.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 7.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:3406",
+            "https://access.redhat.com/security/cve/CVE-2025-27516",
+            "https://bugzilla.redhat.com/2350190",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2350190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-27516",
+            "https://errata.almalinux.org/9/ALSA-2025-3406.html",
+            "https://errata.rockylinux.org/RLSA-2025:3406",
+            "https://github.com/pallets/jinja",
+            "https://github.com/pallets/jinja/commit/90457bbf33b8662926ae65cdde4c4c32e756e403",
+            "https://github.com/pallets/jinja/security/advisories/GHSA-cpwx-vrp4-4pq7",
+            "https://linux.oracle.com/cve/CVE-2025-27516.html",
+            "https://linux.oracle.com/errata/ELSA-2025-7476.html",
+            "https://lists.debian.org/debian-lts-announce/2025/04/msg00022.html",
+            "https://lists.debian.org/debian-lts-announce/2025/04/msg00045.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-27516",
+            "https://ubuntu.com/security/notices/USN-7343-1",
+            "https://www.cve.org/CVERecord?id=CVE-2025-27516"
+          ],
+          "PublishedDate": "2025-03-05T21:15:20.073Z",
+          "LastModifiedDate": "2026-06-17T09:03:44.56Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-4539",
+          "VendorIDs": [
+            "GHSA-5239-wwwm-4pmq"
+          ],
+          "PkgID": "Pygments@2.17.2",
+          "PkgName": "Pygments",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/pygments@2.17.2",
+            "UID": "6464b126f283291b",
+            "BOMRef": "pkg:pypi/pygments@2.17.2"
+          },
+          "InstalledVersion": "2.17.2",
+          "FixedVersion": "2.20.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-4539",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:e9c959dbe08bac4b3a0125b97252ac0f0b62ce7170d1d69d639ac282da98c21d",
+          "Title": "pygments: Pygments: Denial of Service via inefficient regular expression processing in AdlLexer",
+          "Description": "A security flaw has been discovered in pygments up to 2.19.2. The impacted element is the function AdlLexer of the file pygments/lexers/archetype.py. The manipulation results in inefficient regular expression complexity. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "VendorSeverity": {
+            "amazon": 1,
+            "ghsa": 1,
+            "photon": 1,
+            "redhat": 1
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+              "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P",
+              "V3Score": 3.3,
+              "V40Score": 1.9
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 3.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-4539",
+            "https://github.com/pygments/pygments",
+            "https://github.com/pygments/pygments/",
+            "https://github.com/pygments/pygments/commit/24b8aa76c6cd6d70f39c6dd605cce319c98e2ccc",
+            "https://github.com/pygments/pygments/issues/3058",
+            "https://github.com/pygments/pygments/pull/3064",
+            "https://github.com/pygments/pygments/releases/tag/2.20.0",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-4539",
+            "https://vuldb.com/?ctiid.352327",
+            "https://vuldb.com/?id.352327",
+            "https://vuldb.com/?submit.774685",
+            "https://www.cve.org/CVERecord?id=CVE-2026-4539"
+          ],
+          "PublishedDate": "2026-03-22T06:16:20.913Z",
+          "LastModifiedDate": "2026-06-17T10:56:46.69Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-39689",
+          "VendorIDs": [
+            "GHSA-248v-346w-9cwc"
+          ],
+          "PkgID": "certifi@2024.2.2",
+          "PkgName": "certifi",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/certifi@2024.2.2",
+            "UID": "352296bad3dd10f8",
+            "BOMRef": "pkg:pypi/certifi@2024.2.2"
+          },
+          "InstalledVersion": "2024.2.2",
+          "FixedVersion": "2024.7.4",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-39689",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:15c01f49cf6c280eac9da6da526408a67bb59c16cf25268d6eea1b56a309816e",
+          "Title": "python-certifi: Remove root certificates from `GLOBALTRUST` from the root store",
+          "Description": "Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. Certifi starting in 2021.5.30 and prior to 2024.7.4 recognized root certificates from `GLOBALTRUST`. Certifi 2024.7.04 removes root certificates from `GLOBALTRUST` from the root store. These are in the process of being removed from Mozilla's trust store. `GLOBALTRUST`'s root certificates are being removed pursuant to an investigation which identified \"long-running and unresolved compliance issues.\"",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-345"
+          ],
+          "VendorSeverity": {
+            "amazon": 1,
+            "ghsa": 1,
+            "nvd": 3,
+            "photon": 3,
+            "redhat": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2024-39689",
+            "https://github.com/certifi/python-certifi",
+            "https://github.com/certifi/python-certifi/commit/bd8153872e9c6fc98f4023df9c2deaffea2fa463",
+            "https://github.com/certifi/python-certifi/security/advisories/GHSA-248v-346w-9cwc",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/certifi/PYSEC-2024-230.yaml",
+            "https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/XpknYMPO8dI",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-39689",
+            "https://security.netapp.com/advisory/ntap-20241206-0001",
+            "https://security.netapp.com/advisory/ntap-20241206-0001/",
+            "https://www.cve.org/CVERecord?id=CVE-2024-39689"
+          ],
+          "PublishedDate": "2024-07-05T19:15:10.247Z",
+          "LastModifiedDate": "2026-06-17T07:42:28.64Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45409",
+          "VendorIDs": [
+            "GHSA-65pc-fj4g-8rjx"
+          ],
+          "PkgID": "idna@3.7",
+          "PkgName": "idna",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/idna@3.7",
+            "UID": "25b79d4011a74c49",
+            "BOMRef": "pkg:pypi/idna@3.7"
+          },
+          "InstalledVersion": "3.7",
+          "FixedVersion": "3.15",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45409",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:daf3d137d0de254edc3fac94316541843ae6c133d7ae6e16a41c2ba84da1b867",
+          "Title": "python-idna: idna: Denial of Service via specially crafted long inputs",
+          "Description": "Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior to 3.15, payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` function prior to length rejection, and for high values of `N` will take a long time to process. This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. A specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service. Starting in version 3.14, the function rejects long inputs as soon as practicable prior to any further processing to minimize resource consumption. In version 3.15, this approach was extended to lesser used alternate functions (i.e. per-label conversions and codec support). A workaround is available. Domain names cannot exceed 253 characters in length. If this length limit is enforced prior to passing the domain to the `idna.encode()` function, it should no longer consume significant resources. This is triggered by arbitrarily large inputs that would not occur in normal usage, but may be passed to the library assuming there is no preliminary input validation by the higher-level application.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-1333"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2,
+            "nvd": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+              "V3Score": 5.3,
+              "V40Score": 6.9
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-45409",
+            "https://github.com/kjd/idna",
+            "https://github.com/kjd/idna/security/advisories/GHSA-65pc-fj4g-8rjx",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/idna/PYSEC-2026-215.yaml",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-45409",
+            "https://ubuntu.com/security/notices/USN-8549-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-45409"
+          ],
+          "PublishedDate": "2026-06-05T23:16:43.343Z",
+          "LastModifiedDate": "2026-07-23T07:10:00.113Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-35195",
+          "VendorIDs": [
+            "GHSA-9wx4-h78v-vm56"
+          ],
+          "PkgID": "requests@2.31.0",
+          "PkgName": "requests",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/requests@2.31.0",
+            "UID": "6df26ab3f572c126",
+            "BOMRef": "pkg:pypi/requests@2.31.0"
+          },
+          "InstalledVersion": "2.31.0",
+          "FixedVersion": "2.32.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-35195",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:a9f956f3eadf88bdae0afbfe91f0510774b1e3d64b36a24f78ee7c17d674fe82",
+          "Title": "requests: subsequent requests to the same host ignore cert verification",
+          "Description": "Requests is a HTTP library. Prior to 2.32.0, when making requests through a Requests `Session`, if the first request is made with `verify=False` to disable cert verification, all subsequent requests to the same host will continue to ignore cert verification regardless of changes to the value of `verify`. This behavior will continue for the lifecycle of the connection in the connection pool. This vulnerability is fixed in 2.32.0.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-670"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+              "V3Score": 5.6
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+              "V3Score": 5.6
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:7049",
+            "https://access.redhat.com/security/cve/CVE-2024-35195",
+            "https://bugzilla.redhat.com/2282114",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2282114",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-35195",
+            "https://errata.almalinux.org/9/ALSA-2025-7049.html",
+            "https://errata.rockylinux.org/RLSA-2025:7049",
+            "https://github.com/psf/requests",
+            "https://github.com/psf/requests/commit/a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
+            "https://github.com/psf/requests/pull/6655",
+            "https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56",
+            "https://linux.oracle.com/cve/CVE-2024-35195.html",
+            "https://linux.oracle.com/errata/ELSA-2025-7049.html",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/IYLSNK5TL46Q6XPRVMHVWS63MVJQOK4Q",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/IYLSNK5TL46Q6XPRVMHVWS63MVJQOK4Q/",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/N7WP6EYDSUOCOJYHDK5NX43PYZ4SNHGZ",
+            "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/N7WP6EYDSUOCOJYHDK5NX43PYZ4SNHGZ/",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-35195",
+            "https://ubuntu.com/security/notices/USN-8344-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-35195"
+          ],
+          "PublishedDate": "2024-05-20T21:15:09.99Z",
+          "LastModifiedDate": "2026-06-17T07:34:31.23Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-47081",
+          "VendorIDs": [
+            "GHSA-9hjg-9r4m-mvj7"
+          ],
+          "PkgID": "requests@2.31.0",
+          "PkgName": "requests",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/requests@2.31.0",
+            "UID": "6df26ab3f572c126",
+            "BOMRef": "pkg:pypi/requests@2.31.0"
+          },
+          "InstalledVersion": "2.31.0",
+          "FixedVersion": "2.32.4",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-47081",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:733f919355b790a2fd26e442a379aac79ebc22e6e53e740bf9a54fe5170350b7",
+          "Title": "requests: Requests vulnerable to .netrc credentials leak via malicious URLs",
+          "Description": "Requests is a HTTP library. Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs. Users should upgrade to version 2.32.4 to receive a fix. For older versions of Requests, use of the .netrc file can be disabled with `trust_env=False` on one's Requests Session.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-522"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "http://seclists.org/fulldisclosure/2025/Jun/2",
+            "http://www.openwall.com/lists/oss-security/2025/06/03/11",
+            "http://www.openwall.com/lists/oss-security/2025/06/03/9",
+            "http://www.openwall.com/lists/oss-security/2025/06/04/1",
+            "http://www.openwall.com/lists/oss-security/2025/06/04/6",
+            "https://access.redhat.com/errata/RHSA-2025:12519",
+            "https://access.redhat.com/security/cve/CVE-2024-47081",
+            "https://bugzilla.redhat.com/2371272",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2371272",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-47081",
+            "https://errata.almalinux.org/9/ALSA-2025-12519.html",
+            "https://errata.rockylinux.org/RLSA-2025:12519",
+            "https://github.com/psf/requests",
+            "https://github.com/psf/requests/commit/96ba401c1296ab1dda74a2365ef36d88f7d144ef",
+            "https://github.com/psf/requests/pull/6965",
+            "https://github.com/psf/requests/security/advisories/GHSA-9hjg-9r4m-mvj7",
+            "https://linux.oracle.com/cve/CVE-2024-47081.html",
+            "https://linux.oracle.com/errata/ELSA-2025-14999.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-47081",
+            "https://requests.readthedocs.io/en/latest/api/#requests.Session.trust_env",
+            "https://seclists.org/fulldisclosure/2025/Jun/2",
+            "https://ubuntu.com/security/notices/USN-7568-1",
+            "https://ubuntu.com/security/notices/USN-7762-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-47081",
+            "https://www.openwall.com/lists/oss-security/2025/06/03/9"
+          ],
+          "PublishedDate": "2025-06-09T18:15:24.983Z",
+          "LastModifiedDate": "2026-06-17T07:56:30.697Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-25645",
+          "VendorIDs": [
+            "GHSA-gc5v-m9x4-r6x2"
+          ],
+          "PkgID": "requests@2.31.0",
+          "PkgName": "requests",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/requests@2.31.0",
+            "UID": "6df26ab3f572c126",
+            "BOMRef": "pkg:pypi/requests@2.31.0"
+          },
+          "InstalledVersion": "2.31.0",
+          "FixedVersion": "2.33.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-25645",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:aeaeb190ca805515baf1a4ee239782cf593eb56cbf938a8382f5a015479c69c5",
+          "Title": "requests: Requests: Security bypass due to predictable temporary file creation",
+          "Description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-377"
+          ],
+          "VendorSeverity": {
+            "azure": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "photon": 2,
+            "redhat": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 4.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 5.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N",
+              "V3Score": 4.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-25645",
+            "https://github.com/psf/requests",
+            "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7",
+            "https://github.com/psf/requests/releases/tag/v2.33.0",
+            "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-25645",
+            "https://www.cve.org/CVERecord?id=CVE-2026-25645"
+          ],
+          "PublishedDate": "2026-03-25T17:16:52.97Z",
+          "LastModifiedDate": "2026-06-17T10:25:00.443Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-6345",
+          "VendorIDs": [
+            "GHSA-cx63-2mw6-8hw5"
+          ],
+          "PkgID": "setuptools@69.2.0",
+          "PkgName": "setuptools",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/setuptools@69.2.0",
+            "UID": "ebba53542386a454",
+            "BOMRef": "pkg:pypi/setuptools@69.2.0"
+          },
+          "InstalledVersion": "69.2.0",
+          "FixedVersion": "70.0.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-6345",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:6b6bddb014d596251cb88066a225584d08f1552adb4f4e0203d96d4318132d08",
+          "Title": "pypa/setuptools: Remote code execution via download functions in the package_index module in pypa/setuptools",
+          "Description": "A vulnerability in the package_index module of pypa/setuptools versions up to 69.1.1 allows for remote code execution via its download functions. These functions, which are used to download packages from URLs provided by users or retrieved from package index servers, are susceptible to code injection. If these functions are exposed to user-controlled inputs, such as package URLs, they can execute arbitrary commands on the system. The issue is fixed in version 70.0.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-94"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "bitnami": 3,
+            "cbl-mariner": 3,
+            "ghsa": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 8.8,
+              "V40Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2024:6726",
+            "https://access.redhat.com/security/cve/CVE-2024-6345",
+            "https://bugzilla.redhat.com/2297771",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2297771",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6345",
+            "https://errata.almalinux.org/9/ALSA-2024-6726.html",
+            "https://errata.rockylinux.org/RLSA-2024:6726",
+            "https://github.com/advisories/GHSA-cx63-2mw6-8hw5",
+            "https://github.com/pypa/setuptools",
+            "https://github.com/pypa/setuptools/commit/88807c7062788254f654ea8c03427adc859321f0",
+            "https://github.com/pypa/setuptools/pull/4332",
+            "https://huntr.com/bounties/d6362117-ad57-4e83-951f-b8141c6e7ca5",
+            "https://linux.oracle.com/cve/CVE-2024-6345.html",
+            "https://linux.oracle.com/errata/ELSA-2024-6726.html",
+            "https://lists.debian.org/debian-lts-announce/2024/09/msg00018.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-6345",
+            "https://ubuntu.com/security/notices/USN-7002-1",
+            "https://www.cve.org/CVERecord?id=CVE-2024-6345"
+          ],
+          "PublishedDate": "2024-07-15T01:15:01.73Z",
+          "LastModifiedDate": "2026-06-17T08:17:49.463Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-47273",
+          "VendorIDs": [
+            "GHSA-5rjg-fvgr-3xxf"
+          ],
+          "PkgID": "setuptools@69.2.0",
+          "PkgName": "setuptools",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/setuptools@69.2.0",
+            "UID": "ebba53542386a454",
+            "BOMRef": "pkg:pypi/setuptools@69.2.0"
+          },
+          "InstalledVersion": "69.2.0",
+          "FixedVersion": "78.1.1",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47273",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:f7257a8005429c31c5a6c41e30af948073898af7790c99ccc939668cb30cf08d",
+          "Title": "setuptools: Path Traversal Vulnerability in setuptools PackageIndex",
+          "Description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to version 78.1.1. An attacker would be allowed to write files to arbitrary locations on the filesystem with the permissions of the process running the Python code, which could escalate to remote code execution depending on the context. Version 78.1.1 fixes the issue.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-22"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 3,
+            "azure": 3,
+            "bitnami": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 2,
+            "photon": 3,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P",
+              "V40Score": 7.7
+            },
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P",
+              "V40Score": 7.7
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+              "V3Score": 7.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2025:13578",
+            "https://access.redhat.com/security/cve/CVE-2025-47273",
+            "https://bugzilla.redhat.com/2366982",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2366982",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47273",
+            "https://errata.almalinux.org/9/ALSA-2025-13578.html",
+            "https://errata.rockylinux.org/RLSA-2025:10407",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2025-49.yaml",
+            "https://github.com/pypa/setuptools",
+            "https://github.com/pypa/setuptools/blob/6ead555c5fb29bc57fe6105b1bffc163f56fd558/setuptools/package_index.py#L810C1-L825C88",
+            "https://github.com/pypa/setuptools/commit/250a6d17978f9f6ac3ac887091f2d32886fbbb0b",
+            "https://github.com/pypa/setuptools/issues/4946",
+            "https://github.com/pypa/setuptools/security/advisories/GHSA-5rjg-fvgr-3xxf",
+            "https://linux.oracle.com/cve/CVE-2025-47273.html",
+            "https://linux.oracle.com/errata/ELSA-2025-9940.html",
+            "https://lists.debian.org/debian-lts-announce/2025/05/msg00035.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-47273",
+            "https://ubuntu.com/security/notices/USN-7544-1",
+            "https://ubuntu.com/security/notices/USN-8010-1",
+            "https://www.cve.org/CVERecord?id=CVE-2025-47273"
+          ],
+          "PublishedDate": "2025-05-17T16:15:19.11Z",
+          "LastModifiedDate": "2026-06-17T09:27:38.827Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-59890",
+          "VendorIDs": [
+            "GHSA-h35f-9h28-mq5c"
+          ],
+          "PkgID": "setuptools@69.2.0",
+          "PkgName": "setuptools",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/setuptools@69.2.0",
+            "UID": "ebba53542386a454",
+            "BOMRef": "pkg:pypi/setuptools@69.2.0"
+          },
+          "InstalledVersion": "69.2.0",
+          "FixedVersion": "83.0.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-59890",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:4312167a3e5b18a20131b397eede15ec2c38422ad1197f841354d2a3b858263a",
+          "Title": "setuptools: setuptools: MANIFEST.in exclusion bypass in sdist via Unicode normalization collision (NFC/NFD)",
+          "Description": "setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. Prior to 83.0.0, FileList applied MANIFEST.in exclude, global-exclude, recursive-exclude, and prune directives by matching compiled glob patterns against on-disk file names without Unicode normalization, so on macOS APFS or HFS+ an NFD file name could bypass an NFC exclusion rule and be packed into a source distribution. This issue is fixed in version 83.0.0.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-176",
+            "CWE-697"
+          ],
+          "VendorSeverity": {
+            "bitnami": 2,
+            "ghsa": 2,
+            "redhat": 2
+          },
+          "CVSS": {
+            "bitnami": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+              "V3Score": 6.1
+            },
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+              "V3Score": 6.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+              "V3Score": 6.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-59890",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2026-3447.yaml",
+            "https://github.com/pypa/setuptools",
+            "https://github.com/pypa/setuptools/commit/dd9f436a36486b4cb8a4c70a2321548b0be09b8f",
+            "https://github.com/pypa/setuptools/releases/tag/v83.0.0",
+            "https://github.com/pypa/setuptools/security/advisories/GHSA-h35f-9h28-mq5c",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-59890",
+            "https://www.cve.org/CVERecord?id=CVE-2026-59890"
+          ],
+          "PublishedDate": "2026-07-08T17:17:27.02Z",
+          "LastModifiedDate": "2026-07-13T17:04:58.427Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-66418",
+          "VendorIDs": [
+            "GHSA-gm62-xv2j-4w53"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.6.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66418",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:f042a29ae4cb6d4ee8841a0eb9ae95e0b57bed827e41f5dc71c47888975a9c7f",
+          "Title": "urllib3: urllib3: Unbounded decompression chain leads to resource exhaustion",
+          "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.24 and prior to 2.6.0, the number of links in the decompression chain was unbounded allowing a malicious server to insert a virtually unlimited number of compression steps leading to high CPU usage and massive memory allocation for the decompressed data. This vulnerability is fixed in 2.6.0.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "cbl-mariner": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+              "V40Score": 8.9
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:1239",
+            "https://access.redhat.com/security/cve/CVE-2025-66418",
+            "https://bugzilla.redhat.com/2419455",
+            "https://bugzilla.redhat.com/2419467",
+            "https://bugzilla.redhat.com/2427726",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419455",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419467",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2427726",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66418",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
+            "https://errata.almalinux.org/9/ALSA-2026-1239.html",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/24d7b67eac89f94e11003424bcf0d8f7b72222a8",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-gm62-xv2j-4w53",
+            "https://linux.oracle.com/cve/CVE-2025-66418.html",
+            "https://linux.oracle.com/errata/ELSA-2026-1254.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-66418",
+            "https://ubuntu.com/security/notices/USN-7927-1",
+            "https://ubuntu.com/security/notices/USN-8010-1",
+            "https://ubuntu.com/security/notices/USN-8344-1",
+            "https://www.cve.org/CVERecord?id=CVE-2025-66418",
+            "https://www.openwall.com/lists/oss-security/2025/12/05/4"
+          ],
+          "PublishedDate": "2025-12-05T16:15:51.053Z",
+          "LastModifiedDate": "2026-06-17T09:56:48.383Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-66471",
+          "VendorIDs": [
+            "GHSA-2xpw-w6gg-jr37"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.6.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-66471",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:975c6507f700706f2530a1bd57aecd1cc9b84d01af235e5477b169bc5bad5943",
+          "Title": "urllib3: urllib3 Streaming API improperly handles highly compressed data",
+          "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.0 and prior to 2.6.0, the Streaming API improperly handles highly compressed data. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When streaming a compressed response, urllib3 can perform decoding or decompression based on the HTTP Content-Encoding header (e.g., gzip, deflate, br, or zstd). The library must read compressed data from the network and decompress it until the requested chunk size is met. Any resulting decompressed data that exceeds the requested amount is held in an internal buffer for the next read operation. The decompression logic could cause urllib3 to fully decode a small amount of highly compressed data in a single operation. This can result in excessive resource consumption (high CPU usage and massive memory allocation for the decompressed data.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-409"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "cbl-mariner": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+              "V40Score": 8.9
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:1239",
+            "https://access.redhat.com/security/cve/CVE-2025-66471",
+            "https://bugzilla.redhat.com/2419455",
+            "https://bugzilla.redhat.com/2419467",
+            "https://bugzilla.redhat.com/2427726",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419455",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419467",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2427726",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66418",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
+            "https://errata.almalinux.org/9/ALSA-2026-1239.html",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/c19571de34c47de3a766541b041637ba5f716ed7",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-2xpw-w6gg-jr37",
+            "https://linux.oracle.com/cve/CVE-2025-66471.html",
+            "https://linux.oracle.com/errata/ELSA-2026-1254.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-66471",
+            "https://ubuntu.com/security/notices/USN-7927-1",
+            "https://ubuntu.com/security/notices/USN-7927-2",
+            "https://ubuntu.com/security/notices/USN-7927-3",
+            "https://ubuntu.com/security/notices/USN-8344-1",
+            "https://ubuntu.com/security/notices/USN-8344-2",
+            "https://ubuntu.com/security/notices/USN-8344-3",
+            "https://www.cve.org/CVERecord?id=CVE-2025-66471",
+            "https://www.openwall.com/lists/oss-security/2025/12/05/4"
+          ],
+          "PublishedDate": "2025-12-05T17:16:04.4Z",
+          "LastModifiedDate": "2026-06-17T09:56:53.65Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-21441",
+          "VendorIDs": [
+            "GHSA-38jv-5279-wg99"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.6.3",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-21441",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:49c686a071e9def92386bad1c9f72fefb0d6261a0c70b4bbb5214121bc5bb7dd",
+          "Title": "urllib3: urllib3 vulnerable to decompression-bomb safeguard bypass when following HTTP redirects (streaming API)",
+          "Description": "urllib3 is an HTTP client library for Python. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. urllib3 can perform decoding or decompression based on the HTTP `Content-Encoding` header (e.g., `gzip`, `deflate`, `br`, or `zstd`). When using the streaming API, the library decompresses only the necessary bytes, enabling partial content consumption. Starting in version 1.22 and prior to version 2.6.3, for HTTP redirect responses, the library would read the entire response body to drain the connection and decompress the content unnecessarily. This decompression occurred even before any read methods were called, and configured read limits did not restrict the amount of decompressed data. As a result, there was no safeguard against decompression bombs. A malicious server could exploit this to trigger excessive resource consumption on the client. Applications and libraries are affected when they stream content from untrusted sources by setting `preload_content=False` when they do not disable redirects. Users should upgrade to at least urllib3 v2.6.3, in which the library does not decode content of redirect responses when `preload_content=False`. If upgrading is not immediately possible, disable redirects by setting `redirect=False` for requests to untrusted source.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-409"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 3,
+            "cbl-mariner": 3,
+            "ghsa": 3,
+            "nvd": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H",
+              "V3Score": 7.5,
+              "V40Score": 8.9
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:0981",
+            "https://access.redhat.com/errata/RHSA-2026:0990",
+            "https://access.redhat.com/errata/RHSA-2026:10184",
+            "https://access.redhat.com/errata/RHSA-2026:1038",
+            "https://access.redhat.com/errata/RHSA-2026:1041",
+            "https://access.redhat.com/errata/RHSA-2026:1042",
+            "https://access.redhat.com/errata/RHSA-2026:1086",
+            "https://access.redhat.com/errata/RHSA-2026:1087",
+            "https://access.redhat.com/errata/RHSA-2026:1088",
+            "https://access.redhat.com/errata/RHSA-2026:1089",
+            "https://access.redhat.com/errata/RHSA-2026:1166",
+            "https://access.redhat.com/errata/RHSA-2026:1168",
+            "https://access.redhat.com/errata/RHSA-2026:1176",
+            "https://access.redhat.com/errata/RHSA-2026:1224",
+            "https://access.redhat.com/errata/RHSA-2026:1226",
+            "https://access.redhat.com/errata/RHSA-2026:1239",
+            "https://access.redhat.com/errata/RHSA-2026:1240",
+            "https://access.redhat.com/errata/RHSA-2026:1241",
+            "https://access.redhat.com/errata/RHSA-2026:1254",
+            "https://access.redhat.com/errata/RHSA-2026:1485",
+            "https://access.redhat.com/errata/RHSA-2026:14877",
+            "https://access.redhat.com/errata/RHSA-2026:1504",
+            "https://access.redhat.com/errata/RHSA-2026:1546",
+            "https://access.redhat.com/errata/RHSA-2026:1596",
+            "https://access.redhat.com/errata/RHSA-2026:1599",
+            "https://access.redhat.com/errata/RHSA-2026:1609",
+            "https://access.redhat.com/errata/RHSA-2026:1618",
+            "https://access.redhat.com/errata/RHSA-2026:1619",
+            "https://access.redhat.com/errata/RHSA-2026:1652",
+            "https://access.redhat.com/errata/RHSA-2026:1674",
+            "https://access.redhat.com/errata/RHSA-2026:1676",
+            "https://access.redhat.com/errata/RHSA-2026:1693",
+            "https://access.redhat.com/errata/RHSA-2026:1704",
+            "https://access.redhat.com/errata/RHSA-2026:1706",
+            "https://access.redhat.com/errata/RHSA-2026:1712",
+            "https://access.redhat.com/errata/RHSA-2026:1717",
+            "https://access.redhat.com/errata/RHSA-2026:1726",
+            "https://access.redhat.com/errata/RHSA-2026:1729",
+            "https://access.redhat.com/errata/RHSA-2026:1730",
+            "https://access.redhat.com/errata/RHSA-2026:1734",
+            "https://access.redhat.com/errata/RHSA-2026:1735",
+            "https://access.redhat.com/errata/RHSA-2026:1736",
+            "https://access.redhat.com/errata/RHSA-2026:17456",
+            "https://access.redhat.com/errata/RHSA-2026:17457",
+            "https://access.redhat.com/errata/RHSA-2026:17460",
+            "https://access.redhat.com/errata/RHSA-2026:17461",
+            "https://access.redhat.com/errata/RHSA-2026:17462",
+            "https://access.redhat.com/errata/RHSA-2026:17463",
+            "https://access.redhat.com/errata/RHSA-2026:1791",
+            "https://access.redhat.com/errata/RHSA-2026:1792",
+            "https://access.redhat.com/errata/RHSA-2026:1793",
+            "https://access.redhat.com/errata/RHSA-2026:1794",
+            "https://access.redhat.com/errata/RHSA-2026:1803",
+            "https://access.redhat.com/errata/RHSA-2026:1805",
+            "https://access.redhat.com/errata/RHSA-2026:1942",
+            "https://access.redhat.com/errata/RHSA-2026:1957",
+            "https://access.redhat.com/errata/RHSA-2026:19712",
+            "https://access.redhat.com/errata/RHSA-2026:2106",
+            "https://access.redhat.com/errata/RHSA-2026:2126",
+            "https://access.redhat.com/errata/RHSA-2026:2137",
+            "https://access.redhat.com/errata/RHSA-2026:2139",
+            "https://access.redhat.com/errata/RHSA-2026:2144",
+            "https://access.redhat.com/errata/RHSA-2026:2256",
+            "https://access.redhat.com/errata/RHSA-2026:2456",
+            "https://access.redhat.com/errata/RHSA-2026:2500",
+            "https://access.redhat.com/errata/RHSA-2026:25127",
+            "https://access.redhat.com/errata/RHSA-2026:2563",
+            "https://access.redhat.com/errata/RHSA-2026:2681",
+            "https://access.redhat.com/errata/RHSA-2026:2695",
+            "https://access.redhat.com/errata/RHSA-2026:2717",
+            "https://access.redhat.com/errata/RHSA-2026:2718",
+            "https://access.redhat.com/errata/RHSA-2026:2723",
+            "https://access.redhat.com/errata/RHSA-2026:2728",
+            "https://access.redhat.com/errata/RHSA-2026:2760",
+            "https://access.redhat.com/errata/RHSA-2026:2762",
+            "https://access.redhat.com/errata/RHSA-2026:2764",
+            "https://access.redhat.com/errata/RHSA-2026:2765",
+            "https://access.redhat.com/errata/RHSA-2026:28043",
+            "https://access.redhat.com/errata/RHSA-2026:28441",
+            "https://access.redhat.com/errata/RHSA-2026:2900",
+            "https://access.redhat.com/errata/RHSA-2026:2911",
+            "https://access.redhat.com/errata/RHSA-2026:2919",
+            "https://access.redhat.com/errata/RHSA-2026:2924",
+            "https://access.redhat.com/errata/RHSA-2026:2925",
+            "https://access.redhat.com/errata/RHSA-2026:2926",
+            "https://access.redhat.com/errata/RHSA-2026:3296",
+            "https://access.redhat.com/errata/RHSA-2026:33154",
+            "https://access.redhat.com/errata/RHSA-2026:3406",
+            "https://access.redhat.com/errata/RHSA-2026:3444",
+            "https://access.redhat.com/errata/RHSA-2026:3461",
+            "https://access.redhat.com/errata/RHSA-2026:3462",
+            "https://access.redhat.com/errata/RHSA-2026:3713",
+            "https://access.redhat.com/errata/RHSA-2026:3782",
+            "https://access.redhat.com/errata/RHSA-2026:3869",
+            "https://access.redhat.com/errata/RHSA-2026:3874",
+            "https://access.redhat.com/errata/RHSA-2026:3884",
+            "https://access.redhat.com/errata/RHSA-2026:3960",
+            "https://access.redhat.com/errata/RHSA-2026:4185",
+            "https://access.redhat.com/errata/RHSA-2026:41928",
+            "https://access.redhat.com/errata/RHSA-2026:4215",
+            "https://access.redhat.com/errata/RHSA-2026:4271",
+            "https://access.redhat.com/errata/RHSA-2026:4466",
+            "https://access.redhat.com/errata/RHSA-2026:4467",
+            "https://access.redhat.com/errata/RHSA-2026:44696",
+            "https://access.redhat.com/errata/RHSA-2026:5459",
+            "https://access.redhat.com/errata/RHSA-2026:6287",
+            "https://access.redhat.com/errata/RHSA-2026:6292",
+            "https://access.redhat.com/errata/RHSA-2026:8151",
+            "https://access.redhat.com/errata/RHSA-2026:8500",
+            "https://access.redhat.com/errata/RHSA-2026:8501",
+            "https://access.redhat.com/security/cve/CVE-2026-21441",
+            "https://bugzilla.redhat.com/2419455",
+            "https://bugzilla.redhat.com/2419467",
+            "https://bugzilla.redhat.com/2427726",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419455",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2419467",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2427726",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66418",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-66471",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-21441",
+            "https://errata.almalinux.org/9/ALSA-2026-1239.html",
+            "https://errata.rockylinux.org/RLSA-2026:1087",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/8864ac407bba8607950025e0979c4c69bc7abc7b",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99",
+            "https://linux.oracle.com/cve/CVE-2026-21441.html",
+            "https://linux.oracle.com/errata/ELSA-2026-1254.html",
+            "https://lists.debian.org/debian-lts-announce/2026/01/msg00017.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-21441",
+            "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-21441.json",
+            "https://ubuntu.com/security/notices/USN-7955-1",
+            "https://ubuntu.com/security/notices/USN-7955-2",
+            "https://ubuntu.com/security/notices/USN-8010-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-21441"
+          ],
+          "PublishedDate": "2026-01-07T22:15:44.04Z",
+          "LastModifiedDate": "2026-07-27T13:16:53.487Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-44431",
+          "VendorIDs": [
+            "GHSA-qccp-gfcp-xxvc"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.7.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-44431",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:79e8d7846256cc8647035413439df60d65791140dccf3823c62f94b0ab57ef4c",
+          "Title": "urllib3: urllib3: Information disclosure via cross-origin redirects forwarding sensitive headers",
+          "Description": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=False) still forward these sensitive headers. This vulnerability is fixed in 2.7.0.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-200"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 2,
+            "azure": 3,
+            "ghsa": 3,
+            "nvd": 2,
+            "oracle-oval": 2,
+            "redhat": 2,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+              "V3Score": 5.3,
+              "V40Score": 8.2
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+              "V3Score": 5.3
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.9
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:28159",
+            "https://access.redhat.com/security/cve/CVE-2026-44431",
+            "https://bugzilla.redhat.com/2477154",
+            "https://bugzilla.redhat.com/2477167",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2477154",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2477167",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-44431",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-44432",
+            "https://errata.almalinux.org/9/ALSA-2026-28159.html",
+            "https://errata.rockylinux.org/RLSA-2026:28158",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc",
+            "https://linux.oracle.com/cve/CVE-2026-44431.html",
+            "https://linux.oracle.com/errata/ELSA-2026-36732.html",
+            "https://lists.debian.org/debian-lts-announce/2026/06/msg00040.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-44431",
+            "https://ubuntu.com/security/notices/USN-8379-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-44431"
+          ],
+          "PublishedDate": "2026-05-13T16:16:57.15Z",
+          "LastModifiedDate": "2026-06-26T12:16:32.423Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-37891",
+          "VendorIDs": [
+            "GHSA-34jh-p97f-mpxf"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "1.26.19, 2.2.2",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-37891",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:4cb647ea5de3e6b9bf811cb7a4349c086b856fb1817524cb511bdb60f04ba9eb",
+          "Title": "urllib3: proxy-authorization request header is not stripped during cross-origin redirects",
+          "Description": " urllib3 is a user-friendly HTTP client library for Python. When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected. However, when sending HTTP requests *without* using urllib3's proxy support, it's possible to accidentally configure the `Proxy-Authorization` header even though it won't have any effect as the request is not using a forwarding proxy or a tunneling proxy. In those cases, urllib3 doesn't treat the `Proxy-Authorization` HTTP header as one carrying authentication material and thus doesn't strip the header on cross-origin redirects. Because this is a highly unlikely scenario, we believe the severity of this vulnerability is low for almost all users. Out of an abundance of caution urllib3 will automatically strip the `Proxy-Authorization` header during cross-origin redirects to avoid the small chance that users are doing this on accident. Users should use urllib3's proxy support or disable automatic redirects to achieve safe processing of the `Proxy-Authorization` header, but we still decided to strip the header by default in order to further protect users who aren't using the correct approach. We believe the number of usages affected by this advisory is low. It requires all of the following to be true to be exploited: 1. Setting the `Proxy-Authorization` header without using urllib3's built-in proxy support. 2. Not disabling HTTP redirects. 3. Either not using an HTTPS origin server or for the proxy or target origin to redirect to a malicious origin. Users are advised to update to either version 1.26.19 or version 2.2.2. Users unable to upgrade may use the `Proxy-Authorization` header with urllib3's `ProxyManager`, disable HTTP redirects using `redirects=False` when sending requests, or not user the `Proxy-Authorization` header as mitigations.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-669"
+          ],
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 1
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 6.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2024:9458",
+            "https://access.redhat.com/security/cve/CVE-2024-37891",
+            "https://bugzilla.redhat.com/2292788",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2292788",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-37891",
+            "https://errata.almalinux.org/9/ALSA-2024-9458.html",
+            "https://errata.rockylinux.org/RLSA-2024:9457",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/40b6d1605814dd1db0a46e202d6e56f2e4c9a468",
+            "https://github.com/urllib3/urllib3/commit/accff72ecc2f6cf5a76d9570198a93ac7c90270e",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf",
+            "https://linux.oracle.com/cve/CVE-2024-37891.html",
+            "https://linux.oracle.com/errata/ELSA-2024-9458.html",
+            "https://lists.debian.org/debian-lts-announce/2024/12/msg00020.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-37891",
+            "https://security.netapp.com/advisory/ntap-20240822-0003",
+            "https://security.netapp.com/advisory/ntap-20240822-0003/",
+            "https://ubuntu.com/security/notices/USN-7084-1",
+            "https://ubuntu.com/security/notices/USN-7084-2",
+            "https://www.cve.org/CVERecord?id=CVE-2024-37891",
+            "https://www.vicarius.io/vsociety/posts/proxy-authorization-header-handling-vulnerability-in-urllib3-cve-2024-37891"
+          ],
+          "PublishedDate": "2024-06-17T20:15:13.45Z",
+          "LastModifiedDate": "2026-06-17T07:38:59.98Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-50181",
+          "VendorIDs": [
+            "GHSA-pq67-6m6q-mj2v"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.5.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-50181",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:12da230482ec793cefdf5b1691eb59365ae65603eb54d5b4915b6b19f3d0d606",
+          "Title": "urllib3: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+          "Description": "urllib3 is a user-friendly HTTP client library for Python. Prior to 2.5.0, it is possible to disable redirects for all requests by instantiating a PoolManager and specifying retries in a way that disable redirects. By default, requests and botocore users are not affected. An application attempting to mitigate SSRF or open redirect vulnerabilities by disabling redirects at the PoolManager level will remain vulnerable. This issue has been patched in version 2.5.0.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-601"
+          ],
+          "VendorSeverity": {
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "photon": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+              "V3Score": 6.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-50181",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/f05b1329126d5be6de501f9d1e3e36738bc08857",
+            "https://github.com/urllib3/urllib3/releases/tag/2.5.0",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-pq67-6m6q-mj2v",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-50181",
+            "https://ubuntu.com/security/notices/USN-7599-1",
+            "https://ubuntu.com/security/notices/USN-7599-2",
+            "https://www.cve.org/CVERecord?id=CVE-2025-50181"
+          ],
+          "PublishedDate": "2025-06-19T01:15:24.453Z",
+          "LastModifiedDate": "2026-06-17T09:34:48.843Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-50182",
+          "VendorIDs": [
+            "GHSA-48p4-8xcf-vxj5"
+          ],
+          "PkgID": "urllib3@2.2.1",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@2.2.1",
+            "UID": "53e77ec62a7535",
+            "BOMRef": "pkg:pypi/urllib3@2.2.1"
+          },
+          "InstalledVersion": "2.2.1",
+          "FixedVersion": "2.5.0",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-50182",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:0777952f9f0558e3a4eff83629a32823ab689dfcd03022f44976d14625391d39",
+          "Title": "urllib3: urllib3 does not control redirects in browsers and Node.js",
+          "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 2.2.0 and prior to 2.5.0, urllib3 does not control redirects in browsers and Node.js. urllib3 supports being used in a Pyodide runtime utilizing the JavaScript Fetch API or falling back on XMLHttpRequest. This means Python libraries can be used to make HTTP requests from a browser or Node.js. Additionally, urllib3 provides a mechanism to control redirects, but the retries and redirect parameters are ignored with Pyodide; the runtime itself determines redirect behavior. This issue has been patched in version 2.5.0.",
+          "Severity": "MEDIUM",
+          "CweIDs": [
+            "CWE-601"
+          ],
+          "VendorSeverity": {
+            "ghsa": 2,
+            "nvd": 2,
+            "redhat": 2,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+              "V3Score": 6.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 5.3
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2025-50182",
+            "https://github.com/urllib3/urllib3",
+            "https://github.com/urllib3/urllib3/commit/7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f",
+            "https://github.com/urllib3/urllib3/releases/tag/2.5.0",
+            "https://github.com/urllib3/urllib3/security/advisories/GHSA-48p4-8xcf-vxj5",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-50182",
+            "https://ubuntu.com/security/notices/USN-7599-1",
+            "https://www.cve.org/CVERecord?id=CVE-2025-50182"
+          ],
+          "PublishedDate": "2025-06-19T02:15:17.967Z",
+          "LastModifiedDate": "2026-06-17T09:34:48.95Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-24049",
+          "VendorIDs": [
+            "GHSA-8rrh-rw8j-w5fx"
+          ],
+          "PkgID": "wheel@0.43.0",
+          "PkgName": "wheel",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/wheel@0.43.0",
+            "UID": "e20738215eb1e6e8",
+            "BOMRef": "pkg:pypi/wheel@0.43.0"
+          },
+          "InstalledVersion": "0.43.0",
+          "FixedVersion": "0.46.2",
+          "Status": "fixed",
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-24049",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:8b10e3f565417d6c2758809bba25934f8a420c742f5b7ab1b48aadb8de374f45",
+          "Title": "wheel: wheel: Privilege Escalation or Arbitrary Code Execution via malicious wheel file unpacking",
+          "Description": "wheel is a command line tool for manipulating Python wheel files, as defined in PEP 427. In versions 0.40.0 through 0.46.1, the unpack function is vulnerable to file permission modification through mishandling of file permissions after extraction. The logic blindly trusts the filename from the archive header for the chmod operation, even though the extraction process itself might have sanitized the path. Attackers can craft a malicious wheel file that, when unpacked, changes the permissions of critical system files (e.g., /etc/passwd, SSH keys, config files), allowing for Privilege Escalation or arbitrary code execution by modifying now-writable scripts. This issue has been fixed in version 0.46.2.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-22",
+            "CWE-732"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 3,
+            "nvd": 2,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+              "V3Score": 7.1
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+              "V3Score": 5.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+              "V3Score": 7.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:10184",
+            "https://access.redhat.com/errata/RHSA-2026:13545",
+            "https://access.redhat.com/errata/RHSA-2026:14020",
+            "https://access.redhat.com/errata/RHSA-2026:1504",
+            "https://access.redhat.com/errata/RHSA-2026:17599",
+            "https://access.redhat.com/errata/RHSA-2026:1902",
+            "https://access.redhat.com/errata/RHSA-2026:1939",
+            "https://access.redhat.com/errata/RHSA-2026:1942",
+            "https://access.redhat.com/errata/RHSA-2026:19712",
+            "https://access.redhat.com/errata/RHSA-2026:20089",
+            "https://access.redhat.com/errata/RHSA-2026:2090",
+            "https://access.redhat.com/errata/RHSA-2026:2106",
+            "https://access.redhat.com/errata/RHSA-2026:2139",
+            "https://access.redhat.com/errata/RHSA-2026:2675",
+            "https://access.redhat.com/errata/RHSA-2026:2681",
+            "https://access.redhat.com/errata/RHSA-2026:2694",
+            "https://access.redhat.com/errata/RHSA-2026:2695",
+            "https://access.redhat.com/errata/RHSA-2026:2710",
+            "https://access.redhat.com/errata/RHSA-2026:2754",
+            "https://access.redhat.com/errata/RHSA-2026:2762",
+            "https://access.redhat.com/errata/RHSA-2026:2823",
+            "https://access.redhat.com/errata/RHSA-2026:2865",
+            "https://access.redhat.com/errata/RHSA-2026:2866",
+            "https://access.redhat.com/errata/RHSA-2026:2900",
+            "https://access.redhat.com/errata/RHSA-2026:2925",
+            "https://access.redhat.com/errata/RHSA-2026:3461",
+            "https://access.redhat.com/errata/RHSA-2026:3462",
+            "https://access.redhat.com/errata/RHSA-2026:3713",
+            "https://access.redhat.com/errata/RHSA-2026:3782",
+            "https://access.redhat.com/errata/RHSA-2026:3958",
+            "https://access.redhat.com/errata/RHSA-2026:3959",
+            "https://access.redhat.com/errata/RHSA-2026:3960",
+            "https://access.redhat.com/errata/RHSA-2026:4185",
+            "https://access.redhat.com/errata/RHSA-2026:4215",
+            "https://access.redhat.com/errata/RHSA-2026:4271",
+            "https://access.redhat.com/errata/RHSA-2026:4942",
+            "https://access.redhat.com/errata/RHSA-2026:5119",
+            "https://access.redhat.com/errata/RHSA-2026:6192",
+            "https://access.redhat.com/errata/RHSA-2026:6555",
+            "https://access.redhat.com/errata/RHSA-2026:6562",
+            "https://access.redhat.com/errata/RHSA-2026:6565",
+            "https://access.redhat.com/errata/RHSA-2026:7250",
+            "https://access.redhat.com/security/cve/CVE-2026-24049",
+            "https://bugzilla.redhat.com/2431959",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
+            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
+            "https://errata.rockylinux.org/RLSA-2026:1939",
+            "https://github.com/pypa/wheel",
+            "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",
+            "https://github.com/pypa/wheel/commit/934fe177ff912c8e03d5ae951d3805e1fd90ba5e",
+            "https://github.com/pypa/wheel/releases/tag/0.46.2",
+            "https://github.com/pypa/wheel/security/advisories/GHSA-8rrh-rw8j-w5fx",
+            "https://linux.oracle.com/cve/CVE-2026-24049.html",
+            "https://linux.oracle.com/errata/ELSA-2026-2090.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-24049",
+            "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-24049.json",
+            "https://ubuntu.com/security/notices/USN-8221-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-24049"
+          ],
+          "PublishedDate": "2026-01-22T05:16:23.157Z",
+          "LastModifiedDate": "2026-07-28T13:17:38.633Z"
+        }
+      ]
+    }
+  ]
+}

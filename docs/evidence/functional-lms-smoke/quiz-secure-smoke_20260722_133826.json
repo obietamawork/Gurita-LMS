@@ -1,0 +1,73 @@
+﻿{
+    "generated_at":  "2026-07-22T13:38:26.7407148+07:00",
+    "failed":  0,
+    "checks":  [
+                   {
+                       "name":  "laravel cache clear",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "login:teacher",
+                       "ok":  true,
+                       "detail":  "guru@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "login:student",
+                       "ok":  true,
+                       "detail":  "siswa@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "temporary draft course created",
+                       "ok":  true,
+                       "detail":  "a25156b0-7c6f-4ebb-94ef-2044b6ebb759"
+                   },
+                   {
+                       "name":  "temporary module created",
+                       "ok":  true,
+                       "detail":  "a25156b1-4d89-4d93-a680-a6935f6c4a13"
+                   },
+                   {
+                       "name":  "temporary quiz lesson created",
+                       "ok":  true,
+                       "detail":  "a25156b1-9e93-4fdb-8617-534c72a764e1"
+                   },
+                   {
+                       "name":  "temporary student enrollment created",
+                       "ok":  true,
+                       "detail":  "a25156b1-e8ab-47f2-ae70-91bd164c222c"
+                   },
+                   {
+                       "name":  "draft course quiz bootstrap rejected",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "temporary course published",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "official quiz bootstrap",
+                       "ok":  true,
+                       "detail":  "a25156b2-c597-4476-835b-093a4d734154"
+                   },
+                   {
+                       "name":  "empty quiz submit rejected",
+                       "ok":  true,
+                       "detail":  "HTTP 422"
+                   },
+                   {
+                       "name":  "temporary enrollment cleanup",
+                       "ok":  true,
+                       "detail":  "a25156b1-e8ab-47f2-ae70-91bd164c222c"
+                   },
+                   {
+                       "name":  "temporary course cleanup",
+                       "ok":  true,
+                       "detail":  "a25156b0-7c6f-4ebb-94ef-2044b6ebb759"
+                   }
+               ],
+    "total":  13,
+    "passed":  13
+}

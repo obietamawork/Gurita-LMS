@@ -1,0 +1,32 @@
+﻿{
+    "timestamp":  "2026-07-29T03:19:11.7900105+07:00",
+    "methodology":  "Implementation-level ablation against the real Laravel backend. All variants use the same dataset path, sample counts, and PowerShell random seed. Research switches are ignored outside local/testing environments.",
+    "random_seed":  20260729,
+    "per_attack_scenario":  50,
+    "normal_requests":  100,
+    "variants":  [
+                     {
+                         "variant":  "no_ids",
+                         "random_seed":  20260729,
+                         "attack_cases":  450,
+                         "normal_cases":  100,
+                         "detection_rate_percent":  0,
+                         "false_positive_rate_percent":  0,
+                         "detected_attacks":  0,
+                         "false_positives":  0,
+                         "stored_alert_rows":  0,
+                         "alert_occurrences":  0,
+                         "dedup_compression_ratio":  0,
+                         "elapsed_seconds":  223.71,
+                         "feature_toggles":  {
+                                                 "research_ablation_enabled":  true,
+                                                 "detection_enabled":  false,
+                                                 "deduplication_enabled":  true,
+                                                 "llm_triage_enabled":  false
+                                             },
+                         "interpretation":  "Research control: threat detection and alert creation disabled.",
+                         "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\no_ids\\backend-massive-results_20260729_031858.json"
+                     }
+                 ],
+    "production_defaults_restored":  true
+}

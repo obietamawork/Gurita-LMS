@@ -1,0 +1,119 @@
+﻿{
+    "passed":  19,
+    "pass_rate":  86.36,
+    "generated_at":  "2026-08-05T03:32:39.5563273+07:00",
+    "failed":  3,
+    "total":  22,
+    "checks":  [
+                   {
+                       "name":  "laravel cache clear",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "backend health",
+                       "ok":  true,
+                       "detail":  "gurita-backend"
+                   },
+                   {
+                       "name":  "public cannot browse courses",
+                       "ok":  true,
+                       "detail":  "HTTP 401"
+                   },
+                   {
+                       "name":  "public categories",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "login:admin",
+                       "ok":  false,
+                       "detail":  "no working seed credential"
+                   },
+                   {
+                       "name":  "login:teacher",
+                       "ok":  true,
+                       "detail":  "guru@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "login:student",
+                       "ok":  false,
+                       "detail":  "no working seed credential"
+                   },
+                   {
+                       "name":  "login:auditor",
+                       "ok":  false,
+                       "detail":  "no working seed credential"
+                   },
+                   {
+                       "name":  "auth me:teacher",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher stats",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher courses",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher activities",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher submissions",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher review overview",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher pending quiz attempts",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher departments",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher grade levels",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher classrooms",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher academic years",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher my courses compatibility",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "rbac teacher cannot access auditor ids",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor isolation skipped",
+                       "ok":  true,
+                       "detail":  "no real auditor token; fallback admin used only for auditor route availability"
+                   }
+               ]
+}

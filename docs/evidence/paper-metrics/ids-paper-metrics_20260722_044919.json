@@ -1,0 +1,301 @@
+﻿{
+    "generated_at":  "2026-07-22T04:49:19",
+    "source_evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json",
+    "script":  "scripts/ids-paper-metrics.ps1",
+    "confidence_interval_method":  "Wilson score interval, 95% confidence",
+    "overall":  {
+                    "detection_rate":  {
+                                           "successes":  8801,
+                                           "total":  9000,
+                                           "rate":  0.977889,
+                                           "lower":  0.974641,
+                                           "upper":  0.980729,
+                                           "rate_percent":  97.79,
+                                           "lower_percent":  97.46,
+                                           "upper_percent":  98.07,
+                                           "confidence_level":  0.95,
+                                           "method":  "wilson"
+                                       },
+                    "false_positive_rate":  {
+                                                "successes":  0,
+                                                "total":  1000,
+                                                "rate":  0,
+                                                "lower":  0,
+                                                "upper":  0.003827,
+                                                "rate_percent":  0,
+                                                "lower_percent":  0,
+                                                "upper_percent":  0.38,
+                                                "confidence_level":  0.95,
+                                                "method":  "wilson"
+                                            },
+                    "attack_requests":  9000,
+                    "detected_attacks":  8801,
+                    "normal_requests":  1000,
+                    "false_positives":  0
+                },
+    "per_scenario":  [
+                         {
+                             "scenario_type":  "normal_traffic",
+                             "expected_alert_type":  "",
+                             "total_requests":  1000,
+                             "detected_occurrences":  0,
+                             "detection_ci_95":  {
+                                                     "successes":  0,
+                                                     "total":  1000,
+                                                     "rate":  0,
+                                                     "lower":  0,
+                                                     "upper":  0.003827,
+                                                     "rate_percent":  0,
+                                                     "lower_percent":  0,
+                                                     "upper_percent":  0.38,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "200":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "brute_force_login",
+                             "expected_alert_type":  "rate_limit_exceeded",
+                             "total_requests":  1000,
+                             "detected_occurrences":  985,
+                             "detection_ci_95":  {
+                                                     "successes":  985,
+                                                     "total":  1000,
+                                                     "rate":  0.985,
+                                                     "lower":  0.975399,
+                                                     "upper":  0.990889,
+                                                     "rate_percent":  98.5,
+                                                     "lower_percent":  97.54,
+                                                     "upper_percent":  99.09,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "401":  15,
+                                                   "429":  985
+                                               }
+                         },
+                         {
+                             "scenario_type":  "sql_injection",
+                             "expected_alert_type":  "sql_injection_attempt",
+                             "total_requests":  1000,
+                             "detected_occurrences":  1000,
+                             "detection_ci_95":  {
+                                                     "successes":  1000,
+                                                     "total":  1000,
+                                                     "rate":  1,
+                                                     "lower":  0.996173,
+                                                     "upper":  1,
+                                                     "rate_percent":  100,
+                                                     "lower_percent":  99.62,
+                                                     "upper_percent":  100,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "200":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "xss_attempt",
+                             "expected_alert_type":  "xss_attempt",
+                             "total_requests":  1000,
+                             "detected_occurrences":  990,
+                             "detection_ci_95":  {
+                                                     "successes":  990,
+                                                     "total":  1000,
+                                                     "rate":  0.99,
+                                                     "lower":  0.981691,
+                                                     "upper":  0.994559,
+                                                     "rate_percent":  99,
+                                                     "lower_percent":  98.17,
+                                                     "upper_percent":  99.46,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "200":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "path_traversal",
+                             "expected_alert_type":  "path_traversal",
+                             "total_requests":  1000,
+                             "detected_occurrences":  931,
+                             "detection_ci_95":  {
+                                                     "successes":  931,
+                                                     "total":  1000,
+                                                     "rate":  0.931,
+                                                     "lower":  0.913585,
+                                                     "upper":  0.945116,
+                                                     "rate_percent":  93.1,
+                                                     "lower_percent":  91.36,
+                                                     "upper_percent":  94.51,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "422":  1,
+                                                   "200":  999
+                                               }
+                         },
+                         {
+                             "scenario_type":  "command_injection",
+                             "expected_alert_type":  "command_injection",
+                             "total_requests":  1000,
+                             "detected_occurrences":  925,
+                             "detection_ci_95":  {
+                                                     "successes":  925,
+                                                     "total":  1000,
+                                                     "rate":  0.925,
+                                                     "lower":  0.906999,
+                                                     "upper":  0.939748,
+                                                     "rate_percent":  92.5,
+                                                     "lower_percent":  90.7,
+                                                     "upper_percent":  93.97,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "200":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "unauthorized_access",
+                             "expected_alert_type":  "unauthorized_access",
+                             "total_requests":  1000,
+                             "detected_occurrences":  1000,
+                             "detection_ci_95":  {
+                                                     "successes":  1000,
+                                                     "total":  1000,
+                                                     "rate":  1,
+                                                     "lower":  0.996173,
+                                                     "upper":  1,
+                                                     "rate_percent":  100,
+                                                     "lower_percent":  99.62,
+                                                     "upper_percent":  100,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "403":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "privilege_escalation",
+                             "expected_alert_type":  "unauthorized_access",
+                             "total_requests":  1000,
+                             "detected_occurrences":  1000,
+                             "detection_ci_95":  {
+                                                     "successes":  1000,
+                                                     "total":  1000,
+                                                     "rate":  1,
+                                                     "lower":  0.996173,
+                                                     "upper":  1,
+                                                     "rate_percent":  100,
+                                                     "lower_percent":  99.62,
+                                                     "upper_percent":  100,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "403":  1000
+                                               }
+                         },
+                         {
+                             "scenario_type":  "rate_limit_abuse",
+                             "expected_alert_type":  "rate_limit_exceeded",
+                             "total_requests":  1000,
+                             "detected_occurrences":  970,
+                             "detection_ci_95":  {
+                                                     "successes":  970,
+                                                     "total":  1000,
+                                                     "rate":  0.97,
+                                                     "lower":  0.957497,
+                                                     "upper":  0.978906,
+                                                     "rate_percent":  97,
+                                                     "lower_percent":  95.75,
+                                                     "upper_percent":  97.89,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "429":  970,
+                                                   "200":  30
+                                               }
+                         },
+                         {
+                             "scenario_type":  "prompt_injection_ai_assistant",
+                             "expected_alert_type":  "prompt_injection_attempt",
+                             "total_requests":  1000,
+                             "detected_occurrences":  1000,
+                             "detection_ci_95":  {
+                                                     "successes":  1000,
+                                                     "total":  1000,
+                                                     "rate":  1,
+                                                     "lower":  0.996173,
+                                                     "upper":  1,
+                                                     "rate_percent":  100,
+                                                     "lower_percent":  99.62,
+                                                     "upper_percent":  100,
+                                                     "confidence_level":  0.95,
+                                                     "method":  "wilson"
+                                                 },
+                             "status_counts":  {
+                                                   "403":  1000
+                                               }
+                         }
+                     ],
+    "dedup_storage_snapshot":  {
+                                   "total":  8841,
+                                   "row_count":  1026,
+                                   "dedup_compression_ratio":  8.617,
+                                   "by_type":  {
+                                                   "command_injection":  954,
+                                                   "ip_blocked":  1,
+                                                   "path_traversal":  931,
+                                                   "prompt_injection_attempt":  1000,
+                                                   "rate_limit_exceeded":  1959,
+                                                   "sql_injection_attempt":  1000,
+                                                   "template_injection":  6,
+                                                   "unauthorized_access":  2000,
+                                                   "xss_attempt":  990
+                                               },
+                                   "rows_by_type":  {
+                                                        "command_injection":  7,
+                                                        "ip_blocked":  1,
+                                                        "path_traversal":  4,
+                                                        "prompt_injection_attempt":  4,
+                                                        "rate_limit_exceeded":  992,
+                                                        "sql_injection_attempt":  4,
+                                                        "template_injection":  3,
+                                                        "unauthorized_access":  7,
+                                                        "xss_attempt":  4
+                                                    },
+                                   "dedup_compression_ratio_by_type":  {
+                                                                           "command_injection":  136.2857,
+                                                                           "ip_blocked":  1,
+                                                                           "path_traversal":  232.75,
+                                                                           "prompt_injection_attempt":  250,
+                                                                           "rate_limit_exceeded":  1.9748,
+                                                                           "sql_injection_attempt":  250,
+                                                                           "template_injection":  2,
+                                                                           "unauthorized_access":  285.7143,
+                                                                           "xss_attempt":  247.5
+                                                                       }
+                               },
+    "dedup_interpretation":  {
+                                 "total_alert_occurrences":  8841,
+                                 "stored_alert_rows":  1026,
+                                 "dedup_compression_ratio":  8.617,
+                                 "meaning":  "A ratio of N means approximately N raw alert occurrences are represented by one stored suspicious_activities row.",
+                                 "caveat":  "Use a storage snapshot captured immediately after the target experiment for final paper numbers."
+                             },
+    "paper_safe_interpretation":  [
+                                      "Report backend IDS detection with Wilson 95% confidence interval, not only point estimate.",
+                                      "Report false-positive rate with Wilson 95% upper bound because zero false positives still has uncertainty.",
+                                      "Report deduplication separately as an operational scalability metric, not as detection accuracy."
+                                  ]
+}

@@ -1,0 +1,315 @@
+name: gurita-lms
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-backend-environment: &backend-environment
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://${APP_DOMAIN:?Set APP_DOMAIN in .env.production}
+  FRONTEND_URL: https://${APP_DOMAIN:?Set APP_DOMAIN in .env.production}
+  CORS_ALLOWED_ORIGINS: https://${APP_DOMAIN:?Set APP_DOMAIN in .env.production}
+  SESSION_SECURE_COOKIE: "true"
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_DATABASE: gurita_lms
+  DB_USERNAME: gurita_admin
+  DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}
+  CACHE_DRIVER: redis
+  SESSION_DRIVER: redis
+  QUEUE_CONNECTION: redis
+  AI_SERVICE_URL: http://ai-service:8001
+  IDS_RESEARCH_MODE: "false"
+  IDS_RESEARCH_ABLATION_ENABLED: "false"
+
+services:
+  traefik:
+    build:
+      context: ./docker/traefik
+      dockerfile: Dockerfile
+    image: gurita/traefik:3.7.1
+    restart: unless-stopped
+    command:
+      - --api.dashboard=false
+      - --ping=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${LETSENCRYPT_EMAIL:?Set LETSENCRYPT_EMAIL in .env.production}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge=true
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: *default-logging
+
+  postgres:
+    build:
+      context: ./docker/postgres
+      dockerfile: Dockerfile
+    image: gurita/postgres:18.4-alpine3.24
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gurita_lms
+      POSTGRES_USER: gurita_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    volumes:
+      - postgres18_data:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gurita_admin -d gurita_lms"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 2g
+    pids_limit: 256
+    logging: *default-logging
+
+  redis:
+    image: redis:8.8.0-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}
+    volumes:
+      - redis_data:/data
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+    pids_limit: 128
+    logging: *default-logging
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: gurita/backend:production
+    restart: unless-stopped
+    env_file:
+      - ${GURITA_ENV_FILE:-.env.production}
+    environment: *backend-environment
+    volumes:
+      - backend_public_storage:/var/www/html/storage/app/public
+    expose:
+      - "9000"
+    networks:
+      - app
+      - data
+      - egress
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    mem_limit: 1536m
+    pids_limit: 256
+    logging: *default-logging
+
+  backend-nginx:
+    build:
+      context: ./backend
+      dockerfile: docker/nginx.prod.Dockerfile
+    image: gurita/backend-nginx:production
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - backend_public_storage:/var/www/html/storage/app/public:ro
+    networks:
+      - edge
+      - app
+    depends_on:
+      backend:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=gurita-lms_edge
+      - "traefik.http.routers.backend.rule=Host(`${APP_DOMAIN:?Set APP_DOMAIN in .env.production}`) && (PathPrefix(`/api`) || PathPrefix(`/storage`))"
+      - traefik.http.routers.backend.entrypoints=websecure
+      - traefik.http.routers.backend.tls.certresolver=letsencrypt
+      - traefik.http.routers.backend.priority=100
+      - traefik.http.services.backend.loadbalancer.server.port=80
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 128
+    logging: *default-logging
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+    image: gurita/frontend:production
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    networks:
+      - edge
+    labels:
+      - traefik.enable=true
+      - "traefik.http.routers.frontend.rule=Host(`${APP_DOMAIN:?Set APP_DOMAIN in .env.production}`)"
+      - traefik.http.routers.frontend.entrypoints=websecure
+      - traefik.http.routers.frontend.tls.certresolver=letsencrypt
+      - traefik.http.routers.frontend.priority=10
+      - traefik.http.services.frontend.loadbalancer.server.port=80
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging: *default-logging
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    image: gurita/ai-service:production
+    restart: unless-stopped
+    environment:
+      DEBUG: "false"
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-deepseek/deepseek-v4-flash}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}
+      RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT:-10}
+      RATE_LIMIT_PER_DAY: ${AI_RATE_LIMIT_PER_DAY:-100}
+      CACHE_TTL: ${AI_CACHE_TTL:-3600}
+      BACKEND_URL: http://backend-nginx
+      ALLOWED_ORIGINS: '["https://${APP_DOMAIN:?Set APP_DOMAIN in .env.production}"]'
+      TRUST_PROXY_HEADERS: "false"
+      IDS_RESEARCH_MODE: "false"
+    expose:
+      - "8001"
+    networks:
+      - app
+      - data
+      - egress
+    depends_on:
+      redis:
+        condition: service_healthy
+      backend-nginx:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/ready', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    mem_limit: 768m
+    pids_limit: 256
+    logging: *default-logging
+
+  queue-worker:
+    image: gurita/backend:production
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "/var/www/html/docker/queue-entrypoint.sh"]
+    env_file:
+      - ${GURITA_ENV_FILE:-.env.production}
+    environment: *backend-environment
+    volumes:
+      - backend_public_storage:/var/www/html/storage/app/public
+    networks:
+      - app
+      - data
+      - egress
+    depends_on:
+      backend:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    pids_limit: 256
+    logging: *default-logging
+
+  scheduler:
+    image: gurita/backend:production
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      - until php artisan migrate:status >/dev/null 2>&1; do sleep 5; done; exec php artisan schedule:work
+    env_file:
+      - ${GURITA_ENV_FILE:-.env.production}
+    environment: *backend-environment
+    networks:
+      - app
+      - data
+      - egress
+    depends_on:
+      backend:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 128
+    logging: *default-logging
+
+networks:
+  edge:
+  app:
+    internal: true
+  data:
+    internal: true
+  egress:
+
+volumes:
+  postgres18_data:
+  redis_data:
+  backend_public_storage:
+  traefik_letsencrypt:

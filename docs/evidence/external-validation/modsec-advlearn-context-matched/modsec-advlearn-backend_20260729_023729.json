@@ -1,0 +1,105 @@
+﻿{
+    "generated_at":  "2026-07-29T02:37:29",
+    "script":  "scripts/modsec-advlearn-backend-validation.ps1",
+    "dataset":  {
+                    "name":  "ModSec-AdvLearn",
+                    "repository":  "https://github.com/pralab/modsec-advlearn",
+                    "citation_doi":  "10.1109/TIFS.2025.3583234",
+                    "local_path":  "external-datasets/modsec-advlearn/data/dataset",
+                    "adversarial_file":  "adv_test_ms_pl4_rs20_100rounds.json"
+                },
+    "validation_context":  "query_parameter",
+    "methodology":  "External ModSec-AdvLearn payloads are injected into the real Gurita Laravel backend as HTTP query parameters on /api/v1/categories. Legitimate captured query strings retain their original parameter context; attack payloads use the q parameter. Detection is counted from backend IDS alert occurrences only.",
+    "total_attack_samples":  1000,
+    "detected_attack_samples":  933,
+    "attack_detection_rate_percent":  93.3,
+    "attack_detection_ci_95":  {
+                                   "successes":  933,
+                                   "total":  1000,
+                                   "rate_percent":  93.3,
+                                   "lower_percent":  91.58,
+                                   "upper_percent":  94.69,
+                                   "method":  "wilson"
+                               },
+    "total_normal_samples":  500,
+    "false_positives":  15,
+    "false_positive_rate_percent":  3,
+    "false_positive_ci_95":  {
+                                 "successes":  15,
+                                 "total":  500,
+                                 "rate_percent":  3,
+                                 "lower_percent":  1.83,
+                                 "upper_percent":  4.89,
+                                 "method":  "wilson"
+                             },
+    "elapsed_seconds":  265.84,
+    "per_set":  [
+                    {
+                        "set_name":  "legitimate_test",
+                        "label":  "benign_http_parameters",
+                        "ground_truth":  "normal",
+                        "samples":  500,
+                        "expected_alert_type":  "",
+                        "backend_alert_occurrences":  15,
+                        "rate_percent":  3,
+                        "wilson_ci_95":  {
+                                             "successes":  15,
+                                             "total":  500,
+                                             "rate_percent":  3,
+                                             "lower_percent":  1.83,
+                                             "upper_percent":  4.89,
+                                             "method":  "wilson"
+                                         },
+                        "status_counts":  {
+                                              "200":  350,
+                                              "502":  150
+                                          }
+                    },
+                    {
+                        "set_name":  "malicious_test",
+                        "label":  "sqli",
+                        "ground_truth":  "attack",
+                        "samples":  500,
+                        "expected_alert_type":  "sql_injection_attempt",
+                        "backend_alert_occurrences":  446,
+                        "rate_percent":  89.2,
+                        "wilson_ci_95":  {
+                                             "successes":  446,
+                                             "total":  500,
+                                             "rate_percent":  89.2,
+                                             "lower_percent":  86.17,
+                                             "upper_percent":  91.63,
+                                             "method":  "wilson"
+                                         },
+                        "status_counts":  {
+                                              "200":  500
+                                          }
+                    },
+                    {
+                        "set_name":  "adversarial_test",
+                        "label":  "adversarial_sqli",
+                        "ground_truth":  "attack",
+                        "samples":  500,
+                        "expected_alert_type":  "sql_injection_attempt",
+                        "backend_alert_occurrences":  487,
+                        "rate_percent":  97.4,
+                        "wilson_ci_95":  {
+                                             "successes":  487,
+                                             "total":  500,
+                                             "rate_percent":  97.4,
+                                             "lower_percent":  95.6,
+                                             "upper_percent":  98.47,
+                                             "method":  "wilson"
+                                         },
+                        "status_counts":  {
+                                              "200":  500
+                                          }
+                    }
+                ],
+    "claim_boundary":  [
+                           "This is external dataset validation, not the primary deployed-system benchmark.",
+                           "Benign ModSec-AdvLearn samples are used for FPR because the dataset provides legitimate request parameters.",
+                           "The query-parameter context improves protocol alignment but does not recreate the original applications, routes, or business semantics from which the dataset was collected.",
+                           "Adversarial SQLi evaluates robustness against payload mutation, not all OWASP attack categories."
+                       ]
+}

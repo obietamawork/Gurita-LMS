@@ -1,0 +1,55 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Key material, certificates, and database exports
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+secrets/
+letsencrypt/
+acme.json
+
+# Generated dependency/build artifacts
+vendor/
+node_modules/
+dist/
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vite/
+.turbo/
+
+# Local research/runtime scratch
+ai-service/tmp-research/
+backups/
+tmp/
+graphify-out/
+external-datasets/
+backend/public/storage
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+docker-compose.override.yml
+
+# IDE/OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.agents/
+.clinerules/

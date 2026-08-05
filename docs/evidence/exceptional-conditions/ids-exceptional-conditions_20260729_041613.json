@@ -1,0 +1,23 @@
+﻿{
+    "generated_at":  "2026-07-29T04:16:41.4343254+07:00",
+    "standard_mapping":  "OWASP Top 10:2025 A10 Mishandling of Exceptional Conditions; OWASP ASVS 5.0.0 V16.3.4, V16.5.1, V16.5.2, V16.5.3",
+    "methodology":  "Deterministic framework-level fault injection. External infrastructure is mocked to make failure timing and expected behavior reproducible.",
+    "hypotheses":  [
+                       "Provider HTTP errors, timeouts, malformed output, and disabled LLM triage return deterministic decision support.",
+                       "Rate-limiter storage failure denies the protected request closed with a generic 503.",
+                       "IDS database failure returns a generic 503 without exposing internal details.",
+                       "Security-event persistence failure writes only a hashed emergency record to fallback cache."
+                   ],
+    "total":  1,
+    "passed":  1,
+    "failed":  0,
+    "cases":  [
+                  {
+                      "class":  "",
+                      "name":  "",
+                      "status":  "passed",
+                      "time_seconds":  0
+                  }
+              ],
+    "junit":  "docs\\evidence\\exceptional-conditions\\ids-exceptional-conditions_20260729_041613.junit.xml"
+}

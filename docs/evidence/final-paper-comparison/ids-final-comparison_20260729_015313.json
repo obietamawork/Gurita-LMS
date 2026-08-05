@@ -1,0 +1,97 @@
+﻿{
+    "generated_at":  "2026-07-29T01:53:13",
+    "script":  "scripts/build-ids-final-comparison.ps1",
+    "source_files":  {
+                         "offline_comparison":  "docs/evidence/final-comparison/final-comparison-results.json",
+                         "backend_evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json",
+                         "paper_metrics":  "C:\\Project\\lms\\docs\\evidence\\paper-metrics\\ids-paper-metrics_20260722_044919.json",
+                         "llm_summary":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\taxonomy-v4-1000\\llm-classification-summary_20260729_003643.json"
+                     },
+    "rows":  [
+                 {
+                     "mode":  "Deterministic simulation",
+                     "evidence_type":  "Offline labeled dataset",
+                     "dataset":  "Custom obfuscated IDS dataset",
+                     "sample_size":  "7682 samples; 6682 attacks; 1000 normal",
+                     "detection_or_accuracy":  "94.19%",
+                     "detection_ci_95":  "93.61% - 94.73%",
+                     "precision":  "100.00%",
+                     "recall":  "94.19%",
+                     "f1":  "-",
+                     "false_positive_rate":  "0.00%",
+                     "fpr_ci_95":  "0% - 0.38%",
+                     "latency":  "offline",
+                     "evidence":  "docs/evidence/final-comparison/final-comparison-results.json",
+                     "interpretation":  "Fast rule-based baseline over labeled payloads; does not exercise Laravel runtime behavior."
+                 },
+                 {
+                     "mode":  "ML Random Forest",
+                     "evidence_type":  "Offline labeled dataset",
+                     "dataset":  "Custom obfuscated IDS dataset",
+                     "sample_size":  "7682 samples; 6682 attacks; 1000 normal",
+                     "detection_or_accuracy":  "89.50%",
+                     "detection_ci_95":  "CV mean 88.71%, std 0.68%",
+                     "precision":  "100.00%",
+                     "recall":  "87.93%",
+                     "f1":  "93.58%",
+                     "false_positive_rate":  "-",
+                     "fpr_ci_95":  "-",
+                     "latency":  "offline",
+                     "evidence":  "docs/evidence/final-comparison/final-comparison-results.json",
+                     "interpretation":  "Non-LLM ML baseline for scientific comparison; not the deployed runtime IDS."
+                 },
+                 {
+                     "mode":  "Backend IDS real injection",
+                     "evidence_type":  "Real Laravel backend injection",
+                     "dataset":  "9000 OWASP-aligned attacks + 1000 normal LMS requests",
+                     "sample_size":  "9000 attacks; 1000 normal",
+                     "detection_or_accuracy":  "97.79%",
+                     "detection_ci_95":  "97.46% - 98.07%",
+                     "precision":  "-",
+                     "recall":  "97.79%",
+                     "f1":  "-",
+                     "false_positive_rate":  "0.00%",
+                     "fpr_ci_95":  "0% - 0.38%",
+                     "latency":  "1942.31s total run",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json",
+                     "interpretation":  "Strongest deployed-system evidence because it exercises middleware, routes, validation, rate limits, logging, and deduplication."
+                 },
+                 {
+                     "mode":  "LLM-only raw log classification",
+                     "evidence_type":  "LLM classification large-scale run",
+                     "dataset":  "Raw IDS log snippets with hidden ground truth",
+                     "sample_size":  "1000 cases; 900 attacks; 100 normal",
+                     "detection_or_accuracy":  "Exact 97.50%; attack detection 98.33%",
+                     "detection_ci_95":  "Exact 96.34% - 98.3%; attack 97.27% - 98.99%",
+                     "precision":  "Macro 99.09%",
+                     "recall":  "Macro 97.50%",
+                     "f1":  "Macro 98.19%",
+                     "false_positive_rate":  "0.00%",
+                     "fpr_ci_95":  "0% - 3.7%",
+                     "latency":  "avg 6561.5ms; p50 6269ms; p95 9721.6ms",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\taxonomy-v4-1000\\llm-classification-summary_20260729_003643.json",
+                     "interpretation":  "Shows independent LLM classification/triage ability; use sample size to distinguish pilot from large-scale evidence."
+                 },
+                 {
+                     "mode":  "Hybrid Gurita IDS",
+                     "evidence_type":  "Architecture-level synthesis",
+                     "dataset":  "Backend runtime IDS + LLM triage evidence",
+                     "sample_size":  "Backend 9000 attacks; LLM 1000 cases",
+                     "detection_or_accuracy":  "Runtime IDS 97.79%; LLM attack triage 98.33%",
+                     "detection_ci_95":  "Runtime 97.46% - 98.07%; LLM attack 97.27% - 98.99%",
+                     "precision":  "LLM macro 99.09%",
+                     "recall":  "Runtime 97.79%; LLM macro 97.50%",
+                     "f1":  "LLM macro 98.19%",
+                     "false_positive_rate":  "Runtime 0%; LLM 0.00%",
+                     "fpr_ci_95":  "Runtime 0% - 0.38%; LLM 0% - 3.7%",
+                     "latency":  "LLM p95 9721.6ms; backend run 1942.31s",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json; C:\\Project\\lms\\docs\\evidence\\llm-classification\\taxonomy-v4-1000\\llm-classification-summary_20260729_003643.json",
+                     "interpretation":  "Safest claim: deterministic backend IDS performs real-time detection while the LLM assists classification, prioritization, and triage."
+                 }
+             ],
+    "claim_boundary":  [
+                           "Backend IDS real injection is the primary deployed-system evidence.",
+                           "LLM-only classification is separate evidence for LLM assistance; do not merge it into deterministic detection rate.",
+                           "Hybrid IDS should be framed as layered detection plus LLM triage, not autonomous AI mitigation."
+                       ]
+}

@@ -1,0 +1,259 @@
+﻿{
+    "passed":  50,
+    "pass_rate":  100,
+    "generated_at":  "2026-07-22T13:12:48.4092654+07:00",
+    "failed":  0,
+    "total":  50,
+    "checks":  [
+                   {
+                       "name":  "laravel cache clear",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "backend health",
+                       "ok":  true,
+                       "detail":  "gurita-backend"
+                   },
+                   {
+                       "name":  "public cannot browse courses",
+                       "ok":  true,
+                       "detail":  "HTTP 401"
+                   },
+                   {
+                       "name":  "public categories",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "login:admin",
+                       "ok":  true,
+                       "detail":  "admin@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "login:teacher",
+                       "ok":  true,
+                       "detail":  "guru@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "login:student",
+                       "ok":  true,
+                       "detail":  "siswa@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "login:auditor",
+                       "ok":  true,
+                       "detail":  "auditor@smkn1sragen.sch.id"
+                   },
+                   {
+                       "name":  "auth me:admin",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "profile show:admin",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin dashboard stats",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin users",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin courses",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin class stats",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin departments",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin grade levels",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin academic years",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin classrooms",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin audit logs",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "admin ai logs",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auth me:teacher",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher stats",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher courses",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher activities",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher submissions",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher review overview",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher pending quiz attempts",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher departments",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher grade levels",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher classrooms",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher academic years",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "teacher my courses compatibility",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auth me:student",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "student my enrollments",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "student my courses compatibility",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "rbac student cannot list admin users",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac teacher cannot access auditor ids",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor cannot browse courses",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor cannot use my-courses",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor cannot access teacher review",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor cannot list admin users",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "rbac auditor cannot list student enrollments",
+                       "ok":  true,
+                       "detail":  "HTTP 403"
+                   },
+                   {
+                       "name":  "auditor ids summary",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor ids metrics",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor ids alerts",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor ids ai insights",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor ids action logs",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor security logs",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor active sessions",
+                       "ok":  true,
+                       "detail":  ""
+                   },
+                   {
+                       "name":  "auditor blocked ips",
+                       "ok":  true,
+                       "detail":  ""
+                   }
+               ]
+}

@@ -1,0 +1,457 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  BookOpen,
+  Copy,
+  Download,
+  Loader2,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  Users,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
+import api from "@/lib/api";
+import { useToast } from "@/hooks/useToast";
+import { ConfirmActionDialog } from "@/components/ui/confirm-action-dialog";
+
+interface Teacher {
+  id: string;
+  name: string;
+  email: string;
+  status: "active" | "inactive";
+  subjects: string[];
+}
+
+const emptyForm = { name: "", email: "", subjects: "", status: "active" };
+
+export default function TeachersManagementPage() {
+  const { toast } = useToast();
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<Teacher | null>(null);
+  const [form, setForm] = useState(emptyForm);
+  const [saving, setSaving] = useState(false);
+  const [initialCredential, setInitialCredential] = useState<{
+    email: string;
+    password: string;
+  } | null>(null);
+  const [teacherToDelete, setTeacherToDelete] = useState<Teacher | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const loadTeachers = async (showLoading = true) => {
+    if (showLoading) setLoading(true);
+    try {
+      const response = await api.get("/admin/teachers");
+      setTeachers(Array.isArray(response.data?.data) ? response.data.data : []);
+    } catch {
+      setTeachers([]);
+      toast({ title: "Gagal memuat guru", variant: "destructive" });
+    } finally {
+      if (showLoading) setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadTeachers();
+  }, []);
+
+  const visibleTeachers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return teachers;
+    return teachers.filter((teacher) =>
+      [teacher.name, teacher.email, ...teacher.subjects]
+        .join(" ")
+        .toLowerCase()
+        .includes(query),
+    );
+  }, [search, teachers]);
+
+  const openCreate = () => {
+    setEditing(null);
+    setForm(emptyForm);
+    setInitialCredential(null);
+    setDialogOpen(true);
+  };
+
+  const openEdit = (teacher: Teacher) => {
+    setEditing(teacher);
+    setForm({
+      name: teacher.name,
+      email: teacher.email,
+      subjects: teacher.subjects.join(", "),
+      status: teacher.status,
+    });
+    setInitialCredential(null);
+    setDialogOpen(true);
+  };
+
+  const saveTeacher = async () => {
+    const subjects = form.subjects
+      .split(",")
+      .map((subject) => subject.trim())
+      .filter(Boolean);
+    if (!form.name || !form.email || subjects.length === 0) {
+      toast({
+        title: "Data belum lengkap",
+        description:
+          "Nama, email, dan minimal satu mata pelajaran wajib diisi.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setSaving(true);
+    try {
+      if (editing) {
+        await api.put(`/admin/teachers/${editing.id}`, {
+          name: form.name,
+          email: form.email,
+          subjects,
+          status: form.status,
+        });
+        setDialogOpen(false);
+        toast({ title: "Data guru diperbarui" });
+      } else {
+        const response = await api.post("/admin/teachers", {
+          name: form.name,
+          email: form.email,
+          subjects,
+        });
+        setInitialCredential({
+          email: response.data?.data?.teacher?.email || form.email,
+          password: response.data?.data?.initial_password || "",
+        });
+        toast({ title: "Guru berhasil dibuat" });
+      }
+      await loadTeachers(false);
+    } catch (error: any) {
+      toast({
+        title: "Gagal menyimpan guru",
+        description: error?.message,
+        variant: "destructive",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const downloadCredential = () => {
+    if (!initialCredential) return;
+    const content = `email,password_awal\n"${initialCredential.email}","${initialCredential.password}"\n`;
+    const url = URL.createObjectURL(
+      new Blob([content], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `kredensial-guru-${initialCredential.email}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const deleteTeacher = async () => {
+    if (!teacherToDelete) return;
+    setDeleting(true);
+    try {
+      await api.delete(`/admin/teachers/${teacherToDelete.id}`);
+      setTeacherToDelete(null);
+      await loadTeachers(false);
+      toast({ title: "Guru diarsipkan; kursus dan nilai tetap tersimpan" });
+    } catch (error: any) {
+      toast({
+        title: "Gagal mengarsipkan guru",
+        description: error?.message,
+        variant: "destructive",
+      });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Kelola Guru</h1>
+          <p className="text-muted-foreground">
+            Direktori guru dan mata pelajaran yang diampu.
+          </p>
+        </div>
+        <Button onClick={openCreate}>
+          <Plus className="mr-2 h-4 w-4" />
+          Tambah Guru
+        </Button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Card>
+          <CardContent className="flex items-center gap-3 p-5">
+            <Users className="h-8 w-8 text-primary" />
+            <div>
+              <p className="text-2xl font-semibold">{teachers.length}</p>
+              <p className="text-sm text-muted-foreground">Total guru</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex items-center gap-3 p-5">
+            <BookOpen className="h-8 w-8 text-emerald-600" />
+            <div>
+              <p className="text-2xl font-semibold">
+                {new Set(teachers.flatMap((teacher) => teacher.subjects)).size}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Mata pelajaran terdaftar
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Direktori Guru</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="relative max-w-xl">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              className="pl-9"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Cari nama, email, atau mata pelajaran..."
+            />
+          </div>
+          <div className="overflow-x-auto rounded-lg border">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Nama</TableHead>
+                  <TableHead>Mata Pelajaran</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Aksi</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {loading ? (
+                  <TableRow>
+                    <TableCell colSpan={5} className="py-10 text-center">
+                      <Loader2 className="mx-auto h-5 w-5 animate-spin" />
+                    </TableCell>
+                  </TableRow>
+                ) : visibleTeachers.length === 0 ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="py-10 text-center text-muted-foreground"
+                    >
+                      Belum ada guru.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  visibleTeachers.map((teacher) => (
+                    <TableRow key={teacher.id}>
+                      <TableCell className="font-medium">
+                        {teacher.name}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex max-w-lg flex-wrap gap-1">
+                          {teacher.subjects.map((subject) => (
+                            <Badge key={subject} variant="outline">
+                              {subject}
+                            </Badge>
+                          ))}
+                        </div>
+                      </TableCell>
+                      <TableCell>{teacher.email}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            teacher.status === "active"
+                              ? "default"
+                              : "secondary"
+                          }
+                        >
+                          {teacher.status === "active" ? "Aktif" : "Nonaktif"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => openEdit(teacher)}
+                          >
+                            <Pencil className="mr-2 h-4 w-4" />
+                            Edit
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            title="Arsipkan guru"
+                            onClick={() => setTeacherToDelete(teacher)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editing ? "Edit Guru" : "Tambah Guru"}</DialogTitle>
+            <DialogDescription>
+              Mata pelajaran dapat lebih dari satu, pisahkan dengan koma.
+            </DialogDescription>
+          </DialogHeader>
+          {initialCredential ? (
+            <div className="space-y-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
+              <p className="font-medium">Simpan kredensial ini sekarang</p>
+              <p className="text-sm">
+                Password hanya ditampilkan satu kali dan guru wajib
+                menggantinya.
+              </p>
+              <code className="block rounded bg-background p-3 text-sm">
+                {initialCredential.email}
+                <br />
+                {initialCredential.password}
+              </code>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    `${initialCredential.email}\n${initialCredential.password}`,
+                  )
+                }
+              >
+                <Copy className="mr-2 h-4 w-4" />
+                Salin
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={downloadCredential}
+              >
+                <Download className="mr-2 h-4 w-4" />
+                Unduh CSV
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>Nama</Label>
+                <Input
+                  value={form.name}
+                  onChange={(event) =>
+                    setForm({ ...form, name: event.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Email</Label>
+                <Input
+                  type="email"
+                  value={form.email}
+                  onChange={(event) =>
+                    setForm({ ...form, email: event.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Mata Pelajaran</Label>
+                <Textarea
+                  value={form.subjects}
+                  onChange={(event) =>
+                    setForm({ ...form, subjects: event.target.value })
+                  }
+                  placeholder="Matematika, Informatika"
+                />
+              </div>
+              {editing && (
+                <div className="space-y-2">
+                  <Label>Status</Label>
+                  <Select
+                    value={form.status}
+                    onValueChange={(status) => setForm({ ...form, status })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="active">Aktif</SelectItem>
+                      <SelectItem value="inactive">Nonaktif</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDialogOpen(false)}>
+              {initialCredential ? "Selesai" : "Batal"}
+            </Button>
+            {!initialCredential && (
+              <Button disabled={saving} onClick={saveTeacher}>
+                {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {editing ? "Simpan" : "Buat Guru"}
+              </Button>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmActionDialog
+        open={Boolean(teacherToDelete)}
+        onOpenChange={(open) => !open && !deleting && setTeacherToDelete(null)}
+        title={`Arsipkan ${teacherToDelete?.name || "guru"}?`}
+        description="Guru akan hilang dari direktori aktif. Kursus, submission, nilai, dan audit trail tetap disimpan."
+        confirmLabel="Arsipkan Guru"
+        destructive
+        busy={deleting}
+        onConfirm={deleteTeacher}
+      />
+    </div>
+  );
+}

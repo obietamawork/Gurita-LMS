@@ -1,0 +1,123 @@
+# Security Guide
+
+## Position
+
+Secure by design is not obsolete. Gurita uses preventive, detective, and
+responsive controls throughout authentication, authorization, request
+handling, AI integration, logging, and auditor workflows. The correct claim is
+that these controls are implemented and partially verified—not that the
+application is ASVS-compliant or production-secure.
+
+Current verification baselines are OWASP Top 10:2025, OWASP ASVS 5.0, OWASP API
+Security Top 10:2023, NIST SSDF 1.1, NIST AI RMF, MITRE ATLAS, and the OWASP
+Top 10 for LLM Applications.
+
+## Control Posture
+
+| Area | Implemented | Evidence boundary |
+| --- | --- | --- |
+| Authentication | JWT, expiry/blacklist, login throttling | Browser bearer-token storage remains a P0 design risk |
+| Privileged access | Admin/auditor 2FA challenge plus step-up setup policy; teacher 2FA remains optional | Unconfigured required-role users may read their dashboard; privileged writes remain blocked until setup |
+| Authorization | Role middleware and controller ownership checks | Strong baseline; broader object-level testing remains |
+| Input/output | Validation, threat signatures, Markdown without raw HTML | Remaining HTML authoring paths need an allowlist contract |
+| IDS/audit | Alerts, occurrence counts, action logs, checksum exports | Retention and tamper resistance need operational proof |
+| AI safety | Moderation, model-aware cache, poisoned-log prompt, fallback | Advisory only; never claim universal injection resistance |
+| Supply chain | Lockfiles, SBOMs, image scans, pinned images | Upstream infrastructure findings remain tracked |
+| Exceptional conditions | Fail-closed limiter and provider/database/cache fallbacks | Seven controlled cases passed; infrastructure chaos remains |
+
+## Threat Model Summary
+
+| Threat | Main control | IDS/evidence |
+| --- | --- | --- |
+| Spoofing/auth failure | 2FA, JWT, throttling | Failed-login and rate-limit alerts |
+| Tampering/injection | Validation, ORM, safe rendering | SQLi, XSS, command, path, SSRF, template alerts |
+| Repudiation | Actor-aware audit/action logs | Checksummed exports |
+| Information disclosure | RBAC and ownership checks | Unauthorized-access alerts |
+| Denial of service | Rate limiting and deduplication | Occurrence counters and compression metrics |
+| Privilege escalation | Role middleware and policies | Denial plus security alert |
+| Prompt/log injection | Moderation and untrusted-data prompting | Prompt blocking and poisoned-log experiments |
+
+## Open Security Risks
+
+1. Rotate every credential that ever appeared in the old tracked `.env`,
+   including OpenRouter, database, Redis, `APP_KEY`, and JWT secrets.
+2. Do not reuse the current Git history for a public repository; it contains a
+   historical OpenRouter-shaped secret. Create a fresh initial history after
+   the repository safety check passes.
+3. Replace or further harden browser `localStorage` bearer-token storage.
+4. Expand ASVS verification: the inventory has 345 requirements, but only 9
+   are verified and 16 partial.
+5. Prove production TLS, CORS, CSP, backup/restore, log retention, monitoring,
+   and incident response on the actual VPS.
+6. Uploaded files are validated by type and size but are not malware-scanned.
+   The unused `scan_for_malware` claim was removed; add a real scanner only
+   after privacy, failure-mode, and VPS resource review.
+7. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
+   publishes fixes.
+
+## Repository Safety
+
+Never commit:
+
+- `.env*` files except explicit `.example` templates;
+- private keys, certificates, tokens, database dumps, backups, or logs;
+- uploaded files, production telemetry, student data, or screenshots with PII;
+- `graphify-out/`, dependency folders, build output, coverage, caches, or
+  local external datasets.
+
+Before every public commit run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-repository-safety.ps1
+```
+
+The check fails on tracked secret-bearing file types, common credential
+patterns, forbidden private/generated paths, or oversized files. A passing scan reduces
+accidental exposure risk but does not revoke a leaked credential and does not
+sanitize old Git history.
+
+## Provisioning and 2FA
+
+- Student Excel/CSV import, teacher creation, and admin/auditor creation return
+  initial credentials only in the immediate response. The admin UI downloads a
+  CSV immediately and offers a second explicit download while the one-time
+  response is visible. Passwords include cryptographic randomness and are stored
+  only as hashes; operators must distribute the file privately and remove local
+  copies when no longer needed.
+- Spreadsheet mapping is deterministic and local. NIS and student names are not
+  sent to an external AI provider; formulas are not evaluated while workbooks
+  are read, and admins receive a no-write preview before import.
+- `STUDENT_EMAIL_DOMAIN` is deployment configuration, not controller logic.
+- An admin or auditor account without configured 2FA lands on its dashboard with a
+  setup reminder. Read-only dashboard data is available, while state-changing
+  and sensitive operations return `TWO_FACTOR_SETUP_REQUIRED` until setup is
+  confirmed. Teacher accounts may enable 2FA voluntarily, but ordinary course,
+  enrollment, and assessment work is not blocked by missing 2FA. The required
+  role list is deployment-configurable through `TWO_FACTOR_REQUIRED_ROLES`.
+- The setup endpoint renders an SVG QR code locally from the `otpauth` URI and
+  also exposes the manual key. It does not call an external QR service. The UI
+  links to Google Authenticator installation pages, but compatible TOTP apps
+  may also be used.
+- The login challenge accepts either the current six-digit TOTP or one stored
+  recovery code. The UI exposes this as an explicit fallback on the challenge
+  screen, and each recovery code is consumed atomically after one successful
+  use.
+- An enabled user can disable 2FA only after supplying the current password and
+  a current TOTP code. Disabling it removes the secret and recovery codes. A
+  required-role user can still read dashboard data afterward, but privileged
+  writes are blocked until 2FA is configured again.
+
+## Supply-Chain Release Gate
+
+- JavaScript, PHP, and Python dependencies must remain lockfile/pin driven.
+- Rebuild and test after every dependency or base-image change.
+- Block a release with an unaccepted reachable critical/high finding.
+- Keep “no fix available” separate from “no finding.”
+- Exclude Mailpit and all research-only switches from production.
+
+## Incident Boundary
+
+LLM output is decision support. Blocking, unblocking, resolving, exporting, and
+other mitigation actions must remain authenticated, authorized, attributable,
+and human-controlled. Preserve relevant logs and checksums before containment
+or cleanup.

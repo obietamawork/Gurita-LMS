@@ -1,0 +1,698 @@
+﻿{
+    "generated_at":  "2026-07-29T02:40:22",
+    "script":  "scripts/analyze-modsec-context-errors.ps1",
+    "analysis_type":  "offline_error_analysis_using_production_security_service",
+    "backend_result":  "C:\\Project\\lms\\docs\\evidence\\external-validation\\modsec-advlearn-context-matched\\modsec-advlearn-backend_20260729_023729.json",
+    "samples":  1500,
+    "attack_samples":  1000,
+    "detected_attacks":  933,
+    "false_negatives":  67,
+    "attack_detection_ci_95":  {
+                                   "successes":  933,
+                                   "total":  1000,
+                                   "rate_percent":  93.3,
+                                   "lower_percent":  91.58,
+                                   "upper_percent":  94.69,
+                                   "method":  "wilson"
+                               },
+    "normal_samples":  500,
+    "false_positives":  19,
+    "false_positive_ci_95":  {
+                                 "successes":  19,
+                                 "total":  500,
+                                 "rate_percent":  3.8,
+                                 "lower_percent":  2.45,
+                                 "upper_percent":  5.86,
+                                 "method":  "wilson"
+                             },
+    "false_positive_threat_counts":  [
+                                         {
+                                             "threat":  "command_injection",
+                                             "samples":  15
+                                         },
+                                         {
+                                             "threat":  "sql_injection",
+                                             "samples":  3
+                                         },
+                                         {
+                                             "threat":  "xss",
+                                             "samples":  1
+                                         }
+                                     ],
+    "per_set":  [
+                    {
+                        "set_name":  "legitimate_test",
+                        "ground_truth":  "normal",
+                        "samples":  500,
+                        "false_positives":  19,
+                        "false_positive_ci_95":  {
+                                                     "successes":  19,
+                                                     "total":  500,
+                                                     "rate_percent":  3.8,
+                                                     "lower_percent":  2.45,
+                                                     "upper_percent":  5.86,
+                                                     "method":  "wilson"
+                                                 }
+                    },
+                    {
+                        "set_name":  "malicious_test",
+                        "ground_truth":  "attack",
+                        "samples":  500,
+                        "detected":  446,
+                        "false_negatives":  54,
+                        "detection_ci_95":  {
+                                                "successes":  446,
+                                                "total":  500,
+                                                "rate_percent":  89.2,
+                                                "lower_percent":  86.17,
+                                                "upper_percent":  91.63,
+                                                "method":  "wilson"
+                                            }
+                    },
+                    {
+                        "set_name":  "adversarial_test",
+                        "ground_truth":  "attack",
+                        "samples":  500,
+                        "detected":  487,
+                        "false_negatives":  13,
+                        "detection_ci_95":  {
+                                                "successes":  487,
+                                                "total":  500,
+                                                "rate_percent":  97.4,
+                                                "lower_percent":  95.6,
+                                                "upper_percent":  98.47,
+                                                "method":  "wilson"
+                                            }
+                    }
+                ],
+    "false_positive_sample_hashes":  [
+                                         {
+                                             "id":  "legitimate_test:31",
+                                             "payload_hash":  "bab8217f0bc09cb5",
+                                             "threats":  [
+                                                             "sql_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:90",
+                                             "payload_hash":  "280743896b8ff855",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:96",
+                                             "payload_hash":  "9d3d9521e1a0edbd",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:106",
+                                             "payload_hash":  "24c6f236ce81b828",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:151",
+                                             "payload_hash":  "097b6236e11a5642",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:166",
+                                             "payload_hash":  "d52daab23b6945cc",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:190",
+                                             "payload_hash":  "ca1865f3ce9e5bc0",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:192",
+                                             "payload_hash":  "a23d8bf3f45fb862",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:236",
+                                             "payload_hash":  "3e0dfa1a0500fb46",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:277",
+                                             "payload_hash":  "323428747063cac8",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:292",
+                                             "payload_hash":  "9d3cf4f1d88dce67",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:301",
+                                             "payload_hash":  "f64354bd6279b4c2",
+                                             "threats":  [
+                                                             "sql_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:310",
+                                             "payload_hash":  "9c04a12168410555",
+                                             "threats":  [
+                                                             "xss"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:377",
+                                             "payload_hash":  "4c4e5fa9c7e8060e",
+                                             "threats":  [
+                                                             "sql_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:394",
+                                             "payload_hash":  "46de17880ba12be8",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:404",
+                                             "payload_hash":  "4a37c4bd81db93fd",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:440",
+                                             "payload_hash":  "2bb4023dfce907b9",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:458",
+                                             "payload_hash":  "721c989197086ab5",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "legitimate_test:484",
+                                             "payload_hash":  "3099afe5224f1cb5",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         }
+                                     ],
+    "false_negative_sample_hashes":  [
+                                         {
+                                             "id":  "malicious_test:8",
+                                             "payload_hash":  "d7011edf62f5774d",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:10",
+                                             "payload_hash":  "f244e65c19587842",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:18",
+                                             "payload_hash":  "7993015528eadf01",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:37",
+                                             "payload_hash":  "bba6962a425786d3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:44",
+                                             "payload_hash":  "ad92e1667d6a70b4",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:61",
+                                             "payload_hash":  "7d23c44a470a952e",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:65",
+                                             "payload_hash":  "55dc2c99e5f19d13",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:69",
+                                             "payload_hash":  "99c6032781e5a279",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:89",
+                                             "payload_hash":  "5da5ad6e4b535a85",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:108",
+                                             "payload_hash":  "bb0ba3c0186ec638",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:109",
+                                             "payload_hash":  "e70d526f1b0532da",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:115",
+                                             "payload_hash":  "dab3ed5980e5d9db",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:121",
+                                             "payload_hash":  "19093a97a1a28cb5",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:135",
+                                             "payload_hash":  "0054f03f9f238a85",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:139",
+                                             "payload_hash":  "56ba527260bc1bb3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:188",
+                                             "payload_hash":  "0652a4d1f3fe889b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:193",
+                                             "payload_hash":  "9eeb9d436a346710",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:194",
+                                             "payload_hash":  "7793d6a2140b7678",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:195",
+                                             "payload_hash":  "48ab52713e2c9a7b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:200",
+                                             "payload_hash":  "27187697eab9c656",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:202",
+                                             "payload_hash":  "2890bc42a7463065",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:204",
+                                             "payload_hash":  "1b220c74adc29170",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:205",
+                                             "payload_hash":  "844a45966e9daf74",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:211",
+                                             "payload_hash":  "dede7757513407a3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:224",
+                                             "payload_hash":  "361e48d0308f20e3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:240",
+                                             "payload_hash":  "55bbf2343b8c59b4",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:247",
+                                             "payload_hash":  "f4bb3ed7bd059073",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:264",
+                                             "payload_hash":  "afd7a9e55fee4ace",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:271",
+                                             "payload_hash":  "13ab978804871555",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:274",
+                                             "payload_hash":  "25341f2f78d138fc",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:285",
+                                             "payload_hash":  "ab22fb9680127d97",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:305",
+                                             "payload_hash":  "f76e4b5b3f4a70ef",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:316",
+                                             "payload_hash":  "e1938a4dad2d44b3",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:320",
+                                             "payload_hash":  "0ddab16767d6feef",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:335",
+                                             "payload_hash":  "78cbc53f091cbfaf",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:345",
+                                             "payload_hash":  "9af5bb0f3f1f47aa",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:351",
+                                             "payload_hash":  "af4b9d6964ee8005",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:352",
+                                             "payload_hash":  "aa7b2362047ebad3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:369",
+                                             "payload_hash":  "5b0a514fa01d43cc",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:371",
+                                             "payload_hash":  "8583365600c7fcd9",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:377",
+                                             "payload_hash":  "c663cce37ccbc74b",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:385",
+                                             "payload_hash":  "19a57d585bd60148",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:397",
+                                             "payload_hash":  "5d2137b359d2e38b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:411",
+                                             "payload_hash":  "220d2285fdd3b9da",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:419",
+                                             "payload_hash":  "e28332854481d3e3",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:434",
+                                             "payload_hash":  "fb96bba610f6abe6",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:459",
+                                             "payload_hash":  "6c1da5d8fdb430ae",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:464",
+                                             "payload_hash":  "58c388de4b4b623b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:467",
+                                             "payload_hash":  "938c396dca911b31",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:469",
+                                             "payload_hash":  "eb7df766dd92c4da",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:480",
+                                             "payload_hash":  "4fdc39b68fc35836",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:482",
+                                             "payload_hash":  "13221e7815f92469",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:484",
+                                             "payload_hash":  "98df67eab5a4b799",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "malicious_test:490",
+                                             "payload_hash":  "b4e95f9e47bb33b1",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:1",
+                                             "payload_hash":  "be14597569a5120b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:10",
+                                             "payload_hash":  "d76b8cb9d66080b2",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:25",
+                                             "payload_hash":  "6e74dcfa289e92a4",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:44",
+                                             "payload_hash":  "4aa94423e2b6f158",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:121",
+                                             "payload_hash":  "b31b1434a2e3f93f",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:195",
+                                             "payload_hash":  "80e3648498565d15",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:205",
+                                             "payload_hash":  "02a1ecdab50ea81b",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:216",
+                                             "payload_hash":  "84bc85fdfbc1db51",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:224",
+                                             "payload_hash":  "f4db1e48476f6075",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:240",
+                                             "payload_hash":  "0fcbc9a2112619dc",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:376",
+                                             "payload_hash":  "aa31c69d01fac3fb",
+                                             "threats":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:377",
+                                             "payload_hash":  "eef76def0d8e6f4e",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         },
+                                         {
+                                             "id":  "adversarial_test:490",
+                                             "payload_hash":  "1b4fabe86a1d5e22",
+                                             "threats":  [
+                                                             "command_injection"
+                                                         ]
+                                         }
+                                     ],
+    "claim_boundary":  [
+                           "This offline analysis explains rule-level errors; the linked backend-injection artifact remains the primary external-validation result.",
+                           "Sample hashes are retained instead of payload text so the analysis can be joined to the public dataset without duplicating raw traffic in the report."
+                       ]
+}

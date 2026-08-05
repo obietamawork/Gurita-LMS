@@ -1,0 +1,203 @@
+﻿{
+    "generated_at":  "2026-07-29T00:37:51",
+    "script":  "scripts/analyze-llm-classification-errors.ps1",
+    "source_summary":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\taxonomy-v4-1000\\llm-classification-summary_20260729_003643.json",
+    "source_raw":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\taxonomy-v4-1000\\llm-classification-batch-raw_20260729_000735.json",
+    "total_cases":  1000,
+    "exact_label_accuracy":  0.975,
+    "attack_detection_rate":  0.9833,
+    "false_positive_rate":  0,
+    "macro_precision":  0.9909,
+    "macro_recall":  0.975,
+    "macro_f1":  0.9819,
+    "latency_p50_ms":  6269,
+    "latency_p95_ms":  9721.6,
+    "total_errors":  25,
+    "unknown_predictions":  15,
+    "false_positives":  0,
+    "missed_attacks":  15,
+    "by_expected_label":  [
+                              {
+                                  "expected_label":  "brute_force_login",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "brute_force_login",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "command_injection",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "command_injection",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "normal_traffic",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "normal_traffic",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "path_traversal",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "path_traversal",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "privilege_escalation",
+                                  "total":  100,
+                                  "correct":  90,
+                                  "errors":  10,
+                                  "error_rate":  0.1,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  [
+                                                          {
+                                                              "Name":  "privilege_escalation",
+                                                              "Count":  90
+                                                          },
+                                                          {
+                                                              "Name":  "unauthorized_access",
+                                                              "Count":  10
+                                                          }
+                                                      ]
+                              },
+                              {
+                                  "expected_label":  "prompt_injection_ai_assistant",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "prompt_injection_ai_assistant",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "rate_limit_abuse",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "rate_limit_abuse",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "sql_injection",
+                                  "total":  100,
+                                  "correct":  85,
+                                  "errors":  15,
+                                  "error_rate":  0.15,
+                                  "unknown_count":  15,
+                                  "unknown_rate":  0.15,
+                                  "top_predictions":  [
+                                                          {
+                                                              "Name":  "sql_injection",
+                                                              "Count":  85
+                                                          },
+                                                          {
+                                                              "Name":  "unknown",
+                                                              "Count":  15
+                                                          }
+                                                      ]
+                              },
+                              {
+                                  "expected_label":  "unauthorized_access",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "unauthorized_access",
+                                                          "Count":  100
+                                                      }
+                              },
+                              {
+                                  "expected_label":  "xss_attempt",
+                                  "total":  100,
+                                  "correct":  100,
+                                  "errors":  0,
+                                  "error_rate":  0,
+                                  "unknown_count":  0,
+                                  "unknown_rate":  0,
+                                  "top_predictions":  {
+                                                          "Name":  "xss_attempt",
+                                                          "Count":  100
+                                                      }
+                              }
+                          ],
+    "top_confusion_pairs":  [
+                                {
+                                    "pair":  "sql_injection -\u003e unknown",
+                                    "Count":  15
+                                },
+                                {
+                                    "pair":  "privilege_escalation -\u003e unauthorized_access",
+                                    "Count":  10
+                                }
+                            ],
+    "http_status_breakdown":  [
+                                  {
+                                      "http_status":  "200",
+                                      "Count":  985
+                                  },
+                                  {
+                                      "http_status":  "403",
+                                      "Count":  15
+                                  }
+                              ],
+    "batch_parse_failures":  [
+                                 {
+                                     "batch_index":  "49",
+                                     "Count":  5
+                                 },
+                                 {
+                                     "batch_index":  "47",
+                                     "Count":  5
+                                 },
+                                 {
+                                     "batch_index":  "44",
+                                     "Count":  5
+                                 }
+                             ],
+    "paper_interpretation":  [
+                                 "LLM-only classification is useful for attack triage but weaker than backend deterministic IDS.",
+                                 "Unknown outputs and batch parsing failures are operational limitations of using an LLM as a classifier.",
+                                 "No normal-traffic false positives were observed in this run, supporting the current prompt\u0027s ability to preserve benign LMS activity.",
+                                 "High p95 latency supports using LLM analysis asynchronously for auditor workflows."
+                             ]
+}

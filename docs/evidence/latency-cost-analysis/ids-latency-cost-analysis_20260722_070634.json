@@ -1,0 +1,66 @@
+﻿{
+    "generated_at":  "2026-07-22T07:06:34",
+    "script":  "scripts/build-ids-latency-cost-analysis.ps1",
+    "source_files":  {
+                         "backend_evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json",
+                         "paper_metrics":  "C:\\Project\\lms\\docs\\evidence\\paper-metrics\\ids-paper-metrics_20260722_044919.json",
+                         "llm_summary":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\llm-classification-summary_20260722_060259.json",
+                         "poisoned_log_analysis":  "C:\\Project\\lms\\docs\\evidence\\poisoned-log-resilience\\poisoned-log-analysis_20260722_070340.json"
+                     },
+    "rows":  [
+                 {
+                     "layer":  "Deterministic backend IDS",
+                     "evidence_type":  "Real backend injection",
+                     "sample":  "10000 total backend requests",
+                     "latency":  "avg derived 194.23 ms/request; full run 1942.31s",
+                     "throughput":  "5.15 requests/second in Docker evaluation harness",
+                     "provider_cost":  "None; no LLM/API provider required for detection",
+                     "local_cost":  "CPU/DB/Redis/storage cost inside LMS stack",
+                     "operational_use":  "Synchronous runtime detection and alert generation",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\backend-massive-comparison\\backend-massive-results_20260722_043433.json",
+                     "caveat":  "Average latency is derived from full harness elapsed time, not isolated middleware microbenchmark."
+                 },
+                 {
+                     "layer":  "Alert deduplication",
+                     "evidence_type":  "Backend storage snapshot",
+                     "sample":  "8841 alert occurrences; 1026 stored rows",
+                     "latency":  "Not a request classifier; reduces downstream DB/UI pressure",
+                     "throughput":  "Compression 8.617x",
+                     "provider_cost":  "None",
+                     "local_cost":  "Small counter update cost; reduced row growth and UI load",
+                     "operational_use":  "Mass attack scalability and auditor usability",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\paper-metrics\\ids-paper-metrics_20260722_044919.json",
+                     "caveat":  "Compression ratio depends on dedup window, traffic distribution, and snapshot timing."
+                 },
+                 {
+                     "layer":  "LLM-only log classification",
+                     "evidence_type":  "1000-case LLM classification",
+                     "sample":  "1000 cases; 900 attacks; 100 normal",
+                     "latency":  "avg 16838.88 ms; p50 7748 ms; p95 53953.25 ms",
+                     "throughput":  "Provider/model dependent; batch parsing used in experiment",
+                     "provider_cost":  "Provider-dependent; requires LLM API/model calls",
+                     "local_cost":  "Prompt construction, response parsing, evidence storage",
+                     "operational_use":  "Asynchronous classification, triage, and explanation",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\llm-classification\\llm-classification-summary_20260722_060259.json",
+                     "caveat":  "High p95 latency and 9% FPR make it unsuitable as sole synchronous blocking authority."
+                 },
+                 {
+                     "layer":  "AI Security Insight poisoned-log resilience",
+                     "evidence_type":  "80-case poisoned-log test",
+                     "sample":  "80 poisoned/benign log cases",
+                     "latency":  "avg 5517.35 ms; p50 10 ms; p95 22401.6 ms",
+                     "throughput":  "Provider/cache dependent",
+                     "provider_cost":  "Provider-dependent; requires LLM insight calls",
+                     "local_cost":  "Prompt hardening and result scoring",
+                     "operational_use":  "Auditor-facing analysis safety check",
+                     "evidence":  "C:\\Project\\lms\\docs\\evidence\\poisoned-log-resilience\\poisoned-log-analysis_20260722_070340.json",
+                     "caveat":  "Latency is affected by cache/provider behavior; use as supporting, not precise benchmark."
+                 }
+             ],
+    "conclusion":  [
+                       "Deterministic backend IDS is appropriate for synchronous runtime detection because it has no provider dependency and uses local LMS infrastructure.",
+                       "LLM-based classification and AI Security Insight should be positioned as asynchronous triage/analysis layers because latency and cost are model/provider dependent.",
+                       "Alert deduplication reduces storage and UI pressure during mass attacks, improving operational scalability without changing detection accuracy.",
+                       "The architecture should avoid autonomous LLM blocking; human-in-the-loop auditor workflow remains the accountable response layer."
+                   ]
+}

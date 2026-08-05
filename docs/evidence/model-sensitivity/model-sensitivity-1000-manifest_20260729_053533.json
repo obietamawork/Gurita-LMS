@@ -1,0 +1,41 @@
+﻿{
+    "generated_at":  "2026-07-29T05:35:33.7980416+07:00",
+    "methodology":  "Both comparison models were run on the same deterministic 1,000-case corpus: 100 cases for each of 10 labels, deterministic prompt-bounded batches (maximum 10 cases and 3,900 prompt characters), identical taxonomy prompt, explicit cache clearing between models.",
+    "samples_per_class":  100,
+    "maximum_batch_size":  10,
+    "maximum_prompt_characters":  3900,
+    "generation":  {
+                       "endpoint":  "/api/v1/ai/study-help",
+                       "temperature":  0.4,
+                       "max_tokens":  700,
+                       "timeout_seconds":  180,
+                       "max_retries":  3,
+                       "retry_after_seconds":  20,
+                       "token_and_cost_availability":  "Provider response usage/cost is not exposed by the current AI service; report as unavailable rather than zero."
+                   },
+    "baseline_model_restored":  "deepseek/deepseek-v4-flash",
+    "runs":  [
+                 {
+                     "model":  "xiaomi/mimo-v2.5",
+                     "cases":  1000,
+                     "exact_label_accuracy":  0.951,
+                     "attack_detection_rate":  1,
+                     "false_positive_rate":  0.31,
+                     "macro_f1":  0.9521,
+                     "timeout_or_error_cases":  0,
+                     "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\model-sensitivity\\xiaomi-mimo-v2.5-1000\\llm-classification-batch-raw_20260729_045310.json",
+                     "summary_evidence":  "C:\\Project\\lms\\docs\\evidence\\model-sensitivity\\xiaomi-mimo-v2.5-1000\\llm-classification-summary_20260729_051610.json"
+                 },
+                 {
+                     "model":  "qwen/qwen3.7-flash",
+                     "cases":  1000,
+                     "exact_label_accuracy":  0.966,
+                     "attack_detection_rate":  0.9667,
+                     "false_positive_rate":  0.04,
+                     "macro_f1":  0.9802,
+                     "timeout_or_error_cases":  0,
+                     "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\model-sensitivity\\qwen-qwen3.7-flash-1000\\llm-classification-batch-raw_20260729_051642.json",
+                     "summary_evidence":  "C:\\Project\\lms\\docs\\evidence\\model-sensitivity\\qwen-qwen3.7-flash-1000\\llm-classification-summary_20260729_053529.json"
+                 }
+             ]
+}

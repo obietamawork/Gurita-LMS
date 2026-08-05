@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="7" assertions="33" errors="0" failures="0" skipped="0" time="10.188462">
+    <testsuite name="Tests\Unit\ExceptionalConditionSecurityTest" file="/var/www/html/tests/Unit/ExceptionalConditionSecurityTest.php" tests="2" assertions="11" errors="0" failures="0" skipped="0" time="6.163409">
+      <testcase name="test_rate_limiter_storage_failure_denies_request_closed" file="/var/www/html/tests/Unit/ExceptionalConditionSecurityTest.php" line="18" class="Tests\Unit\ExceptionalConditionSecurityTest" classname="Tests.Unit.ExceptionalConditionSecurityTest" assertions="5" time="5.267117"/>
+      <testcase name="test_security_event_database_failure_uses_hashed_emergency_record" file="/var/www/html/tests/Unit/ExceptionalConditionSecurityTest.php" line="49" class="Tests\Unit\ExceptionalConditionSecurityTest" classname="Tests.Unit.ExceptionalConditionSecurityTest" assertions="6" time="0.896292"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Security\IdsExceptionalConditionTest" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" tests="5" assertions="22" errors="0" failures="0" skipped="0" time="4.025053">
+      <testcase name="test_ai_provider_http_failure_returns_deterministic_fallback" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" line="37" class="Tests\Feature\Security\IdsExceptionalConditionTest" classname="Tests.Feature.Security.IdsExceptionalConditionTest" assertions="4" time="1.832988"/>
+      <testcase name="test_ai_provider_timeout_returns_deterministic_fallback" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" line="47" class="Tests\Feature\Security\IdsExceptionalConditionTest" classname="Tests.Feature.Security.IdsExceptionalConditionTest" assertions="4" time="0.706268"/>
+      <testcase name="test_malformed_ai_output_returns_deterministic_fallback" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" line="59" class="Tests\Feature\Security\IdsExceptionalConditionTest" classname="Tests.Feature.Security.IdsExceptionalConditionTest" assertions="4" time="0.530700"/>
+      <testcase name="test_llm_triage_toggle_avoids_provider_and_returns_fallback" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" line="72" class="Tests\Feature\Security\IdsExceptionalConditionTest" classname="Tests.Feature.Security.IdsExceptionalConditionTest" assertions="4" time="0.501447"/>
+      <testcase name="test_database_failure_returns_generic_service_unavailable_response" file="/var/www/html/tests/Feature/Security/IdsExceptionalConditionTest.php" line="83" class="Tests\Feature\Security\IdsExceptionalConditionTest" classname="Tests.Feature.Security.IdsExceptionalConditionTest" assertions="6" time="0.453650"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

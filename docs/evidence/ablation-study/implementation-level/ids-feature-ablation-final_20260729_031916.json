@@ -1,0 +1,88 @@
+﻿{
+    "generated_at":  "2026-07-29T03:19:16.6635796+07:00",
+    "methodology":  "Latest valid row per implementation-level feature variant. All rows use seed 20260729, 450 attack cases, and 100 normal cases. The no-IDS control was rerun after the framework-level login-throttle logger was routed through the same production SecurityService toggle.",
+    "variants":  [
+                     {
+                         "variant":  "no_ids",
+                         "random_seed":  20260729,
+                         "attack_cases":  450,
+                         "normal_cases":  100,
+                         "detection_rate_percent":  0,
+                         "false_positive_rate_percent":  0,
+                         "detected_attacks":  0,
+                         "false_positives":  0,
+                         "stored_alert_rows":  0,
+                         "alert_occurrences":  0,
+                         "dedup_compression_ratio":  0,
+                         "elapsed_seconds":  223.71,
+                         "feature_toggles":  {
+                                                 "research_ablation_enabled":  true,
+                                                 "detection_enabled":  false,
+                                                 "deduplication_enabled":  true,
+                                                 "llm_triage_enabled":  false
+                                             },
+                         "interpretation":  "Research control: threat detection and alert creation disabled.",
+                         "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\no_ids\\backend-massive-results_20260729_031858.json"
+                     },
+                     {
+                         "variant":  "deterministic_no_dedup",
+                         "random_seed":  20260729,
+                         "attack_cases":  450,
+                         "normal_cases":  100,
+                         "detection_rate_percent":  80.89,
+                         "false_positive_rate_percent":  0,
+                         "detected_attacks":  364,
+                         "false_positives":  0,
+                         "stored_alert_rows":  364,
+                         "alert_occurrences":  364,
+                         "dedup_compression_ratio":  1,
+                         "elapsed_seconds":  237.43,
+                         "feature_toggles":  {
+                                                 "research_ablation_enabled":  true,
+                                                 "detection_enabled":  true,
+                                                 "deduplication_enabled":  false,
+                                                 "llm_triage_enabled":  false
+                                             },
+                         "interpretation":  "Deterministic detection active; each alert occurrence is stored separately.",
+                         "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\deterministic_no_dedup\\backend-massive-results_20260729_030931.json"
+                     },
+                     {
+                         "variant":  "deterministic_dedup",
+                         "random_seed":  20260729,
+                         "attack_cases":  450,
+                         "normal_cases":  100,
+                         "detection_rate_percent":  80.89,
+                         "false_positive_rate_percent":  0,
+                         "detected_attacks":  364,
+                         "false_positives":  0,
+                         "stored_alert_rows":  8,
+                         "alert_occurrences":  364,
+                         "dedup_compression_ratio":  45.5,
+                         "elapsed_seconds":  238.76,
+                         "feature_toggles":  {
+                                                 "research_ablation_enabled":  true,
+                                                 "detection_enabled":  true,
+                                                 "deduplication_enabled":  true,
+                                                 "llm_triage_enabled":  false
+                                             },
+                         "interpretation":  "Deterministic detection plus alert-flood deduplication.",
+                         "raw_evidence":  "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\deterministic_dedup\\backend-massive-results_20260729_031409.json"
+                     }
+                 ],
+    "effects":  {
+                    "deterministic_detection_gain_vs_control_percentage_points":  80.89,
+                    "dedup_detection_change_vs_raw_percentage_points":  0,
+                    "dedup_false_positive_change_vs_raw_percentage_points":  0,
+                    "dedup_stored_row_reduction_percent":  97.8,
+                    "dedup_compression_ratio":  45.5
+                },
+    "source_manifests":  [
+                             "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\ids-feature-ablation_20260729_031911.json",
+                             "C:\\Project\\lms\\docs\\evidence\\ablation-study\\implementation-level\\ids-feature-ablation_20260729_031423.json"
+                         ],
+    "limitations":  [
+                        "This is a single fixed-seed run per variant; repeated-run variance is still required for stronger causal inference.",
+                        "Aggregate alert-occurrence comparison is used; request-level paired predictions are not persisted by the backend harness.",
+                        "LLM triage quality is evaluated separately in the equal-N model-sensitivity experiment because it is advisory, not synchronous blocking."
+                    ]
+}

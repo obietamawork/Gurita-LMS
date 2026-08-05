@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-07-19T03:40:17.268828",
+  "datasets": {
+    "custom_obfuscated": {
+      "samples": 7682,
+      "attacks": 6682,
+      "normals": 1000,
+      "deterministic": {
+        "detection_rate": 94.19,
+        "total_attacks": 6682,
+        "detected": 6294,
+        "false_positives": 0,
+        "false_positive_rate": 0.0,
+        "per_scenario": {
+          "sql_injection": 79.8,
+          "xss_attempt": 99.6,
+          "path_traversal": 86.1,
+          "command_injection": 90.6,
+          "brute_force_login": 100.0,
+          "unauthorized_access": 100.0,
+          "privilege_escalation": 100.0
+        },
+        "per_obfuscation": {
+          "whitespace": 56.5,
+          "url_encoding": 80.8,
+          "case_variation": 84.6,
+          "none": 95.7,
+          "double_encoding": 99.3,
+          "null_byte": 99.5,
+          "comment_injection": 100.0,
+          "hex_encoding": 100.0,
+          "event_handler": 100.0,
+          "html_entity": 100.0,
+          "svg_based": 100.0,
+          "dom_based": 100.0,
+          "unicode": 100.0,
+          "subshell": 100.0,
+          "backtick": 100.0
+        }
+      },
+      "ml": {
+        "random_forest": {
+          "accuracy": 89.5,
+          "precision": 100.0,
+          "recall": 87.93,
+          "f1": 93.58,
+          "cv_accuracy_mean": 88.71,
+          "cv_accuracy_std": 0.68
+        }
+      }
+    },
+    "cic_ids_2017": {
+      "samples": 2000,
+      "attacks": 2000,
+      "normals": 0,
+      "deterministic": {
+        "detection_rate": "N/A (network-level)",
+        "note": "CIC-IDS uses flow features, not payload patterns"
+      },
+      "ml": {
+        "error": "Only one class"
+      }
+    }
+  },
+  "comparison": {
+    "summary": [
+      {
+        "dataset": "Custom (Obfuscated, 7.6K)",
+        "mode": "Deterministic",
+        "detection": "94.19%",
+        "precision": "100%",
+        "recall": "94.19%",
+        "f1": "-",
+        "fp": "0.0%"
+      },
+      {
+        "dataset": "Custom (Obfuscated, 7.6K)",
+        "mode": "ML - Random Forest",
+        "detection": "89.5%",
+        "precision": "100.0%",
+        "recall": "87.93%",
+        "f1": "93.58%",
+        "fp": "-"
+      },
+      {
+        "dataset": "Custom (Obfuscated, 7.6K)",
+        "mode": "Hybrid (Gurita IDS)",
+        "detection": "TBD (API test)",
+        "precision": "TBD",
+        "recall": "TBD",
+        "f1": "-",
+        "fp": "TBD"
+      }
+    ]
+  }
+}

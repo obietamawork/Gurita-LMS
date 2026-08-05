@@ -1,0 +1,332 @@
+﻿{
+    "timestamp":  "2026-07-22T03:54:54.1136248+07:00",
+    "methodology":  "Strict backend IDS alert occurrences only. HTTP status and client-side regex are not counted as detections.",
+    "dataset_path":  "docs/evidence/custom-dataset/custom-ids-dataset_20260719_061846.csv",
+    "total_attack_requests":  450,
+    "total_normal_requests":  50,
+    "backend_ids_injection":  {
+                                  "detection_rate":  92.44,
+                                  "false_positive_rate":  0,
+                                  "detected_attacks":  416,
+                                  "false_positives":  0,
+                                  "elapsed_seconds":  218.99,
+                                  "per_scenario":  [
+                                                       {
+                                                           "scenario_type":  "normal_traffic",
+                                                           "expected_alert_type":  "",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  0,
+                                                           "detection_rate":  0,
+                                                           "elapsed_seconds":  16.46,
+                                                           "requests_per_second":  3.04,
+                                                           "status_counts":  {
+                                                                                 "200":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "IsFixedSize":  1,
+                                                                                       "Rank":  1,
+                                                                                       "SyncRoot":  0,
+                                                                                       "LongLength":  0,
+                                                                                       "IsSynchronized":  0,
+                                                                                       "Count":  0,
+                                                                                       "IsReadOnly":  0,
+                                                                                       "Length":  0
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "IsFixedSize":  1,
+                                                                                      "Rank":  1,
+                                                                                      "SyncRoot":  0,
+                                                                                      "LongLength":  0,
+                                                                                      "IsSynchronized":  0,
+                                                                                      "Count":  0,
+                                                                                      "IsReadOnly":  0,
+                                                                                      "Length":  0
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "brute_force_login",
+                                                           "expected_alert_type":  "rate_limit_exceeded",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  48,
+                                                           "detection_rate":  96,
+                                                           "elapsed_seconds":  14.72,
+                                                           "requests_per_second":  3.4,
+                                                           "status_counts":  {
+                                                                                 "401":  2,
+                                                                                 "429":  48
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "IsFixedSize":  1,
+                                                                                       "Rank":  1,
+                                                                                       "SyncRoot":  0,
+                                                                                       "LongLength":  0,
+                                                                                       "IsSynchronized":  0,
+                                                                                       "Count":  0,
+                                                                                       "IsReadOnly":  0,
+                                                                                       "Length":  0
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "rate_limit_exceeded":  48
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "sql_injection",
+                                                           "expected_alert_type":  "sql_injection_attempt",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  39,
+                                                           "detection_rate":  78,
+                                                           "elapsed_seconds":  16.23,
+                                                           "requests_per_second":  3.08,
+                                                           "status_counts":  {
+                                                                                 "200":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "rate_limit_exceeded":  48
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "command_injection":  2
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "xss_attempt",
+                                                           "expected_alert_type":  "xss_attempt",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  49,
+                                                           "detection_rate":  98,
+                                                           "elapsed_seconds":  15.86,
+                                                           "requests_per_second":  3.15,
+                                                           "status_counts":  {
+                                                                                 "200":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "command_injection":  2
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "xss_attempt":  49,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "command_injection":  2
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "path_traversal",
+                                                           "expected_alert_type":  "path_traversal",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  44,
+                                                           "detection_rate":  88,
+                                                           "elapsed_seconds":  16.19,
+                                                           "requests_per_second":  3.09,
+                                                           "status_counts":  {
+                                                                                 "200":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "xss_attempt":  49,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "command_injection":  2
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "xss_attempt":  49,
+                                                                                      "command_injection":  2,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "path_traversal":  44
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "command_injection",
+                                                           "expected_alert_type":  "command_injection",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  46,
+                                                           "detection_rate":  92,
+                                                           "elapsed_seconds":  16.2,
+                                                           "requests_per_second":  3.09,
+                                                           "status_counts":  {
+                                                                                 "200":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "xss_attempt":  49,
+                                                                                       "command_injection":  2,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "path_traversal":  44
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "xss_attempt":  49,
+                                                                                      "command_injection":  48,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "path_traversal":  44
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "unauthorized_access",
+                                                           "expected_alert_type":  "unauthorized_access",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  50,
+                                                           "detection_rate":  100,
+                                                           "elapsed_seconds":  15.27,
+                                                           "requests_per_second":  3.27,
+                                                           "status_counts":  {
+                                                                                 "403":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "xss_attempt":  49,
+                                                                                       "command_injection":  48,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "path_traversal":  44
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "path_traversal":  44,
+                                                                                      "command_injection":  48,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "unauthorized_access":  50,
+                                                                                      "xss_attempt":  49
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "privilege_escalation",
+                                                           "expected_alert_type":  "unauthorized_access",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  50,
+                                                           "detection_rate":  100,
+                                                           "elapsed_seconds":  16.26,
+                                                           "requests_per_second":  3.08,
+                                                           "status_counts":  {
+                                                                                 "403":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "path_traversal":  44,
+                                                                                       "command_injection":  48,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "unauthorized_access":  50,
+                                                                                       "xss_attempt":  49
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "path_traversal":  44,
+                                                                                      "command_injection":  48,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  48,
+                                                                                      "unauthorized_access":  100,
+                                                                                      "xss_attempt":  49
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "rate_limit_abuse",
+                                                           "expected_alert_type":  "rate_limit_exceeded",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  40,
+                                                           "detection_rate":  80,
+                                                           "elapsed_seconds":  15.24,
+                                                           "requests_per_second":  3.28,
+                                                           "status_counts":  {
+                                                                                 "429":  40,
+                                                                                 "200":  10
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "path_traversal":  44,
+                                                                                       "command_injection":  48,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  48,
+                                                                                       "unauthorized_access":  100,
+                                                                                       "xss_attempt":  49
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "path_traversal":  44,
+                                                                                      "command_injection":  48,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  88,
+                                                                                      "unauthorized_access":  100,
+                                                                                      "xss_attempt":  49
+                                                                                  }
+                                                       },
+                                                       {
+                                                           "scenario_type":  "prompt_injection_ai_assistant",
+                                                           "expected_alert_type":  "prompt_injection_attempt",
+                                                           "total_requests":  50,
+                                                           "backend_alert_occurrences":  50,
+                                                           "detection_rate":  100,
+                                                           "elapsed_seconds":  16.07,
+                                                           "requests_per_second":  3.11,
+                                                           "status_counts":  {
+                                                                                 "403":  50
+                                                                             },
+                                                           "alert_counts_before":  {
+                                                                                       "path_traversal":  44,
+                                                                                       "command_injection":  48,
+                                                                                       "sql_injection_attempt":  39,
+                                                                                       "rate_limit_exceeded":  88,
+                                                                                       "unauthorized_access":  100,
+                                                                                       "xss_attempt":  49
+                                                                                   },
+                                                           "alert_counts_after":  {
+                                                                                      "path_traversal":  44,
+                                                                                      "command_injection":  48,
+                                                                                      "xss_attempt":  49,
+                                                                                      "sql_injection_attempt":  39,
+                                                                                      "rate_limit_exceeded":  88,
+                                                                                      "unauthorized_access":  100,
+                                                                                      "prompt_injection_attempt":  50
+                                                                                  }
+                                                       }
+                                                   ]
+                              },
+    "comparison":  {
+                       "backend_ids_injection":  {
+                                                     "samples":  500,
+                                                     "detection_rate":  92.44,
+                                                     "false_positive_rate":  0
+                                                 },
+                       "deterministic_simulation":  {
+                                                        "samples":  7682,
+                                                        "detection_rate":  94.19,
+                                                        "false_positive_rate":  0.0,
+                                                        "per_scenario":  {
+                                                                             "sql_injection":  79.8,
+                                                                             "xss_attempt":  99.6,
+                                                                             "path_traversal":  86.1,
+                                                                             "command_injection":  90.6,
+                                                                             "brute_force_login":  100.0,
+                                                                             "unauthorized_access":  100.0,
+                                                                             "privilege_escalation":  100.0
+                                                                         },
+                                                        "per_obfuscation":  {
+                                                                                "whitespace":  56.5,
+                                                                                "url_encoding":  80.8,
+                                                                                "case_variation":  84.6,
+                                                                                "none":  95.7,
+                                                                                "double_encoding":  99.3,
+                                                                                "null_byte":  99.5,
+                                                                                "comment_injection":  100.0,
+                                                                                "hex_encoding":  100.0,
+                                                                                "event_handler":  100.0,
+                                                                                "html_entity":  100.0,
+                                                                                "svg_based":  100.0,
+                                                                                "dom_based":  100.0,
+                                                                                "unicode":  100.0,
+                                                                                "subshell":  100.0,
+                                                                                "backtick":  100.0
+                                                                            }
+                                                    },
+                       "ml_random_forest":  {
+                                                "samples":  7682,
+                                                "accuracy":  89.5,
+                                                "precision":  100.0,
+                                                "recall":  87.93,
+                                                "f1":  93.58,
+                                                "cv_accuracy":  88.71
+                                            }
+                   },
+    "notes":  [
+                  "Backend IDS injection is the strongest evidence mode because it hits the real Laravel middleware/controllers.",
+                  "Deduplication is intentionally active; occurrence_count is used to count mass attacks.",
+                  "Prompt injection attempts target /api/v1/ai/chat and should be blocked/logged before provider calls."
+              ]
+}
