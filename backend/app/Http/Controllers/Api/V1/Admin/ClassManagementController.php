@@ -303,7 +303,7 @@ class ClassManagementController extends Controller
                 'name' => "Semester Ganjil {$academicYear->name}",
                 'start_date' => $academicYear->start_date,
                 'end_date' => $academicYear->start_date->copy()->addMonths(5),
-                'is_active' => $request->is_active,
+                'is_active' => $request->boolean('is_active'),
             ]);
 
             Semester::create([
