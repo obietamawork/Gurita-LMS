@@ -23,19 +23,29 @@ pengisian.
 
 ## Instrumen
 
-Skala Likert 1–5 (1 = Sangat Tidak Setuju, 5 = Sangat Setuju), diadaptasi dari
-USE Questionnaire (Usefulness, Ease of Use, Ease of Learning, Satisfaction).
+Skala Likert 1–5, diadaptasi dari USE Questionnaire (Usefulness, Ease of Use,
+Ease of Learning, Satisfaction). Kriteria penilaian mengikuti skala yang sama
+dengan `uji-media.md` agar konsisten dan dapat direkap bersama secara metodologis:
 
-| No | Aspek | Pernyataan | Skor (1-5) |
-| -- | ----- | ---------- | ---------- |
-| 1  | Usefulness | Sistem membantu saya menyelesaikan tugas saya di sekolah lebih efektif | |
-| 2  | Usefulness | Fitur yang tersedia sesuai dengan kebutuhan peran saya | |
-| 3  | Ease of Use | Saya bisa menggunakan sistem tanpa kesulitan berarti | |
-| 4  | Ease of Use | Alur kerja (mis. mengumpulkan tugas, menilai, mengelola data) terasa sederhana | |
-| 5  | Ease of Learning | Saya bisa mempelajari cara pakai sistem dengan cepat tanpa pelatihan formal | |
-| 6  | Ease of Learning | Saya mudah mengingat cara menggunakan fitur setelah tidak membukanya beberapa waktu | |
-| 7  | Satisfaction | Saya puas dengan tampilan dan kenyamanan penggunaan sistem | |
-| 8  | Satisfaction | Saya akan merekomendasikan sistem ini untuk terus dipakai di sekolah | |
+| Skor | Kategori | Kriteria |
+| ---- | -------- | -------- |
+| 1 | Sangat Tidak Setuju (STS) | Responden sama sekali tidak merasakan pernyataan tersebut berlaku pada pengalamannya menggunakan sistem. |
+| 2 | Tidak Setuju (TS) | Pernyataan tersebut sebagian besar tidak sesuai dengan pengalaman responden. |
+| 3 | Ragu-ragu (RG) | Responden merasa netral atau belum yakin terhadap pernyataan tersebut. |
+| 4 | Setuju (S) | Pernyataan tersebut sesuai dengan pengalaman responden. |
+| 5 | Sangat Setuju (SS) | Pernyataan tersebut sangat sesuai dengan pengalaman responden. |
+
+| No | Aspek | Pernyataan | STS (1) | TS (2) | RG (3) | S (4) | SS (5) |
+| -- | ----- | ---------- | :-: | :-: | :-: | :-: | :-: |
+| 1  | Usefulness | Sistem membantu saya menyelesaikan tugas saya di sekolah lebih efektif | | | | | |
+| 2  | Usefulness | Fitur yang tersedia sesuai dengan kebutuhan peran saya | | | | | |
+| 3  | Ease of Use | Saya bisa menggunakan sistem tanpa kesulitan berarti | | | | | |
+| 4  | Ease of Use | Alur kerja (mis. mengumpulkan tugas, menilai, mengelola data) terasa sederhana | | | | | |
+| 5  | Ease of Learning | Saya bisa mempelajari cara pakai sistem dengan cepat tanpa pelatihan formal | | | | | |
+| 6  | Ease of Learning | Saya mudah mengingat cara menggunakan fitur setelah tidak membukanya beberapa waktu | | | | | |
+| 7  | Satisfaction | Saya puas dengan tampilan dan kenyamanan penggunaan sistem | | | | | |
+| 8  | Satisfaction | Saya akan merekomendasikan sistem ini untuk terus dipakai di sekolah | | | | | |
+| | | **Jumlah Skor** | | | | | |
 
 ## Contoh Konteks Pernyataan per Role
 
