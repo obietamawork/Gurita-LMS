@@ -222,10 +222,10 @@ function App() {
             <Route path="/admin/audit-logs" element={<AuditLogsPage />} />
           </Route>
 
-          {/* Admin Routes */}
+          {/* Admin Routes — general LMS management, Superadmin + Administrator */}
           <Route
             element={
-              <ProtectedRoute roles={["admin"]}>
+              <ProtectedRoute roles={["admin", "administrator"]}>
                 <DashboardLayout />
               </ProtectedRoute>
             }
@@ -239,6 +239,16 @@ function App() {
               element={<TeachersManagementPage />}
             />
             <Route path="/admin/classes" element={<ClassManagementPage />} />
+          </Route>
+
+          {/* AI Logs — Superadmin only, deliberately excluded from Administrator */}
+          <Route
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <DashboardLayout />
+              </ProtectedRoute>
+            }
+          >
             <Route path="/admin/ai-logs" element={<AILogsPage />} />
           </Route>
 

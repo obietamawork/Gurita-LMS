@@ -1,5 +1,5 @@
 import { Checkbox } from "@/components/ui/checkbox";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Download,
@@ -45,6 +45,8 @@ import {
 import api from "@/lib/api";
 import { useToast } from "@/hooks/useToast";
 import { ConfirmActionDialog } from "@/components/ui/confirm-action-dialog";
+import { Pagination } from "@/components/ui/pagination";
+import { MultiSelectFilter } from "@/components/ui/multi-select-filter";
 
 interface StudentProfile {
   nis: string;
@@ -63,6 +65,17 @@ interface ClassroomOption {
   full_name: string;
   students_count: number;
   capacity: number;
+}
+
+interface DepartmentOption {
+  id: string;
+  code: string;
+  name: string;
+}
+
+interface GradeLevelOption {
+  id: string;
+  name: string;
 }
 
 interface StudentUser {
@@ -159,9 +172,18 @@ export default function UsersManagementPage() {
   const { toast } = useToast();
   const [students, setStudents] = useState<StudentUser[]>([]);
   const [classrooms, setClassrooms] = useState<ClassroomOption[]>([]);
+  const [departments, setDepartments] = useState<DepartmentOption[]>([]);
+  const [gradeLevels, setGradeLevels] = useState<GradeLevelOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [classroomFilter, setClassroomFilter] = useState<string[]>([]);
+  const [departmentFilter, setDepartmentFilter] = useState<string[]>([]);
+  const [gradeLevelFilter, setGradeLevelFilter] = useState<string[]>([]);
+  const [page, setPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const perPage = 20;
   const [importOpen, setImportOpen] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [previewing, setPreviewing] = useState(false);
@@ -185,23 +207,33 @@ export default function UsersManagementPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bulkBusy, setBulkBusy] = useState(false);
 
-  const loadStudents = async (showLoading = true) => {
+  const loadStudents = async (showLoading = true, targetPage = page) => {
     if (showLoading) setLoading(true);
     try {
-      const [studentResponse, classroomResponse] = await Promise.all([
-        api.get("/admin/users", { params: { role: "student" } }),
-        api.get("/admin/classrooms"),
-      ]);
-      setStudents(
-        Array.isArray(studentResponse.data?.data)
-          ? studentResponse.data.data
-          : [],
-      );
-      setClassrooms(
-        Array.isArray(classroomResponse.data?.data)
-          ? classroomResponse.data.data
-          : [],
-      );
+      const studentResponse = await api.get("/admin/users", {
+        params: {
+          role: "student",
+          page: targetPage,
+          per_page: perPage,
+          search: search.trim() || undefined,
+          status: statusFilter !== "all" ? statusFilter : undefined,
+          classroom_ids:
+            classroomFilter.length > 0 ? classroomFilter : undefined,
+          department_ids:
+            departmentFilter.length > 0 ? departmentFilter : undefined,
+          grade_level_ids:
+            gradeLevelFilter.length > 0 ? gradeLevelFilter : undefined,
+        },
+      });
+      // sendPaginatedResponse puts items directly in `data` and pagination
+      // metadata in a sibling `meta` key — not nested under data.
+      const list = Array.isArray(studentResponse.data?.data)
+        ? studentResponse.data.data
+        : [];
+      const meta = studentResponse.data?.meta || {};
+      setStudents(list);
+      setLastPage(Math.max(1, meta.last_page || 1));
+      setTotal(meta.total ?? list.length);
     } catch {
       setStudents([]);
       toast({
@@ -214,37 +246,75 @@ export default function UsersManagementPage() {
     }
   };
 
+  const loadFilterOptions = async () => {
+    try {
+      const [classroomResponse, departmentResponse, gradeResponse] =
+        await Promise.all([
+          // Filters need every classroom a student could be in, not just
+          // ones in the currently-active academic year (a filter's job is
+          // to find students, including ones from a prior-year classroom).
+          api.get("/admin/classrooms", {
+            params: { active_only: false, all_years: true },
+          }),
+          api.get("/admin/departments"),
+          api.get("/admin/grade-levels"),
+        ]);
+      setClassrooms(
+        Array.isArray(classroomResponse.data?.data)
+          ? classroomResponse.data.data
+          : [],
+      );
+      setDepartments(
+        Array.isArray(departmentResponse.data?.data)
+          ? departmentResponse.data.data
+          : [],
+      );
+      setGradeLevels(
+        Array.isArray(gradeResponse.data?.data)
+          ? gradeResponse.data.data
+          : [],
+      );
+    } catch {
+      // Filter chrome degrades gracefully — student list itself doesn't depend on it.
+    }
+  };
+
   useEffect(() => {
-    loadStudents();
+    loadFilterOptions();
   }, []);
 
-  const filteredStudents = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return students.filter((student) => {
-      const profile = student.student_profile;
-      const matchesSearch =
-        !query ||
-        [
-          student.name,
-          student.email,
-          profile?.nis,
-          profile?.classroom_name,
-          profile?.classroom_full_name,
-          profile?.department_code,
-          profile?.student_number,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(query);
-      const matchesStatus =
-        statusFilter === "all" || student.status === statusFilter;
-      return matchesSearch && matchesStatus;
-    });
-  }, [search, statusFilter, students]);
+  // Reset to page 1 whenever a filter changes, debounced so typing in the
+  // search box doesn't fire a request per keystroke. Skipped on mount — the
+  // page-effect below already handles the initial load, and both effects
+  // firing on mount caused a visible double fetch.
+  const filtersMounted = useRef(false);
+  useEffect(() => {
+    if (!filtersMounted.current) {
+      filtersMounted.current = true;
+      return;
+    }
+    const handle = setTimeout(() => {
+      setPage(1);
+      loadStudents(true, 1);
+    }, 350);
+    return () => clearTimeout(handle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, statusFilter, classroomFilter, departmentFilter, gradeLevelFilter]);
 
-  const assignedCount = students.filter(
-    (student) => student.student_profile?.classroom_name,
-  ).length;
+  useEffect(() => {
+    loadStudents(true, page);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  const filteredStudents = students;
+
+  // Now that the list is paginated, `students` only holds the current page —
+  // derive assigned/unassigned counts from the (unpaginated) classroom
+  // roster totals instead, so these cards keep reflecting all students.
+  const assignedCount = classrooms.reduce(
+    (sum, c) => sum + Number(c.students_count || 0),
+    0,
+  );
 
   const downloadTemplate = async (format: "xlsx" | "csv") => {
     try {
@@ -636,7 +706,7 @@ export default function UsersManagementPage() {
           <CardContent className="flex items-center gap-3 p-5">
             <Users className="h-8 w-8 text-primary" />
             <div>
-              <p className="text-2xl font-semibold">{students.length}</p>
+              <p className="text-2xl font-semibold">{total}</p>
               <p className="text-sm text-muted-foreground">Total siswa</p>
             </div>
           </CardContent>
@@ -657,7 +727,7 @@ export default function UsersManagementPage() {
             <AlertTriangle className="h-8 w-8 text-amber-600" />
             <div>
               <p className="text-2xl font-semibold">
-                {students.length - assignedCount}
+                {Math.max(0, total - assignedCount)}
               </p>
               <p className="text-sm text-muted-foreground">Belum ditempatkan</p>
             </div>
@@ -691,6 +761,33 @@ export default function UsersManagementPage() {
                 <SelectItem value="banned">Diblokir</SelectItem>
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <MultiSelectFilter
+              label="Kelas"
+              options={classrooms.map((c) => ({
+                value: c.id,
+                label: c.full_name || c.name,
+              }))}
+              selected={classroomFilter}
+              onChange={setClassroomFilter}
+            />
+            <MultiSelectFilter
+              label="Tingkat"
+              options={gradeLevels.map((g) => ({ value: g.id, label: g.name }))}
+              selected={gradeLevelFilter}
+              onChange={setGradeLevelFilter}
+            />
+            <MultiSelectFilter
+              label="Konsentrasi Keahlian"
+              options={departments.map((d) => ({
+                value: d.id,
+                label: d.name,
+              }))}
+              selected={departmentFilter}
+              onChange={setDepartmentFilter}
+            />
           </div>
 
           {selectedIds.length > 0 ? (
@@ -876,6 +973,15 @@ export default function UsersManagementPage() {
               </TableBody>
             </Table>
           </div>
+
+          <Pagination
+            page={page}
+            lastPage={lastPage}
+            total={total}
+            perPage={perPage}
+            onPageChange={setPage}
+            disabled={loading}
+          />
         </CardContent>
       </Card>
 

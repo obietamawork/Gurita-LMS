@@ -277,7 +277,7 @@ export async function getIDSAlerts(params?: {
 
 export async function getIDSAIInsights(): Promise<IDSAIInsight> {
   const response = await api.get("/auditor/ids/ai-insights", {
-    timeout: 90000,
+    timeout: 145000,
   });
   return response.data.data;
 }
@@ -301,12 +301,24 @@ export async function mitigateIDSAlert(
   await api.post(`/audit/ids/alerts/${id}/mitigate`, payload || {});
 }
 
+export async function annotateIDSAlert(id: string, note: string): Promise<void> {
+  await api.post(`/audit/ids/alerts/${id}/annotate`, { note });
+}
+
+export async function markFalsePositiveIDSAlert(
+  id: string,
+  note?: string,
+): Promise<void> {
+  await api.post(`/audit/ids/alerts/${id}/false-positive`, { note });
+}
+
 export async function getIDSActionLogs(params?: {
   action_type?: string;
   severity?: "all" | "low" | "medium" | "high" | "critical";
   search?: string;
   date_from?: string;
   date_to?: string;
+  alert_id?: string;
   page?: number;
   per_page?: number;
 }): Promise<{
@@ -483,6 +495,8 @@ export default {
   exportIDSActionLogsJson,
   resolveIDSAlert,
   mitigateIDSAlert,
+  annotateIDSAlert,
+  markFalsePositiveIDSAlert,
   getSeverityColor,
   getScoreColor,
   formatIP,

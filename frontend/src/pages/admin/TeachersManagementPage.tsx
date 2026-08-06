@@ -8,6 +8,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Upload,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -51,6 +52,61 @@ interface Teacher {
   subjects: string[];
 }
 
+interface TeacherImportPreviewRow {
+  row: number;
+  name: string;
+  email: string;
+  subjects: string[];
+  department?: string | null;
+  status: "ready" | "error" | "imported";
+  reason?: string | null;
+}
+
+interface TeacherImportCredential {
+  row: number;
+  name: string;
+  email: string;
+  initial_password: string;
+}
+
+interface TeacherImportErrorRow {
+  row: number;
+  email?: string | null;
+  reason: string;
+}
+
+interface TeacherImportPreview {
+  ready: number;
+  skipped: number;
+  rows: TeacherImportPreviewRow[];
+  detected?: unknown;
+}
+
+interface TeacherImportResult {
+  imported: number;
+  skipped: number;
+  credentials: TeacherImportCredential[];
+  errors: TeacherImportErrorRow[];
+}
+
+function downloadCsv(filename: string, rows: unknown[][]) {
+  const content = rows
+    .map((row) =>
+      row
+        .map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`)
+        .join(","),
+    )
+    .join("\n");
+  const url = URL.createObjectURL(
+    new Blob([content], { type: "text/csv;charset=utf-8" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 const emptyForm = { name: "", email: "", subjects: "", status: "active" };
 
 export default function TeachersManagementPage() {
@@ -68,6 +124,14 @@ export default function TeachersManagementPage() {
   } | null>(null);
   const [teacherToDelete, setTeacherToDelete] = useState<Teacher | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importFile, setImportFile] = useState<File | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importPreview, setImportPreview] =
+    useState<TeacherImportPreview | null>(null);
+  const [importResult, setImportResult] =
+    useState<TeacherImportResult | null>(null);
 
   const loadTeachers = async (showLoading = true) => {
     if (showLoading) setLoading(true);
@@ -198,6 +262,120 @@ export default function TeachersManagementPage() {
     }
   };
 
+  const downloadImportTemplate = async (format: "xlsx" | "csv") => {
+    try {
+      const response = await api.get(
+        "/admin/teachers/import-teachers/template",
+        { params: { format }, responseType: "blob" },
+      );
+      const url = URL.createObjectURL(response.data);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `template-import-guru.${format}`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (error: any) {
+      toast({
+        title: "Template gagal diunduh",
+        description: error?.message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const previewTeacherImport = async () => {
+    if (!importFile) return;
+    const formData = new FormData();
+    formData.append("file", importFile);
+    setPreviewing(true);
+    setImportResult(null);
+    try {
+      const response = await api.post(
+        "/admin/teachers/import-teachers/preview",
+        formData,
+        { headers: { "Content-Type": "multipart/form-data" } },
+      );
+      const data = response.data?.data || {};
+      setImportPreview({
+        ready: Number(data.ready_count || 0),
+        skipped: Number(data.skipped_count || 0),
+        rows: Array.isArray(data.preview_rows) ? data.preview_rows : [],
+        detected: data.detected,
+      });
+    } catch (error: any) {
+      setImportPreview(null);
+      toast({
+        title: "File belum dapat dipetakan",
+        description:
+          error?.getFirstError?.() ||
+          error?.message ||
+          "Periksa struktur file Excel atau CSV.",
+        variant: "destructive",
+      });
+    } finally {
+      setPreviewing(false);
+    }
+  };
+
+  const submitTeacherImport = async () => {
+    if (!importFile) return;
+    const formData = new FormData();
+    formData.append("file", importFile);
+    setImporting(true);
+    try {
+      const response = await api.post(
+        "/admin/teachers/import-teachers",
+        formData,
+        { headers: { "Content-Type": "multipart/form-data" } },
+      );
+      const data = response.data?.data || {};
+      const result: TeacherImportResult = {
+        imported: Number(data.imported_count || 0),
+        skipped: Number(data.skipped_count || 0),
+        credentials: Array.isArray(data.credentials) ? data.credentials : [],
+        errors: Array.isArray(data.error_rows) ? data.error_rows : [],
+      };
+      setImportResult(result);
+      setImportPreview(null);
+      if (result.credentials.length > 0) {
+        downloadCsv(
+          `kredensial-guru-${new Date().toISOString().slice(0, 10)}.csv`,
+          [
+            ["nama", "email", "password_awal"],
+            ...result.credentials.map((item) => [
+              item.name,
+              item.email,
+              item.initial_password,
+            ]),
+          ],
+        );
+      }
+      await loadTeachers(false);
+      toast({
+        title: "Import selesai",
+        description: `${result.imported} guru masuk, ${result.skipped} baris dilewati. File kredensial otomatis diunduh.`,
+      });
+    } catch (error: any) {
+      toast({
+        title: "Import gagal",
+        description:
+          error?.getFirstError?.() ||
+          error?.message ||
+          "Periksa pemetaan file Excel atau CSV guru.",
+        variant: "destructive",
+      });
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const closeImportDialog = () => {
+    setImportOpen(false);
+    setImportFile(null);
+    setImportPreview(null);
+    setImportResult(null);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -207,10 +385,16 @@ export default function TeachersManagementPage() {
             Direktori guru dan mata pelajaran yang diampu.
           </p>
         </div>
-        <Button onClick={openCreate}>
-          <Plus className="mr-2 h-4 w-4" />
-          Tambah Guru
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <Upload className="mr-2 h-4 w-4" />
+            Import Guru
+          </Button>
+          <Button onClick={openCreate}>
+            <Plus className="mr-2 h-4 w-4" />
+            Tambah Guru
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -437,6 +621,144 @@ export default function TeachersManagementPage() {
                 {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {editing ? "Simpan" : "Buat Guru"}
               </Button>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={importOpen} onOpenChange={(open) => !open && closeImportDialog()}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Import Guru</DialogTitle>
+            <DialogDescription>
+              Unggah file Excel/CSV berisi nama, email, dan mata pelajaran
+              guru. Pratinjau ditampilkan sebelum data disimpan.
+            </DialogDescription>
+          </DialogHeader>
+
+          {importResult ? (
+            <div className="space-y-4">
+              <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-100">
+                <p className="font-medium">
+                  {importResult.imported} guru berhasil diimpor,{" "}
+                  {importResult.skipped} baris dilewati.
+                </p>
+                <p className="text-sm mt-1">
+                  File kredensial (email + password awal) sudah otomatis
+                  diunduh. Distribusikan secara privat.
+                </p>
+              </div>
+              {importResult.errors.length > 0 && (
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">Baris dilewati:</p>
+                  <div className="max-h-40 overflow-y-auto rounded-md border text-xs">
+                    {importResult.errors.map((err, i) => (
+                      <div key={i} className="border-b px-3 py-1.5 last:border-b-0">
+                        Baris {err.row} ({err.email || "-"}): {err.reason}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadImportTemplate("xlsx")}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Template Excel
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadImportTemplate("csv")}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Template CSV
+                </Button>
+              </div>
+
+              <div className="space-y-2">
+                <Label>File Excel/CSV</Label>
+                <Input
+                  type="file"
+                  accept=".xlsx,.xls,.csv,.txt"
+                  onChange={(event) => {
+                    setImportFile(event.target.files?.[0] || null);
+                    setImportPreview(null);
+                  }}
+                />
+              </div>
+
+              {importPreview && (
+                <div className="space-y-2">
+                  <p className="text-sm">
+                    <strong>{importPreview.ready}</strong> baris siap,{" "}
+                    <strong>{importPreview.skipped}</strong> baris bermasalah.
+                  </p>
+                  <div className="max-h-56 overflow-y-auto rounded-md border">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Baris</TableHead>
+                          <TableHead>Nama</TableHead>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Mapel</TableHead>
+                          <TableHead>Status</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {importPreview.rows.map((row) => (
+                          <TableRow key={row.row}>
+                            <TableCell>{row.row}</TableCell>
+                            <TableCell>{row.name}</TableCell>
+                            <TableCell>{row.email}</TableCell>
+                            <TableCell>{row.subjects.join(", ")}</TableCell>
+                            <TableCell>
+                              {row.status === "error" ? (
+                                <Badge variant="destructive" title={row.reason || ""}>
+                                  Error
+                                </Badge>
+                              ) : (
+                                <Badge>Siap</Badge>
+                              )}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button variant="outline" onClick={closeImportDialog}>
+              {importResult ? "Selesai" : "Batal"}
+            </Button>
+            {!importResult && (
+              <>
+                <Button
+                  variant="outline"
+                  disabled={!importFile || previewing}
+                  onClick={previewTeacherImport}
+                >
+                  {previewing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Pratinjau
+                </Button>
+                <Button
+                  disabled={!importFile || !importPreview || importing}
+                  onClick={submitTeacherImport}
+                >
+                  {importing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  Import Sekarang
+                </Button>
+              </>
             )}
           </DialogFooter>
         </DialogContent>

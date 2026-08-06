@@ -26,6 +26,7 @@ import { getIDSSummary, type IDSSummary } from "@/lib/auditorService";
 import { toWIB } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface DashboardStats {
   totalUsers: number;
@@ -80,6 +81,10 @@ const FALLBACK_IDS: IDSSummary = {
 };
 
 export default function AdminDashboardPage() {
+  const { hasRole } = useAuth();
+  // Security/IDS/AI-monitoring widgets are Superadmin-only — the
+  // "administrator" role has no access to those endpoints and would 403.
+  const isSuperadmin = hasRole("admin");
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [idsSummary, setIdsSummary] = useState<IDSSummary | null>(null);
   const [aiSummary, setAiSummary] = useState<AISummary>(AI_FALLBACK);
@@ -102,11 +107,13 @@ export default function AdminDashboardPage() {
     try {
       const [dashboardRes, idsRes, aiRes, loginRes] = await Promise.all([
         api.get("/admin/dashboard-stats"),
-        getIDSSummary(),
-        api.get("/admin/ai-logs", { params: { today_only: 1 } }).catch(() => null),
-        api
-          .get("/admin/audit-logs", { params: { date: "today" } })
-          .catch(() => null),
+        isSuperadmin ? getIDSSummary().catch(() => null) : Promise.resolve(null),
+        isSuperadmin
+          ? api.get("/admin/ai-logs", { params: { today_only: 1 } }).catch(() => null)
+          : Promise.resolve(null),
+        isSuperadmin
+          ? api.get("/admin/audit-logs", { params: { date: "today" } }).catch(() => null)
+          : Promise.resolve(null),
       ]);
       setStats(dashboardRes.data.data);
       setIdsSummary(idsRes);
@@ -240,70 +247,74 @@ export default function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card
-          className="cursor-pointer transition-shadow hover:shadow-md"
-          onClick={() => (window.location.href = "/admin/ai-logs")}
-          role="link"
-          tabIndex={0}
-        >
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Alert Keamanan
-            </CardTitle>
-            <ShieldCheck className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div
-              className={`text-2xl font-bold font-data ${(stats?.securityAlerts ?? 0) > 0 ? "text-red-600" : "text-green-600"}`}
-            >
-              {loading ? "..." : stats?.securityAlerts ?? 0}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {(stats?.securityAlerts ?? 0) === 0
-                ? "Sistem aman, tidak ada blokir AI yang tertunda"
-                : "Klik untuk meninjau konten diblokir"}
-            </p>
-          </CardContent>
-        </Card>
+        {isSuperadmin && (
+          <Card
+            className="cursor-pointer transition-shadow hover:shadow-md"
+            onClick={() => (window.location.href = "/admin/ai-logs")}
+            role="link"
+            tabIndex={0}
+          >
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Alert Keamanan
+              </CardTitle>
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div
+                className={`text-2xl font-bold font-data ${(stats?.securityAlerts ?? 0) > 0 ? "text-red-600" : "text-green-600"}`}
+              >
+                {loading ? "..." : stats?.securityAlerts ?? 0}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {(stats?.securityAlerts ?? 0) === 0
+                  ? "Sistem aman, tidak ada blokir AI yang tertunda"
+                  : "Klik untuk meninjau konten diblokir"}
+              </p>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Quick Actions */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="hover:shadow-md transition-shadow border-red-200/60 dark:border-red-900/40">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Siren className="h-5 w-5 text-red-500" />
-              IDS Center
-            </CardTitle>
-            <CardDescription>
-              {loading
-                ? "Memuat ringkasan IDS..."
-                : `${idsSummary?.open_alerts || 0} alert terbuka, ${idsSummary?.critical_open_alerts || 0} critical/high`}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-2 text-xs mb-3">
-              <div className="rounded-md border p-2">
-                <div className="text-muted-foreground">Open</div>
-                <div className="text-lg font-semibold">
-                  {idsSummary?.open_alerts || 0}
+        {isSuperadmin && (
+          <Card className="hover:shadow-md transition-shadow border-red-200/60 dark:border-red-900/40">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Siren className="h-5 w-5 text-red-500" />
+                IDS Center
+              </CardTitle>
+              <CardDescription>
+                {loading
+                  ? "Memuat ringkasan IDS..."
+                  : `${idsSummary?.open_alerts || 0} alert terbuka, ${idsSummary?.critical_open_alerts || 0} critical/high`}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+                <div className="rounded-md border p-2">
+                  <div className="text-muted-foreground">Open</div>
+                  <div className="text-lg font-semibold">
+                    {idsSummary?.open_alerts || 0}
+                  </div>
+                </div>
+                <div className="rounded-md border p-2">
+                  <div className="text-muted-foreground">Resolved Today</div>
+                  <div className="text-lg font-semibold text-green-600">
+                    {idsSummary?.resolved_today || 0}
+                  </div>
                 </div>
               </div>
-              <div className="rounded-md border p-2">
-                <div className="text-muted-foreground">Resolved Today</div>
-                <div className="text-lg font-semibold text-green-600">
-                  {idsSummary?.resolved_today || 0}
-                </div>
-              </div>
-            </div>
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/auditor/ids">
-                Buka IDS Center
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/auditor/ids">
+                  Buka IDS Center
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
 
         <Card className="hover:shadow-md transition-shadow">
           <CardHeader>
@@ -359,62 +370,67 @@ export default function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="hover:shadow-md transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ScrollText className="h-5 w-5 text-primary" />
-              Activity Logs
-            </CardTitle>
-            <CardDescription>
-              Pantau aktivitas pengguna dan keamanan sistem secara real-time.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/admin/audit-logs">
-                Lihat Activity Logs
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+        {isSuperadmin && (
+          <Card className="hover:shadow-md transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <ScrollText className="h-5 w-5 text-primary" />
+                Activity Logs
+              </CardTitle>
+              <CardDescription>
+                Pantau aktivitas pengguna dan keamanan sistem secara real-time.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/admin/audit-logs">
+                  Lihat Activity Logs
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="hover:shadow-md transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Bot className="h-5 w-5 text-primary" />
-              AI Monitoring
-            </CardTitle>
-            <CardDescription>
-              Log penggunaan AI, permintaan diblokir, dan statistik aktivitas.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-2 text-xs mb-3">
-              <div className="rounded-md border p-2">
-                <div className="text-muted-foreground">Hari Ini</div>
-                <div className="text-lg font-semibold">
-                  {aiSummary.total_requests_today ?? 0}
+        {isSuperadmin && (
+          <Card className="hover:shadow-md transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bot className="h-5 w-5 text-primary" />
+                AI Monitoring
+              </CardTitle>
+              <CardDescription>
+                Log penggunaan AI, permintaan diblokir, dan statistik aktivitas.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+                <div className="rounded-md border p-2">
+                  <div className="text-muted-foreground">Hari Ini</div>
+                  <div className="text-lg font-semibold">
+                    {aiSummary.total_requests_today ?? 0}
+                  </div>
+                </div>
+                <div className="rounded-md border p-2">
+                  <div className="text-muted-foreground">Diblokir</div>
+                  <div className="text-lg font-semibold text-red-600">
+                    {aiSummary.blocked_today ?? 0}
+                  </div>
                 </div>
               </div>
-              <div className="rounded-md border p-2">
-                <div className="text-muted-foreground">Diblokir</div>
-                <div className="text-lg font-semibold text-red-600">
-                  {aiSummary.blocked_today ?? 0}
-                </div>
-              </div>
-            </div>
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/admin/ai-logs">
-                Lihat AI Logs
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+              <Button asChild variant="outline" className="w-full">
+                <Link to="/admin/ai-logs">
+                  Lihat AI Logs
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
-      {/* Recent Activity */}
+      {/* Recent Activity — Superadmin only (security/audit-log data) */}
+      {isSuperadmin && (
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
@@ -501,6 +517,7 @@ export default function AdminDashboardPage() {
           </CardContent>
         </Card>
       </div>
+      )}
     </div>
   );
 }

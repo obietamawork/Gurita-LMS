@@ -12,6 +12,7 @@ interface ProtectedRouteProps {
  */
 function getDefaultDashboard(hasRole: (role: string) => boolean): string {
   if (hasRole("admin")) return "/admin";
+  if (hasRole("administrator")) return "/admin";
   if (hasRole("teacher")) return "/teacher";
   if (hasRole("auditor")) return "/auditor";
   if (hasRole("student")) return "/student";

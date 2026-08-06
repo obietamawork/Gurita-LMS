@@ -457,6 +457,12 @@ class QuizController extends BaseController
       $isCorrect = null;
       $feedback = null;
       $source = 'objective';
+      // Essays aren't binary right/wrong like objective questions — a
+      // partially-correct answer is common and shouldn't render as flatly
+      // "wrong" (red) the way a missed multiple-choice question does.
+      // gradeLevel gives the UI a three-way signal instead: good (green),
+      // partial (amber), poor (red).
+      $gradeLevel = null;
 
       if ($isEssay) {
         $essayMaxPoints += (int) $question->points;
@@ -473,6 +479,12 @@ class QuizController extends BaseController
             $aiEssayScore += $pointsEarned;
             $scoredPoints += $pointsEarned;
             $scoredMaxPoints += (int) $question->points;
+
+            $essayPercentage = $question->points > 0
+              ? ($pointsEarned / (float) $question->points) * 100
+              : 0.0;
+            $gradeLevel = $essayPercentage >= 80 ? 'good' : ($essayPercentage >= 50 ? 'partial' : 'poor');
+            $isCorrect = $gradeLevel === 'good';
           } else {
             $essayPendingTeacherReview = true;
             $source = 'teacher_pending';
@@ -496,6 +508,7 @@ class QuizController extends BaseController
         'selected' => $userAnswer,
         'correct' => $this->toComparableAnswer($question->correct_answer),
         'isCorrect' => $isCorrect,
+        'grade_level' => $gradeLevel,
         'points_earned' => $pointsEarned,
         'max_points' => (int) $question->points,
         'grading_source' => $source,
@@ -822,7 +835,7 @@ class QuizController extends BaseController
       $prompt = "Nilai jawaban esai berikut secara objektif dengan skor 0-{$maxPoints}. Balas JSON dengan format {\"score\":number,\"feedback\":string}. "
         . "Pertanyaan: {$questionText}\nJawaban siswa: {$answerText}";
 
-      $response = Http::timeout(25)->post("{$aiServiceUrl}/api/v1/ai/study-help", [
+      $response = Http::timeout(130)->post("{$aiServiceUrl}/api/v1/ai/study-help", [
         'question' => $prompt,
       ]);
 

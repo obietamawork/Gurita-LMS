@@ -206,7 +206,7 @@ class TeacherController extends Controller
     $user = $request->user();
     $courseIds = Course::where('teacher_id', $user->id)->pluck('id');
 
-    // Get recent enrollments
+    // Recent enrollments
     $enrollments = Enrollment::whereIn('course_id', $courseIds)
       ->with(['user:id,name', 'course:id,title'])
       ->orderByDesc('created_at')
@@ -217,7 +217,7 @@ class TeacherController extends Controller
         $courseTitle = $enrollment->course?->title ?? 'Kursus diarsipkan';
 
         return [
-          'id' => $enrollment->id,
+          'id' => 'enrollment-'.$enrollment->id,
           'type' => 'enrollment',
           'message' => 'terdaftar pada kursus',
           'course_title' => $courseTitle,
@@ -226,9 +226,78 @@ class TeacherController extends Controller
         ];
       });
 
+    // Recent quiz attempts — the dashboard previously showed nothing here
+    // even when students had actively taken quizzes, since only enrollment
+    // events were ever reported.
+    $quizAttempts = QuizAttempt::whereHas('quiz.lesson.module', function ($q) use ($courseIds) {
+        $q->whereIn('course_id', $courseIds);
+      })
+      ->whereIn('status', ['submitted', 'graded'])
+      ->with([
+        'user:id,name',
+        'quiz:id,lesson_id,title',
+        'quiz.lesson:id,module_id',
+        'quiz.lesson.module:id,course_id,title',
+        'quiz.lesson.module.course:id,title',
+      ])
+      ->orderByDesc('submitted_at')
+      ->limit(10)
+      ->get()
+      ->map(function ($attempt) {
+        $courseTitle = $attempt->quiz?->lesson?->module?->course?->title
+          ?? $attempt->quiz?->lesson?->module?->title
+          ?? '-';
+
+        return [
+          'id' => 'quiz-attempt-'.$attempt->id,
+          'type' => 'quiz_attempt',
+          'message' => 'mengerjakan kuis "'.($attempt->quiz?->title ?? '-').'" (skor '.round((float) $attempt->percentage).'%)',
+          'course_title' => $courseTitle,
+          'student_name' => $attempt->user?->name ?? 'Siswa diarsipkan',
+          'created_at' => $attempt->submitted_at ?? $attempt->created_at,
+        ];
+      });
+
+    // Recent assignment submissions
+    $submissions = Submission::whereHas('assignment.lesson.module', function ($q) use ($courseIds) {
+        $q->whereIn('course_id', $courseIds);
+      })
+      ->whereIn('status', ['submitted', 'graded'])
+      ->with([
+        'user:id,name',
+        'assignment:id,lesson_id,title',
+        'assignment.lesson:id,module_id',
+        'assignment.lesson.module:id,course_id,title',
+        'assignment.lesson.module.course:id,title',
+      ])
+      ->orderByDesc('submitted_at')
+      ->limit(10)
+      ->get()
+      ->map(function ($submission) {
+        $courseTitle = $submission->assignment?->lesson?->module?->course?->title
+          ?? $submission->assignment?->lesson?->module?->title
+          ?? '-';
+
+        return [
+          'id' => 'submission-'.$submission->id,
+          'type' => 'submission',
+          'message' => 'mengumpulkan tugas "'.($submission->assignment?->title ?? '-').'"',
+          'course_title' => $courseTitle,
+          'student_name' => $submission->user?->name ?? 'Siswa diarsipkan',
+          'created_at' => $submission->submitted_at ?? $submission->created_at,
+        ];
+      });
+
+    $activities = $enrollments
+      ->concat($quizAttempts)
+      ->concat($submissions)
+      ->sortByDesc('created_at')
+      ->take(15)
+      ->values();
+
     return response()->json([
       'success' => true,
-      'data' => $enrollments
+      'data' => $activities
     ]);
   }
 

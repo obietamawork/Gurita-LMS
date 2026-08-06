@@ -22,7 +22,7 @@ export default function RoleDashboardRedirect() {
   }
 
   // Redirect based on role priority
-  if (hasRole("admin")) {
+  if (hasRole("admin") || hasRole("administrator")) {
     return <Navigate to="/admin" replace />;
   }
 

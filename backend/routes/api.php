@@ -77,6 +77,7 @@ Route::prefix('v1')->group(function () {
         Route::middleware(['role:student'])->group(function () {
             Route::post('/courses/{id}/enroll', [CourseController::class, 'enroll']);
             Route::get('/my-enrollments', [CourseController::class, 'myEnrollments']);
+            Route::get('/my-deadlines', [CourseController::class, 'myUpcomingDeadlines']);
             Route::get('/lessons/{id}/assignment', [LessonController::class, 'studentAssignment']);
             Route::get('/lessons/{id}/assignment/my-submission', [LessonController::class, 'studentAssignmentSubmission']);
             Route::post('/lessons/{id}/assignment/submit', [LessonController::class, 'submitStudentAssignment']);
@@ -111,8 +112,9 @@ Route::prefix('v1')->group(function () {
         Route::post('/quizzes/{id}/submit', [QuizController::class, 'submit'])->middleware('role:student');
         Route::post('/quiz-attempts/{id}/finalize', [QuizController::class, 'finalizeAttempt'])->middleware('role:teacher,admin');
 
-        // Admin routes
-        Route::prefix('admin')->middleware(['role:admin'])->group(function () {
+        // Admin routes — general LMS management, open to both Superadmin
+        // ("admin") and the functional "administrator" role.
+        Route::prefix('admin')->middleware(['role:admin,administrator'])->group(function () {
             Route::get('/dashboard-stats', [AdminController::class, 'dashboardStats']);
             Route::get('/courses', [CourseController::class, 'adminCourses']);
             Route::patch('/courses/{id}/teacher', [CourseController::class, 'transferTeacher']);
@@ -127,6 +129,9 @@ Route::prefix('v1')->group(function () {
             Route::post('/students/{id}/graduate', [AdminController::class, 'graduateStudent']);
             Route::delete('/students/{id}', [AdminController::class, 'deleteStudent']);
             Route::get('/teachers', [AdminController::class, 'teachers']);
+            Route::get('/teachers/import-teachers/template', [AdminController::class, 'downloadTeacherImportTemplate']);
+            Route::post('/teachers/import-teachers/preview', [AdminController::class, 'previewTeacherImport']);
+            Route::post('/teachers/import-teachers', [AdminController::class, 'importTeachers']);
             Route::post('/teachers', [AdminController::class, 'storeTeacher']);
             Route::put('/teachers/{id}', [AdminController::class, 'updateTeacher']);
             Route::delete('/teachers/{id}', [AdminController::class, 'deleteTeacher']);
@@ -138,7 +143,6 @@ Route::prefix('v1')->group(function () {
             Route::patch('/users/{id}/status', [AdminController::class, 'updateUserStatus']);
             Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
             Route::get('/analytics', [AdminController::class, 'analytics']);
-            Route::get('/ai-logs', [AdminController::class, 'aiLogs']);
 
             // Class Management (Kelas, Jurusan, Tahun Ajaran)
             Route::get('/classes/stats', [ClassManagementController::class, 'getDashboardStats']);
@@ -167,6 +171,12 @@ Route::prefix('v1')->group(function () {
             Route::post('/classrooms/{id}/graduate', [ClassManagementController::class, 'graduateClassroom']);
             Route::post('/classes/promotion/preview', [ClassManagementController::class, 'previewPromotion']);
             Route::post('/classes/promotion/execute', [ClassManagementController::class, 'executePromotion']);
+        });
+
+        // AI Logs — Superadmin only (deliberately excluded from the
+        // "administrator" role, which has no security/monitoring visibility).
+        Route::prefix('admin')->middleware(['role:admin'])->group(function () {
+            Route::get('/ai-logs', [AdminController::class, 'aiLogs']);
         });
 
         // Teacher routes
@@ -244,6 +254,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/ids/action-logs/export', [AuditorController::class, 'exportIdsActionLogs']);
             Route::post('/ids/alerts/{id}/resolve', [AuditorController::class, 'resolveIdsAlert']);
             Route::post('/ids/alerts/{id}/mitigate', [AuditorController::class, 'mitigateIdsAlert']);
+            Route::post('/ids/alerts/{id}/annotate', [AuditorController::class, 'annotateIdsAlert']);
+            Route::post('/ids/alerts/{id}/false-positive', [AuditorController::class, 'markFalsePositiveIdsAlert']);
             Route::get('/security-logs', [AuditorController::class, 'securityLogs']);
             Route::get('/active-sessions', [AuditorController::class, 'activeSessions']);
             Route::post('/sessions/{id}/terminate', [AuditorController::class, 'terminateSession']);
@@ -263,6 +275,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/ids/action-logs/export', [AuditorController::class, 'exportIdsActionLogs']);
             Route::post('/ids/alerts/{id}/resolve', [AuditorController::class, 'resolveIdsAlert']);
             Route::post('/ids/alerts/{id}/mitigate', [AuditorController::class, 'mitigateIdsAlert']);
+            Route::post('/ids/alerts/{id}/annotate', [AuditorController::class, 'annotateIdsAlert']);
+            Route::post('/ids/alerts/{id}/false-positive', [AuditorController::class, 'markFalsePositiveIdsAlert']);
             Route::get('/logs', [AuditorController::class, 'securityLogs']);
             Route::get('/security-stats', [AuditorController::class, 'dashboardStats']);
             Route::get('/security-events', [AuditorController::class, 'securityLogs']);

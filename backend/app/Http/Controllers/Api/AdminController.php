@@ -11,6 +11,7 @@ use App\Models\StudentProfile;
 use App\Models\TeacherProfile;
 use App\Models\User;
 use App\Services\StudentSpreadsheetImportService;
+use App\Services\TeacherSpreadsheetImportService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -180,6 +181,34 @@ class AdminController extends BaseController
 
         if ($request->has('role') && $request->role !== 'all') {
             $query->role($request->role);
+        }
+
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+
+        // Multi-select filters (kelas/tingkat/konsentrasi keahlian), scoped
+        // through the student profile / classroom relation. Any of these can
+        // combine with the others (AND across categories).
+        if ($request->filled('classroom_ids')) {
+            $classroomIds = (array) $request->input('classroom_ids');
+            $query->whereHas('studentProfile', function ($q) use ($classroomIds) {
+                $q->whereIn('classroom_id', $classroomIds);
+            });
+        }
+
+        if ($request->filled('department_ids')) {
+            $departmentIds = (array) $request->input('department_ids');
+            $query->whereHas('studentProfile', function ($q) use ($departmentIds) {
+                $q->whereIn('department_id', $departmentIds);
+            });
+        }
+
+        if ($request->filled('grade_level_ids')) {
+            $gradeLevelIds = (array) $request->input('grade_level_ids');
+            $query->whereHas('studentProfile.classroom', function ($q) use ($gradeLevelIds) {
+                $q->whereIn('grade_level_id', $gradeLevelIds);
+            });
         }
 
         $query->orderBy('created_at', 'desc');
@@ -793,6 +822,225 @@ class AdminController extends BaseController
         });
 
         return $this->sendResponse(null, 'Guru diarsipkan tanpa menghapus kursus dan histori nilai');
+    }
+
+    public function importTeachers(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:csv,txt,xlsx,xls|max:5120',
+        ]);
+
+        $file = $request->file('file');
+        if (! $file) {
+            return $this->sendError('File impor tidak ditemukan', [], 422);
+        }
+
+        $parsed = app(TeacherSpreadsheetImportService::class)->parse($file);
+        $result = $this->processTeacherImportRows($parsed['rows'], true);
+        $result['detected'] = $parsed['meta'];
+
+        return $this->sendResponse($result, 'Teacher import completed');
+    }
+
+    /** Preview mapping and database conflicts without writing teacher data. */
+    public function previewTeacherImport(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:csv,txt,xlsx,xls|max:5120',
+        ]);
+
+        $file = $request->file('file');
+        if (! $file) {
+            return $this->sendError('File impor tidak ditemukan', [], 422);
+        }
+
+        $parsed = app(TeacherSpreadsheetImportService::class)->parse($file);
+        $result = $this->processTeacherImportRows($parsed['rows'], false);
+        $result['detected'] = $parsed['meta'];
+
+        return $this->sendResponse($result, 'Teacher import preview completed');
+    }
+
+    public function downloadTeacherImportTemplate(Request $request): StreamedResponse
+    {
+        $format = strtolower((string) $request->query('format', 'xlsx'));
+        abort_unless(in_array($format, ['xlsx', 'csv'], true), 404);
+
+        $spreadsheet = new Spreadsheet;
+        $spreadsheet->getProperties()
+            ->setCreator('Gurita LMS')
+            ->setTitle('Template Import Guru');
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Data Guru');
+        $sheet->fromArray([
+            ['nama', 'email', 'mata_pelajaran', 'konsentrasi_keahlian'],
+            ['Budi Santoso, S.Pd', 'budi.santoso@smkn1sragen.sch.id', 'Matematika, Fisika', 'TKJT'],
+        ]);
+        $sheet->freezePane('A2');
+        $sheet->setAutoFilter('A1:D2');
+        $sheet->getStyle('A1:D1')->applyFromArray([
+            'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => '2563EB']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
+        ]);
+        foreach (['A' => 28, 'B' => 32, 'C' => 30, 'D' => 26] as $column => $width) {
+            $sheet->getColumnDimension($column)->setWidth($width);
+        }
+
+        $guide = $spreadsheet->createSheet();
+        $guide->setTitle('Petunjuk');
+        $guide->fromArray([
+            ['PETUNJUK IMPORT GURU'],
+            ['1. Gunakan satu baris untuk satu guru.'],
+            ['2. Mata pelajaran boleh lebih dari satu, pisahkan dengan koma.'],
+            ['3. Konsentrasi keahlian bersifat opsional, boleh berupa kode (TKJT) atau nama lengkap.'],
+            ['4. Sistem menampilkan preview dan konflik sebelum data disimpan.'],
+        ]);
+        $guide->getStyle('A1')->getFont()->setBold(true)->setSize(14);
+        $guide->getColumnDimension('A')->setWidth(82);
+
+        if ($format === 'csv') {
+            $filename = 'template-import-guru.csv';
+            $writer = new Csv($spreadsheet);
+            $writer->setDelimiter(';');
+            $writer->setEnclosure('"');
+            $writer->setUseBOM(true);
+            $writer->setSheetIndex(0);
+            $contentType = 'text/csv; charset=UTF-8';
+        } else {
+            $filename = 'template-import-guru.xlsx';
+            $writer = new Xlsx($spreadsheet);
+            $contentType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        }
+
+        return response()->streamDownload(function () use ($writer, $spreadsheet) {
+            $writer->save('php://output');
+            $spreadsheet->disconnectWorksheets();
+        }, $filename, ['Content-Type' => $contentType]);
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return array<string, mixed>
+     */
+    private function processTeacherImportRows(array $rows, bool $persist): array
+    {
+        $departments = Department::active()->get();
+        $seenEmails = [];
+        $imported = 0;
+        $ready = 0;
+        $skipped = 0;
+        $errors = [];
+        $credentials = [];
+        $previewRows = [];
+
+        foreach ($rows as $raw) {
+            $rowNumber = (int) ($raw['_row'] ?? 0);
+            $data = [
+                'name' => trim((string) ($raw['name'] ?? '')),
+                'email' => strtolower(trim((string) ($raw['email'] ?? ''))),
+                'subjects' => trim((string) ($raw['subjects'] ?? '')),
+                'department' => trim((string) ($raw['department'] ?? '')),
+            ];
+
+            $subjects = collect(preg_split('/[,;]/', $data['subjects']))
+                ->map(fn ($value) => trim($value))
+                ->filter()
+                ->unique()
+                ->values()
+                ->all();
+
+            $department = $data['department'] !== '' ? $departments->first(function (Department $candidate) use ($data) {
+                $needle = strtoupper($data['department']);
+
+                return $needle === strtoupper($candidate->code) || $needle === strtoupper($candidate->name);
+            }) : null;
+
+            $validator = Validator::make($data, [
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+            ]);
+
+            $reason = $validator->fails() ? $validator->errors()->first() : null;
+            if (! $reason && $subjects === []) {
+                $reason = 'Minimal satu mata pelajaran wajib diisi';
+            }
+            if (! $reason && $data['department'] !== '' && ! $department) {
+                $reason = "Konsentrasi {$data['department']} tidak ditemukan";
+            }
+            if (! $reason && (isset($seenEmails[$data['email']]) || User::where('email', $data['email'])->exists())) {
+                $reason = 'Email sudah terdaftar atau berulang di dalam file';
+            }
+
+            $preview = [
+                'row' => $rowNumber,
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'subjects' => $subjects,
+                'department' => $department?->name,
+                'status' => $reason ? 'error' : 'ready',
+                'reason' => $reason,
+            ];
+
+            if ($reason) {
+                $skipped++;
+                $errors[] = ['row' => $rowNumber, 'email' => $data['email'] ?: null, 'reason' => $reason];
+                $previewRows[] = $preview;
+
+                continue;
+            }
+
+            $seenEmails[$data['email']] = true;
+            $ready++;
+
+            if (! $persist) {
+                $previewRows[] = $preview;
+
+                continue;
+            }
+
+            $initialPassword = $this->generateInitialPassword($data['name'], $subjects[0] ?? 'Guru');
+            DB::transaction(function () use ($data, $subjects, $initialPassword) {
+                $teacher = User::create([
+                    'id' => (string) Str::uuid(),
+                    'name' => $data['name'],
+                    'email' => $data['email'],
+                    'password' => Hash::make($initialPassword),
+                    'status' => 'active',
+                    'email_verified_at' => now(),
+                    'password_changed_at' => null,
+                ]);
+                $teacher->assignRole('teacher');
+                TeacherProfile::create([
+                    'id' => (string) Str::uuid(),
+                    'user_id' => $teacher->id,
+                    'expertise' => $subjects,
+                    'is_active' => true,
+                ]);
+            });
+
+            $imported++;
+            $credentials[] = [
+                'row' => $rowNumber,
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'initial_password' => $initialPassword,
+            ];
+            $preview['status'] = 'imported';
+            $previewRows[] = $preview;
+        }
+
+        return [
+            'imported_count' => $imported,
+            'ready_count' => $ready,
+            'skipped_count' => $skipped,
+            'preview_rows' => $previewRows,
+            'error_rows' => $errors,
+            'credentials' => $credentials,
+            'credentials_notice' => $persist
+                ? 'Password awal hanya ditampilkan pada respons ini. Simpan secara aman dan distribusikan secara privat.'
+                : null,
+        ];
     }
 
     private function assertStudentNumberAvailable(Classroom $classroom, int $studentNumber, ?string $exceptStudentId = null): void

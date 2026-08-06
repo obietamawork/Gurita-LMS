@@ -2,10 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\User;
+use App\Notifications\SuspiciousActivityDetected;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 
@@ -508,6 +511,7 @@ class SecurityService
       'csrf_token_mismatch',
       'file_upload_blocked',
       'session_anomaly',
+      'brute_force_attempt',
     ];
 
     if (
@@ -530,6 +534,7 @@ class SecurityService
         'template_injection_attempt' => 'suspicious_activity',
         'xxe_attempt' => 'suspicious_activity',
         'prompt_injection_attempt' => 'suspicious_activity',
+        'brute_force_attempt' => 'suspicious_activity',
         default => in_array($event, [
           'login_success',
           'login_failed',
@@ -550,15 +555,23 @@ class SecurityService
         ]) ? $event : 'suspicious_activity'
       };
 
+      // Resolve context for the IDS alert. The variables used to be undefined
+      // in this scope, which routed every threat event into the emergency
+      // fallback path instead of the suspicious_activities table.
+      $ipAddress = request()->ip();
+      $userAgent = request()->userAgent();
+      $severity = $this->getEventSeverity($event);
+      $metadata = json_encode($data);
+
       DB::table('security_events')->insert([
         'id' => Str::uuid(),
         'user_id' => $userId ?? auth()->id(),
         'event_type' => $eventType,
-        'severity' => $this->getEventSeverity($event),
+        'severity' => $severity,
         'description' => $event . ': ' . substr(json_encode($data), 0, 500),
-        'metadata' => json_encode($data),
-        'ip_address' => request()->ip(),
-        'user_agent' => request()->userAgent(),
+        'metadata' => $metadata,
+        'ip_address' => $ipAddress,
+        'user_agent' => $userAgent,
         'created_at' => now(),
         'updated_at' => now(),
       ]);
@@ -580,6 +593,7 @@ class SecurityService
           'template_injection_attempt' => 'template_injection',
           'xxe_attempt' => 'xxe_attempt',
           'prompt_injection_attempt' => 'prompt_injection_attempt',
+          'brute_force_attempt' => 'brute_force',
           default => 'suspicious_activity',
         };
 
@@ -624,6 +638,12 @@ class SecurityService
             'created_at' => now(),
             'updated_at' => now(),
           ]);
+
+          // Only notify on a genuinely new alert, not on a dedup occurrence
+          // bump, so a burst of identical attacks sends one email, not many.
+          if (in_array($severity, ['high', 'critical'], true)) {
+            $this->notifySecurityTeam($activityType, $severity, $ipAddress, $metadataDecoded);
+          }
         }
       }
     } catch (\Exception $e) {
@@ -655,6 +675,33 @@ class SecurityService
   }
 
   /**
+   * Notify admin/auditor users by email when a High or Critical IDS alert
+   * is created. Queued via the notification's ShouldQueue so this never
+   * blocks the request that triggered detection.
+   */
+  private function notifySecurityTeam(string $activityType, string $severity, ?string $ipAddress, array $details): void
+  {
+    try {
+      $recipients = User::role(['admin', 'auditor'])->get();
+
+      if ($recipients->isEmpty()) {
+        return;
+      }
+
+      Notification::send(
+        $recipients,
+        new SuspiciousActivityDetected($activityType, $severity, $ipAddress, $details)
+      );
+    } catch (\Throwable $e) {
+      Log::warning('Failed to dispatch security alert notification.', [
+        'activity_type' => $activityType,
+        'severity' => $severity,
+        'exception_class' => $e::class,
+      ]);
+    }
+  }
+
+  /**
    * Get event severity level
    */
   private function getEventSeverity(string $event): string
@@ -682,6 +729,7 @@ class SecurityService
       'csrf_token_mismatch' => 'high',
       'unauthorized_access' => 'high',
       'session_anomaly' => 'high',
+      'brute_force_attempt' => 'high',
     ];
 
     return $severities[$event] ?? 'info';

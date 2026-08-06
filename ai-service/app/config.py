@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     # OpenRouter
     OPENROUTER_API_KEY: str = ""
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
-    DEFAULT_MODEL: str = "tencent/hy3:free"
+    DEFAULT_MODEL: str = "xiaomi/mimo-v2.5-pro"
+    FALLBACK_MODEL: str = "deepseek/deepseek-v4-flash-0731"
     
     # Redis
     REDIS_HOST: str = "redis"

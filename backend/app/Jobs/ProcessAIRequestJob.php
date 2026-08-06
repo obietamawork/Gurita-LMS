@@ -16,7 +16,7 @@ class ProcessAIRequestJob implements ShouldQueue
   use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
   public int $tries = 3;
-  public int $timeout = 120;
+  public int $timeout = 300;
 
   public function __construct(private readonly string $requestId) {}
 
@@ -55,8 +55,8 @@ class ProcessAIRequestJob implements ShouldQueue
       [$endpoint, $body] = $this->buildAiRequestBody($request->feature_type, $requestPayload, $contextPayload);
 
       $httpStart = microtime(true);
-      $response = Http::timeout(45)
-        ->retry(3, 2000, function ($exception, $pendingRequest) {
+      $response = Http::timeout(130)
+        ->retry(2, 3000, function ($exception, $pendingRequest) {
           return true;
         }, false)
         ->post($aiServiceUrl . $endpoint, $body);

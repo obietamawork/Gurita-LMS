@@ -33,6 +33,8 @@ import {
   Activity,
   Brain,
   Clock,
+  Info,
+  XCircle,
 } from "lucide-react";
 import {
   exportIDSActionLogsJson,
@@ -46,6 +48,8 @@ import {
   getIDSSummary,
   mitigateIDSAlert,
   resolveIDSAlert,
+  annotateIDSAlert,
+  markFalsePositiveIDSAlert,
   unblockIP,
   type BlockedIP,
   type IDSAIInsight,
@@ -55,6 +59,7 @@ import {
   type IDSSummary,
 } from "@/lib/auditorService";
 import { toWIB } from "@/lib/utils";
+import { getIdsGuidance } from "@/lib/idsGuidance";
 
 const EMPTY_SUMMARY: IDSSummary = {
   open_alerts: 0,
@@ -84,6 +89,20 @@ const badgeClassBySeverity: Record<string, string> = {
   low: "bg-teal text-teal-foreground",
 };
 
+const actionTypeLabels: Record<string, string> = {
+  resolve_alert: "Alert Diselesaikan",
+  mitigate_alert: "Alert Dimitigasi (IP Diblokir)",
+  investigating: "Catatan Investigasi Ditambahkan",
+  false_positive: "Ditandai False Positive",
+};
+
+const decisionLabels: Record<string, string> = {
+  resolved: "Selesai",
+  blocked: "IP Diblokir",
+  investigating: "Sedang Diselidiki",
+  false_positive: "False Positive",
+};
+
 export default function IDSCenterPage() {
   const [summary, setSummary] = useState<IDSSummary>(EMPTY_SUMMARY);
   const [metrics, setMetrics] = useState<IDSMetrics>(EMPTY_METRICS);
@@ -103,6 +122,17 @@ export default function IDSCenterPage() {
   const [mitigationNote, setMitigationNote] = useState(
     "Automatic mitigation from IDS Center",
   );
+  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
+  const [detailAlert, setDetailAlert] = useState<IDSAlert | null>(null);
+  const [detailNote, setDetailNote] = useState("");
+  const [annotatingId, setAnnotatingId] = useState<string | null>(null);
+  const [markingFalsePositiveId, setMarkingFalsePositiveId] = useState<
+    string | null
+  >(null);
+  const [detailActionLogs, setDetailActionLogs] = useState<IDSActionLog[]>([]);
+  const [detailActionLogsLoading, setDetailActionLogsLoading] =
+    useState(false);
+  const [logDetail, setLogDetail] = useState<IDSActionLog | null>(null);
   const [approvalConfirmed, setApprovalConfirmed] = useState(false);
   const [approvalNote, setApprovalNote] = useState("");
   const [search, setSearch] = useState("");
@@ -354,6 +384,51 @@ export default function IDSCenterPage() {
     setApprovalConfirmed(false);
     setApprovalNote("");
     setMitigationDialogOpen(true);
+  };
+
+  const loadDetailActionLogs = async (alertId: string) => {
+    setDetailActionLogsLoading(true);
+    try {
+      const result = await getIDSActionLogs({ alert_id: alertId, per_page: 50 });
+      setDetailActionLogs(Array.isArray(result.data) ? result.data : []);
+    } catch {
+      setDetailActionLogs([]);
+    } finally {
+      setDetailActionLogsLoading(false);
+    }
+  };
+
+  const openDetailDialog = (alert: IDSAlert) => {
+    setDetailAlert(alert);
+    setDetailNote("");
+    setDetailDialogOpen(true);
+    void loadDetailActionLogs(alert.id);
+  };
+
+  const handleAnnotate = async () => {
+    if (!detailAlert || !detailNote.trim()) return;
+    setAnnotatingId(detailAlert.id);
+    try {
+      await annotateIDSAlert(detailAlert.id, detailNote.trim());
+      setDetailNote("");
+      await loadDetailActionLogs(detailAlert.id);
+      await loadData();
+    } finally {
+      setAnnotatingId(null);
+    }
+  };
+
+  const handleFalsePositive = async (alertId: string) => {
+    setMarkingFalsePositiveId(alertId);
+    try {
+      await markFalsePositiveIDSAlert(alertId, detailNote.trim() || undefined);
+      setDetailDialogOpen(false);
+      setDetailAlert(null);
+      setDetailNote("");
+      await loadData();
+    } finally {
+      setMarkingFalsePositiveId(null);
+    }
   };
 
   const needsApproval =
@@ -1050,6 +1125,14 @@ export default function IDSCenterPage() {
                     <Button
                       size="sm"
                       variant="outline"
+                      onClick={() => openDetailDialog(alert)}
+                    >
+                      <Info className="h-4 w-4 mr-2" />
+                      Detail
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
                       onClick={() => openMitigationDialog(alert)}
                       disabled={
                         mitigatingId === alert.id || alert.status === "resolved"
@@ -1363,9 +1446,11 @@ export default function IDSCenterPage() {
             </div>
           ) : (
             actionLogs.map((log) => (
-              <div
+              <button
                 key={log.id}
-                className="border rounded-md p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2"
+                type="button"
+                onClick={() => setLogDetail(log)}
+                className="w-full text-left border rounded-md p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 hover:bg-accent transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1398,7 +1483,7 @@ export default function IDSCenterPage() {
                   <p>{log.actor_name || log.actor_email || "System"}</p>
                   <p>{toWIB(log.created_at)}</p>
                 </div>
-              </div>
+              </button>
             ))
           )}
 
@@ -1565,6 +1650,14 @@ export default function IDSCenterPage() {
                   <Button
                     size="sm"
                     variant="outline"
+                    onClick={() => openDetailDialog(alert)}
+                  >
+                    <Info className="h-4 w-4 mr-2" />
+                    Detail
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
                     onClick={() => openMitigationDialog(alert)}
                     disabled={
                       mitigatingId === alert.id || alert.status === "resolved"
@@ -1703,6 +1796,233 @@ export default function IDSCenterPage() {
               {selectedAlert && mitigatingId === selectedAlert.id
                 ? "Mitigating..."
                 : "Konfirmasi Mitigasi"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={detailDialogOpen} onOpenChange={setDetailDialogOpen}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Detail Alert</DialogTitle>
+            <DialogDescription>
+              {detailAlert?.message || "-"}
+            </DialogDescription>
+          </DialogHeader>
+
+          {detailAlert && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge
+                  className={
+                    badgeClassBySeverity[detailAlert.severity] ||
+                    "bg-gray-500 text-white"
+                  }
+                >
+                  {detailAlert.severity.toUpperCase()}
+                </Badge>
+                <Badge variant="outline">{detailAlert.type}</Badge>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {detailAlert.ip_address || "Unknown IP"}
+                </span>
+              </div>
+
+              {(() => {
+                const guidance = getIdsGuidance(detailAlert.type);
+                return (
+                  <div className="space-y-3">
+                    <div className="rounded-md border border-blue-200 bg-blue-50 p-3 space-y-2 dark:border-blue-900 dark:bg-blue-950/20">
+                      <p className="text-sm font-medium">
+                        {guidance.label} — Apa yang terjadi?
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {guidance.whatHappened}
+                      </p>
+                      <p className="text-sm">
+                        <span className="font-medium">Seberapa mendesak: </span>
+                        <span className="text-muted-foreground">
+                          {guidance.urgency}
+                        </span>
+                      </p>
+                    </div>
+
+                    <div className="rounded-md border p-3 bg-muted/30 space-y-2">
+                      <p className="text-sm font-medium">
+                        Langkah Respons Disarankan (teknis)
+                      </p>
+                      <ul className="text-sm text-muted-foreground list-disc pl-5 space-y-1">
+                        {guidance.steps.map((step, i) => (
+                          <li key={i}>{step}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              <div className="space-y-2">
+                <p className="text-sm font-medium">Riwayat Aksi</p>
+                <div className="space-y-2 max-h-40 overflow-y-auto">
+                  {detailActionLogsLoading ? (
+                    <p className="text-xs text-muted-foreground">Memuat...</p>
+                  ) : detailActionLogs.length === 0 ? (
+                    <p className="text-xs text-muted-foreground">
+                      Belum ada aksi tercatat untuk alert ini.
+                    </p>
+                  ) : (
+                    detailActionLogs.map((log) => (
+                      <div key={log.id} className="text-xs border rounded p-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium">
+                            {log.action_type}
+                          </span>
+                          <span className="text-muted-foreground">
+                            {toWIB(log.created_at)}
+                          </span>
+                        </div>
+                        {log.reason && (
+                          <p className="text-muted-foreground mt-1">
+                            {log.reason}
+                          </p>
+                        )}
+                        {log.actor_name && (
+                          <p className="text-muted-foreground mt-1">
+                            oleh {log.actor_name}
+                          </p>
+                        )}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              {detailAlert.status !== "resolved" && (
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">
+                    Catatan investigasi
+                  </label>
+                  <Input
+                    value={detailNote}
+                    onChange={(e) => setDetailNote(e.target.value)}
+                    placeholder="Tulis catatan investigasi..."
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={handleAnnotate}
+                      disabled={
+                        !detailNote.trim() ||
+                        annotatingId === detailAlert.id
+                      }
+                    >
+                      <Activity className="h-4 w-4 mr-2" />
+                      {annotatingId === detailAlert.id
+                        ? "Menyimpan..."
+                        : "Tambah Catatan"}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleFalsePositive(detailAlert.id)}
+                      disabled={markingFalsePositiveId === detailAlert.id}
+                    >
+                      <XCircle className="h-4 w-4 mr-2" />
+                      {markingFalsePositiveId === detailAlert.id
+                        ? "Memproses..."
+                        : "Tandai False Positive"}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDetailDialogOpen(false)}>
+              Tutup
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={Boolean(logDetail)} onOpenChange={(open) => !open && setLogDetail(null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Detail Aksi</DialogTitle>
+            <DialogDescription>
+              {actionTypeLabels[logDetail?.action_type || ""] ||
+                logDetail?.action_type}
+            </DialogDescription>
+          </DialogHeader>
+
+          {logDetail && (
+            <div className="space-y-3 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                {logDetail.severity && (
+                  <Badge
+                    className={
+                      badgeClassBySeverity[logDetail.severity] ||
+                      "bg-gray-500 text-white"
+                    }
+                  >
+                    {logDetail.severity.toUpperCase()}
+                  </Badge>
+                )}
+                {typeof logDetail.risk_score === "number" && (
+                  <Badge variant="secondary">Risk {logDetail.risk_score}</Badge>
+                )}
+                {logDetail.decision && (
+                  <Badge variant="outline">
+                    {decisionLabels[logDetail.decision] || logDetail.decision}
+                  </Badge>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 rounded-md border p-3">
+                <div>
+                  <p className="text-xs text-muted-foreground">Dilakukan oleh</p>
+                  <p>{logDetail.actor_name || logDetail.actor_email || "Sistem (otomatis)"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Waktu</p>
+                  <p>{toWIB(logDetail.created_at)}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">IP Terkait</p>
+                  <p className="font-mono">{logDetail.target_ip || "-"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Alert Terkait</p>
+                  <p className="font-mono text-xs">{logDetail.alert_id || "-"}</p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-medium text-muted-foreground mb-1">
+                  Alasan / Catatan
+                </p>
+                <p className="rounded-md border p-3 bg-muted/30">
+                  {logDetail.reason || "Tidak ada catatan."}
+                </p>
+              </div>
+
+              {logDetail.metadata && Object.keys(logDetail.metadata).length > 0 && (
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
+                    Detail Tambahan
+                  </p>
+                  <pre className="rounded-md border p-3 bg-muted/30 text-xs overflow-x-auto">
+                    {JSON.stringify(logDetail.metadata, null, 2)}
+                  </pre>
+                </div>
+              )}
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setLogDetail(null)}>
+              Tutup
             </Button>
           </DialogFooter>
         </DialogContent>

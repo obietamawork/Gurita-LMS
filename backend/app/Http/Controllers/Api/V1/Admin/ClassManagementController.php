@@ -7,6 +7,7 @@ use App\Models\AcademicYear;
 use App\Models\Classroom;
 use App\Models\ClassroomStudent;
 use App\Models\Department;
+use App\Models\Enrollment;
 use App\Models\GradeLevel;
 use App\Models\Semester;
 use App\Models\StudentProfile;
@@ -347,9 +348,36 @@ class ClassManagementController extends Controller
             Semester::query()->update(['is_active' => false]);
             $academicYear->update(['is_active' => true]);
             $academicYear->semesters()->orderBy('start_date')->first()?->update(['is_active' => true]);
+
+            // Enrollments left incomplete in a year that just stopped being
+            // current no longer count as "active" or eligible to become
+            // "completed" later — they're archived as expired instead.
+            // Scoped to status='active' only, so this is safe to re-run.
+            $this->expireStaleEnrollments(function ($query) use ($academicYear) {
+                $query->whereHas('course', function ($q) use ($academicYear) {
+                    $q->where('academic_year_id', '!=', $academicYear->id);
+                });
+            });
         });
 
         return response()->json(['success' => true, 'message' => 'Tahun ajaran aktif diperbarui']);
+    }
+
+    /**
+     * Mark still-active, not-yet-100%-progress enrollments matching the given
+     * scope as 'expired'. Never touches already completed/expired/cancelled
+     * rows, so calling this repeatedly (re-activating a year, re-running a
+     * partial promotion) has no side effects beyond the first run.
+     */
+    private function expireStaleEnrollments(\Closure $scopeCallback): int
+    {
+        $query = Enrollment::query()
+            ->where('status', 'active')
+            ->where('progress', '<', 100);
+
+        $scopeCallback($query);
+
+        return $query->update(['status' => 'expired', 'updated_at' => now()]);
     }
 
     public function deleteAcademicYear(string $id): JsonResponse
@@ -394,10 +422,13 @@ class ClassManagementController extends Controller
             $query->where('grade_level_id', $request->grade_level_id);
         }
 
-        // Filter by academic year (default to active year)
+        // Filter by academic year (default to active year). Callers that need
+        // to find classrooms regardless of year — e.g. a student search
+        // filter, where a student may sit in a prior-year classroom — can
+        // pass all_years=1 to skip this scoping entirely.
         if ($request->has('academic_year_id')) {
             $query->where('academic_year_id', $request->academic_year_id);
-        } else {
+        } elseif (! $request->boolean('all_years', false)) {
             $query->whereHas('academicYear', fn ($q) => $q->where('is_active', true));
         }
 
@@ -930,8 +961,9 @@ class ClassManagementController extends Controller
         $promoted = 0;
         $graduated = 0;
         $skipped = 0;
+        $movedStudentIds = [];
 
-        DB::transaction(function () use (&$promoted, &$graduated, &$skipped, $plan, $request) {
+        DB::transaction(function () use (&$promoted, &$graduated, &$skipped, &$movedStudentIds, $plan, $request) {
             foreach ($plan['class_summaries'] as $summary) {
                 if ($summary['action'] === 'graduate') {
                     $graduatingStudentIds = ClassroomStudent::where('classroom_id', $summary['source_classroom_id'])
@@ -948,6 +980,7 @@ class ClassManagementController extends Controller
                         ->update(['status' => 'graduated', 'updated_at' => now()]);
 
                     $graduated += (int) $summary['student_count'];
+                    $movedStudentIds = array_merge($movedStudentIds, $graduatingStudentIds->all());
 
                     continue;
                 }
@@ -982,10 +1015,24 @@ class ClassManagementController extends Controller
                     if ($result['success']) {
                         $promoted++;
                         $member->update(['status' => 'moved']);
+                        $movedStudentIds[] = $student->id;
                     } else {
                         $skipped++;
                     }
                 }
+            }
+
+            // Students who were promoted or graduated out of the source year
+            // leave behind any still-active, unfinished enrollment there —
+            // archive those as expired rather than leaving them "active"
+            // forever. Scoped to status='active' only, safe to re-run.
+            if (!empty($movedStudentIds)) {
+                $this->expireStaleEnrollments(function ($query) use ($movedStudentIds, $request) {
+                    $query->whereIn('user_id', array_unique($movedStudentIds))
+                        ->whereHas('course', function ($q) use ($request) {
+                            $q->where('academic_year_id', $request->source_academic_year_id);
+                        });
+                });
             }
         });
 
@@ -1036,7 +1083,12 @@ class ClassManagementController extends Controller
 
         $stats = [
             'total_departments' => Department::active()->count(),
-            'total_classrooms' => $activeYear
+            'total_grade_levels' => GradeLevel::active()->count(),
+            // Unfiltered — every classroom ever created, including archived
+            // ones and those from past academic years. Distinct from
+            // active_classrooms below, which is scoped to "currently running".
+            'total_classrooms' => Classroom::count(),
+            'active_classrooms' => $activeYear
               ? Classroom::where('academic_year_id', $activeYear->id)->active()->count()
               : 0,
             'total_students' => User::role('student')->active()->count(),

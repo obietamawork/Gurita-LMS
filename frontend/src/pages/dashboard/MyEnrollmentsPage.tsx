@@ -6,7 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import CourseSummaryCard from "@/components/courses/CourseSummaryCard";
-import { Search, BookOpen, Trophy, PlayCircle } from "lucide-react";
+import {
+  Search,
+  BookOpen,
+  Trophy,
+  PlayCircle,
+  Target,
+  ClipboardCheck,
+} from "lucide-react";
 import api from "@/lib/api";
 
 interface Enrollment {
@@ -39,7 +46,10 @@ interface Enrollment {
     module_title?: string;
     type?: string;
   } | null;
-  quiz_average: number;
+  quiz_attempts_count: number;
+  total_quizzes: number;
+  assignment_submissions_count: number;
+  total_assignments: number;
   last_accessed: string;
   status: "active" | "completed";
   enrolled_at: string;
@@ -102,12 +112,15 @@ export default function MyEnrollmentsPage() {
             safeNum(item.total_lessons) || safeNum(course.total_lessons),
           next_lesson: item.next_lesson || null,
           first_lesson: item.first_lesson || null,
-          quiz_average: safeNum(item.quiz_average),
+          quiz_attempts_count: safeNum(item.quiz_attempts_count),
+          total_quizzes: safeNum(item.total_quizzes),
+          assignment_submissions_count: safeNum(item.assignment_submissions_count),
+          total_assignments: safeNum(item.total_assignments),
           last_accessed: item.last_accessed || item.last_accessed_at || "",
-          status:
-            item.status === "completed" || safeNum(item.progress) >= 100
-              ? "completed"
-              : "active",
+          // Only status='completed' counts — a course archived as 'expired'
+          // (academic year rollover while still incomplete) must not show as
+          // done just because progress happened to be high at the time.
+          status: item.status === "completed" ? "completed" : "active",
           enrolled_at: item.enrolled_at || "",
         };
       });
@@ -167,7 +180,7 @@ export default function MyEnrollmentsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardContent className="pt-6">
             <div className="text-2xl font-bold font-data">{enrollments.length}</div>
@@ -188,21 +201,6 @@ export default function MyEnrollmentsPage() {
               {completedCount}
             </div>
             <p className="text-sm text-muted-foreground">Selesai</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="text-2xl font-bold font-data">
-              {enrollments.length > 0
-                ? Math.round(
-                    enrollments.reduce(
-                      (acc, e) => acc + safeNum(e.quiz_average),
-                      0,
-                    ) / enrollments.length,
-                  )
-                : 0}
-            </div>
-            <p className="text-sm text-muted-foreground">Rata-rata Nilai</p>
           </CardContent>
         </Card>
       </div>
@@ -262,6 +260,14 @@ export default function MyEnrollmentsPage() {
                   {
                     icon: <BookOpen className="h-4 w-4" />,
                     label: `${safeNum(enrollment.completed_lessons)}/${safeNum(enrollment.total_lessons)} materi`,
+                  },
+                  {
+                    icon: <Target className="h-4 w-4" />,
+                    label: `${safeNum(enrollment.quiz_attempts_count)}/${safeNum(enrollment.total_quizzes)} quiz dikerjakan`,
+                  },
+                  {
+                    icon: <ClipboardCheck className="h-4 w-4" />,
+                    label: `${safeNum(enrollment.assignment_submissions_count)}/${safeNum(enrollment.total_assignments)} tugas dikerjakan`,
                   },
                 ]}
                 progress={enrollment.progress}

@@ -11,6 +11,7 @@ import {
   Calendar,
   Award,
   Brain,
+  ClipboardCheck,
 } from "lucide-react";
 import { DashboardSkeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,8 +23,6 @@ interface StudentStats {
   completed_courses: number;
   in_progress_courses: number;
   total_lessons_completed: number;
-  total_quizzes_taken: number;
-  average_quiz_score: number;
   total_study_hours: number;
   current_streak: number;
   longest_streak: number;
@@ -39,6 +38,12 @@ interface CourseProgress {
   completed_lessons: number;
   total_lessons: number;
   classroom_names: string[];
+  quiz_attempts_count: number;
+  total_quizzes: number;
+  quiz_average_percentage: number | null;
+  assignment_submissions_count: number;
+  total_assignments: number;
+  assignment_average_score: number | null;
   lesson_to_open?: {
     id: string;
     title: string;
@@ -61,8 +66,6 @@ const EMPTY_STATS: StudentStats = {
   completed_courses: 0,
   in_progress_courses: 0,
   total_lessons_completed: 0,
-  total_quizzes_taken: 0,
-  average_quiz_score: 0,
   total_study_hours: 0,
   current_streak: 0,
   longest_streak: 0,
@@ -82,9 +85,10 @@ export default function StudentDashboardPage() {
   const fetchDashboardData = async () => {
     setIsLoading(true);
     try {
-      const enrollmentsRes = await api.get("/my-enrollments", {
-        params: { per_page: 100 },
-      });
+      const [enrollmentsRes, deadlinesRes] = await Promise.all([
+        api.get("/my-enrollments", { params: { per_page: 100 } }),
+        api.get("/my-deadlines").catch(() => null),
+      ]);
 
       const enrollmentsRaw = enrollmentsRes.data?.data;
       const enrollments = Array.isArray(enrollmentsRaw?.data)
@@ -107,6 +111,8 @@ export default function StudentDashboardPage() {
           const nextLesson = enrollment?.next_lesson;
           const firstLesson = enrollment?.first_lesson;
           const lessonToOpen = nextLesson || firstLesson;
+          const quizAvg = enrollment?.quiz_average_percentage;
+          const assignmentAvg = enrollment?.assignment_average_score;
 
           return {
             id: String(course.id),
@@ -122,6 +128,20 @@ export default function StudentDashboardPage() {
             classroom_names: Array.isArray(course.classroom_names)
               ? course.classroom_names
               : [],
+            quiz_attempts_count: Number(enrollment?.quiz_attempts_count || 0),
+            total_quizzes: Number(enrollment?.total_quizzes || 0),
+            quiz_average_percentage:
+              quizAvg === null || quizAvg === undefined
+                ? null
+                : Number(quizAvg),
+            assignment_submissions_count: Number(
+              enrollment?.assignment_submissions_count || 0,
+            ),
+            total_assignments: Number(enrollment?.total_assignments || 0),
+            assignment_average_score:
+              assignmentAvg === null || assignmentAvg === undefined
+                ? null
+                : Number(assignmentAvg),
             lesson_to_open: lessonToOpen
               ? {
                   id: String(lessonToOpen.id),
@@ -140,10 +160,11 @@ export default function StudentDashboardPage() {
         );
 
       const enrolledCourses = mappedCourses.length;
+      // Only status='completed' counts — an enrollment archived as 'expired'
+      // (academic year rollover / grade promotion while still incomplete)
+      // must not be counted as done just because progress happened to be high.
       const completedCourses = enrollments.filter(
-        (enrollment: any) =>
-          enrollment?.status === "completed" ||
-          Number(enrollment?.progress || 0) >= 100,
+        (enrollment: any) => enrollment?.status === "completed",
       ).length;
       const inProgressCourses = Math.max(0, enrolledCourses - completedCourses);
       const totalLessonsCompleted = mappedCourses.reduce(
@@ -151,7 +172,20 @@ export default function StudentDashboardPage() {
         0,
       );
       setCourses(mappedCourses);
-      setDeadlines([]);
+
+      const deadlinesRaw = deadlinesRes?.data?.data;
+      const mappedDeadlines: UpcomingDeadline[] = Array.isArray(deadlinesRaw)
+        ? deadlinesRaw.map((d: any) => ({
+            id: String(d.id),
+            type: d.type === "quiz" ? "quiz" : "assignment",
+            title: d.title || "-",
+            course_title: d.course_title || "-",
+            due_date: d.due_date,
+            is_overdue: Boolean(d.is_overdue),
+          }))
+        : [];
+      setDeadlines(mappedDeadlines);
+
       setStats({
         ...EMPTY_STATS,
         enrolled_courses: enrolledCourses,
@@ -210,7 +244,7 @@ export default function StudentDashboardPage() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Kursus Aktif</CardTitle>
@@ -237,20 +271,6 @@ export default function StudentDashboardPage() {
               {stats?.total_lessons_completed}
             </div>
             <p className="text-xs text-muted-foreground">+5 minggu ini</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Quiz Diambil</CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold font-data">
-              {stats?.total_quizzes_taken}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Avg. score: {stats?.average_quiz_score.toFixed(1)}%
-            </p>
           </CardContent>
         </Card>
         <Card>
@@ -313,6 +333,14 @@ export default function StudentDashboardPage() {
                     {
                       icon: <BookOpen className="h-4 w-4" />,
                       label: `${course.completed_lessons}/${course.total_lessons} materi`,
+                    },
+                    {
+                      icon: <Target className="h-4 w-4" />,
+                      label: `${course.quiz_attempts_count}/${course.total_quizzes} quiz dikerjakan`,
+                    },
+                    {
+                      icon: <ClipboardCheck className="h-4 w-4" />,
+                      label: `${course.assignment_submissions_count}/${course.total_assignments} tugas dikerjakan`,
                     },
                   ]}
                   progress={course.progress_percentage}

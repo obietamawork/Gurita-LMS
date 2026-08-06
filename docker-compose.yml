@@ -176,7 +176,8 @@ services:
       - ./ai-service:/app
     environment:
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
-      - DEFAULT_MODEL=${DEFAULT_MODEL:-tencent/hy3:free}
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-xiaomi/mimo-v2.5-pro}
+      - FALLBACK_MODEL=${FALLBACK_MODEL:-deepseek/deepseek-v4-flash-0731}
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD:?Set REDIS_PASSWORD in the project .env file}
       - BACKEND_URL=http://backend-nginx

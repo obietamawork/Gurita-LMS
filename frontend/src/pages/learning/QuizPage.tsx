@@ -31,6 +31,7 @@ import {
   HelpCircle,
   CheckCircle,
   XCircle,
+  AlertCircle,
   Trophy,
   RotateCcw,
 } from "lucide-react";
@@ -85,10 +86,32 @@ interface QuizResult {
       selected: string;
       correct: string;
       isCorrect: boolean | null;
+      grade_level?: "good" | "partial" | "poor" | null;
+      points_earned?: number | null;
+      max_points?: number;
       grading_source?: string;
       feedback?: string;
     }
   >;
+}
+
+type GradeLevel = "good" | "partial" | "poor";
+
+// Essays aren't binary right/wrong — a partially-correct answer shouldn't
+// render as flatly "wrong" (red) the way a missed multiple-choice question
+// does. Falls back to computing the level from points_earned/max_points for
+// attempts submitted before grade_level existed on the response.
+function getEssayGradeLevel(answer: {
+  grade_level?: GradeLevel | null;
+  points_earned?: number | null;
+  max_points?: number;
+}): GradeLevel | null {
+  if (answer.grade_level) return answer.grade_level;
+  if (answer.points_earned == null || !answer.max_points) return null;
+  const pct = (answer.points_earned / answer.max_points) * 100;
+  if (pct >= 80) return "good";
+  if (pct >= 50) return "partial";
+  return "poor";
 }
 
 export default function QuizPage() {
@@ -289,15 +312,57 @@ export default function QuizPage() {
               <h4 className="font-medium">Ringkasan Jawaban:</h4>
               {quiz.questions.map((q, idx) => {
                 const answer = result.answers[q.id];
+                const isEssay = q.type === "essay";
                 const isPendingEssay =
-                  q.type === "essay" &&
-                  result.grading_status === "pending_teacher_review";
+                  isEssay && result.grading_status === "pending_teacher_review";
+                const essayLevel =
+                  isEssay && answer ? getEssayGradeLevel(answer) : null;
 
-                const cardClass = isPendingEssay
-                  ? "bg-teal/10 border-teal/30"
-                  : answer?.isCorrect
-                    ? "bg-green-50 border-green-200"
-                    : "bg-red-50 border-red-200";
+                // Essays get a 3-way signal (good/partial/poor) since a
+                // partially-correct answer isn't "wrong" the way a missed
+                // multiple-choice question is. Objective questions stay
+                // binary (green/red) via isCorrect.
+                const levelClasses: Record<
+                  "good" | "partial" | "poor",
+                  { card: string; text: string; Icon: typeof CheckCircle }
+                > = {
+                  good: {
+                    card: "bg-green-50 border-green-200",
+                    text: "text-green-700",
+                    Icon: CheckCircle,
+                  },
+                  partial: {
+                    card: "bg-amber-50 border-amber-200",
+                    text: "text-amber-700",
+                    Icon: AlertCircle,
+                  },
+                  poor: {
+                    card: "bg-red-50 border-red-200",
+                    text: "text-red-700",
+                    Icon: XCircle,
+                  },
+                };
+
+                let cardClass = "bg-red-50 border-red-200";
+                let textClass = "text-red-700";
+                let StatusIcon = XCircle;
+
+                if (isPendingEssay) {
+                  cardClass = "bg-teal/10 border-teal/30";
+                  textClass = "text-teal";
+                  StatusIcon = Clock;
+                } else if (isEssay) {
+                  const style = essayLevel ? levelClasses[essayLevel] : null;
+                  if (style) {
+                    cardClass = style.card;
+                    textClass = style.text;
+                    StatusIcon = style.Icon;
+                  }
+                } else if (answer?.isCorrect) {
+                  cardClass = "bg-green-50 border-green-200";
+                  textClass = "text-green-700";
+                  StatusIcon = CheckCircle;
+                }
 
                 return (
                   <div
@@ -305,31 +370,29 @@ export default function QuizPage() {
                     className={`p-3 rounded-lg border ${cardClass}`}
                   >
                     <div className="flex items-start gap-2">
-                      {isPendingEssay ? (
-                        <Clock className="h-5 w-5 text-teal shrink-0 mt-0.5" />
-                      ) : answer?.isCorrect ? (
-                        <CheckCircle className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
-                      ) : (
-                        <XCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
-                      )}
+                      <StatusIcon
+                        className={`h-5 w-5 shrink-0 mt-0.5 ${
+                          isPendingEssay
+                            ? "text-teal"
+                            : isEssay
+                              ? textClass
+                              : answer?.isCorrect
+                                ? "text-green-600"
+                                : "text-red-600"
+                        }`}
+                      />
                       <div>
                         <p className="font-medium">
                           {idx + 1}. {q.question}
                         </p>
                         <p className="text-sm mt-1">
                           Jawaban Anda:{" "}
-                          <span
-                            className={
-                              isPendingEssay
-                                ? "text-teal"
-                                : answer?.isCorrect
-                                  ? "text-green-700"
-                                  : "text-red-700"
-                            }
-                          >
+                          <span className={isPendingEssay ? "text-teal" : textClass}>
                             {answer?.selected || "Tidak dijawab"}
                           </span>
-                          {!isPendingEssay && !answer?.isCorrect && (
+                          {/* Essays have no single "correct" string to show —
+                              only objective questions get this hint. */}
+                          {!isPendingEssay && !isEssay && !answer?.isCorrect && (
                             <span className="text-green-700 ml-2">
                               (Benar: {answer?.correct})
                             </span>

@@ -47,6 +47,11 @@ if [ "${APP_ENV:-production}" = "production" ]; then
         require_production_secret MAIL_FROM_ADDRESS
     fi
 
+    if [ "${MAIL_MAILER:-log}" = "resend" ]; then
+        require_production_secret RESEND_KEY
+        require_production_secret MAIL_FROM_ADDRESS
+    fi
+
     if [ "${AI_ENABLED:-false}" = "true" ]; then
         require_production_secret OPENROUTER_API_KEY
     fi
@@ -91,6 +96,14 @@ if [ ! -e "public/storage" ]; then
     echo "Creating storage link..."
     php artisan storage:link || true
 fi
+
+# This is an API-only app with no resources/views of its own, but Laravel's
+# built-in Notification MailMessage format (used for e.g. security alert
+# emails) still renders through the framework's own Blade templates, which
+# requires storage/framework/{views,cache,sessions} to exist and be
+# writable. These are gitignored and not guaranteed to survive an image
+# rebuild, so create them unconditionally on every boot.
+mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions storage/logs
 
 # Clear and cache config for production. There is no resources/views
 # directory in this API-only app, so view:cache is skipped (it would fail

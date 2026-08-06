@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\BaseController;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Services\SecurityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -359,11 +360,31 @@ class AuthController extends BaseController
     }
 
     /**
-     * Increment failed login attempts
+     * Increment failed login attempts.
+     *
+     * Attempt counting itself already happens implicitly via logLoginAttempt()
+     * writing to audit.login_attempts (isAccountLocked() counts those rows).
+     * This method's only job is the IDS side-effect: once the count reaches
+     * the lockout threshold, raise a brute-force alert. It previously did
+     * nothing, which meant brute-force attacks never produced an IDS alert.
      */
     private function incrementFailedAttempts(string $email): void
     {
-        // Already logged in logLoginAttempt
+        $maxAttempts = config('security.lockout.max_attempts', 5);
+        $lockoutDuration = config('security.lockout.lockout_duration', 15);
+
+        $recentAttempts = DB::table('audit.login_attempts')
+            ->where('email', $email)
+            ->where('successful', false)
+            ->where('created_at', '>=', now()->subMinutes($lockoutDuration))
+            ->count();
+
+        if ($recentAttempts >= $maxAttempts) {
+            app(SecurityService::class)->logSecurityEvent('brute_force_attempt', [
+                'email' => $email,
+                'attempts' => $recentAttempts,
+            ]);
+        }
     }
 
     /**

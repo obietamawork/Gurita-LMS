@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
   Loader2,
@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/useToast";
 import api from "@/lib/api";
+import { Pagination } from "@/components/ui/pagination";
 
 interface Account {
   id: string;
@@ -51,6 +52,19 @@ interface Account {
 }
 
 const emptyForm = { name: "", email: "", role: "admin" };
+
+// Display-only labels — backend/route checks always key off the role slug.
+const roleLabels: Record<string, string> = {
+  admin: "Superadmin",
+  administrator: "Administrator",
+  auditor: "Petugas Keamanan",
+  teacher: "Guru",
+  student: "Siswa",
+};
+
+function getRoleLabel(role: string): string {
+  return roleLabels[role] || role;
+}
 
 function downloadCredential(email: string, password: string) {
   const blob = new Blob([`email,password_awal\n"${email}","${password}"\n`], {
@@ -83,12 +97,29 @@ export default function AccountManagementPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bulkWorking, setBulkWorking] = useState(false);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const perPage = 20;
 
-  const loadAccounts = async (showLoading = true) => {
+  const loadAccounts = async (showLoading = true, targetPage = page) => {
     if (showLoading) setLoading(true);
     try {
-      const response = await api.get("/admin/users");
-      setAccounts(Array.isArray(response.data?.data) ? response.data.data : []);
+      const response = await api.get("/admin/users", {
+        params: {
+          page: targetPage,
+          per_page: perPage,
+          search: search.trim() || undefined,
+          role: roleFilter !== "all" ? roleFilter : undefined,
+        },
+      });
+      // sendPaginatedResponse puts items directly in `data` and pagination
+      // metadata in a sibling `meta` key — not nested under data.
+      const list = Array.isArray(response.data?.data) ? response.data.data : [];
+      const meta = response.data?.meta || {};
+      setAccounts(list);
+      setLastPage(Math.max(1, meta.last_page || 1));
+      setTotal(meta.total ?? list.length);
     } catch (error: any) {
       toast({
         title: "Gagal memuat pengguna",
@@ -100,24 +131,29 @@ export default function AccountManagementPage() {
     }
   };
 
+  // Reset to page 1 whenever a filter changes, debounced so typing in the
+  // search box doesn't fire a request per keystroke. Skipped on mount — the
+  // page-effect below already handles the initial load.
+  const filtersMounted = useRef(false);
   useEffect(() => {
-    void loadAccounts();
-  }, []);
+    if (!filtersMounted.current) {
+      filtersMounted.current = true;
+      return;
+    }
+    const handle = setTimeout(() => {
+      setPage(1);
+      void loadAccounts(true, 1);
+    }, 350);
+    return () => clearTimeout(handle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, roleFilter]);
 
-  const visibleAccounts = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return accounts.filter((account) => {
-      const role = account.roles[0] || "";
-      return (
-        (roleFilter === "all" || role === roleFilter) &&
-        (!query ||
-          [account.name, account.email, role]
-            .join(" ")
-            .toLowerCase()
-            .includes(query))
-      );
-    });
-  }, [accounts, roleFilter, search]);
+  useEffect(() => {
+    void loadAccounts(true, page);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  const visibleAccounts = accounts;
 
   const visibleIds = useMemo(
     () => visibleAccounts.map((account) => account.id),
@@ -310,8 +346,9 @@ export default function AccountManagementPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Semua role</SelectItem>
-                <SelectItem value="admin">Admin</SelectItem>
-                <SelectItem value="auditor">Auditor</SelectItem>
+                <SelectItem value="admin">Superadmin</SelectItem>
+                <SelectItem value="administrator">Administrator</SelectItem>
+                <SelectItem value="auditor">Petugas Keamanan</SelectItem>
                 <SelectItem value="teacher">Guru</SelectItem>
                 <SelectItem value="student">Siswa</SelectItem>
               </SelectContent>
@@ -412,7 +449,7 @@ export default function AccountManagementPage() {
                       <TableCell>{account.email}</TableCell>
                       <TableCell>
                         <Badge variant="outline">
-                          {account.roles[0] || "-"}
+                          {account.roles[0] ? getRoleLabel(account.roles[0]) : "-"}
                         </Badge>
                       </TableCell>
                       <TableCell>
@@ -456,6 +493,15 @@ export default function AccountManagementPage() {
               </TableBody>
             </Table>
           </div>
+
+          <Pagination
+            page={page}
+            lastPage={lastPage}
+            total={total}
+            perPage={perPage}
+            onPageChange={setPage}
+            disabled={loading}
+          />
         </CardContent>
       </Card>
 
@@ -519,8 +565,11 @@ export default function AccountManagementPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="admin">Administrator</SelectItem>
-                    <SelectItem value="auditor">Auditor</SelectItem>
+                    <SelectItem value="admin">Superadmin</SelectItem>
+                    <SelectItem value="administrator">
+                      Administrator (fungsional, tanpa akses Keamanan)
+                    </SelectItem>
+                    <SelectItem value="auditor">Petugas Keamanan</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

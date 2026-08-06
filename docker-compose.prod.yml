@@ -217,7 +217,8 @@ services:
       DEBUG: "false"
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
-      DEFAULT_MODEL: ${DEFAULT_MODEL:-deepseek/deepseek-v4-flash}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-xiaomi/mimo-v2.5-pro}
+      FALLBACK_MODEL: ${FALLBACK_MODEL:-deepseek/deepseek-v4-flash-0731}
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}
@@ -283,7 +284,7 @@ services:
     restart: unless-stopped
     entrypoint: ["/bin/bash", "-lc"]
     command:
-      - until php artisan migrate:status >/dev/null 2>&1; do sleep 5; done; exec php artisan schedule:work
+      - until php artisan migrate:status >/dev/null 2>&1; do sleep 5; done; mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions storage/logs; exec php artisan schedule:work
     env_file:
       - ${GURITA_ENV_FILE:-.env.production}
     environment: *backend-environment

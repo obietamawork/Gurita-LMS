@@ -244,7 +244,7 @@ class AIAssistantController extends BaseController
       try {
         Log::info('Calling AI service...');
 
-        $response = Http::timeout(75)
+        $response = Http::timeout(130)
           ->post("{$aiServiceUrl}/api/v1/ai/study-help", [
             'question' => $message,
             'course_context' => $courseContext,

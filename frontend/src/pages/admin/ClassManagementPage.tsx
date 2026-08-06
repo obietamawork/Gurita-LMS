@@ -156,6 +156,9 @@ export default function ClassManagementPage() {
     run: () => Promise<void>;
   } | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
+  const [totalClassroomsAllTime, setTotalClassroomsAllTime] = useState<
+    number | null
+  >(null);
 
   const loadData = async (showLoading = true) => {
     if (showLoading) setLoading(true);
@@ -165,11 +168,13 @@ export default function ClassManagementPage() {
         gradeResponse,
         yearResponse,
         classroomResponse,
+        statsResponse,
       ] = await Promise.all([
         api.get("/admin/departments"),
         api.get("/admin/grade-levels"),
         api.get("/admin/academic-years"),
         api.get("/admin/classrooms"),
+        api.get("/admin/classes/stats").catch(() => null),
       ]);
       const nextDepartments = departmentResponse.data?.data || [];
       const nextGrades = gradeResponse.data?.data || [];
@@ -178,6 +183,9 @@ export default function ClassManagementPage() {
       setGrades(nextGrades);
       setYears(nextYears);
       setClassrooms(classroomResponse.data?.data || []);
+      setTotalClassroomsAllTime(
+        statsResponse?.data?.data?.total_classrooms ?? null,
+      );
 
       const activeYear = nextYears.find((year: AcademicYear) => year.is_active);
       if (activeYear) {
@@ -466,23 +474,37 @@ export default function ClassManagementPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {[
-          ["Konsentrasi", departments.length],
-          ["Tingkat", grades.length],
-          ["Kelas aktif", classrooms.length],
-          [
-            "Siswa dalam kelas",
-            classrooms.reduce(
+          { label: "Konsentrasi Keahlian", value: departments.length },
+          { label: "Tingkat Kelas", value: grades.length },
+          {
+            label: "Total Kelas",
+            value: totalClassroomsAllTime ?? classrooms.length,
+            hint: "Semua kelas yang pernah dibuat, termasuk arsip",
+          },
+          {
+            label: "Kelas Aktif",
+            value: classrooms.length,
+            hint: "Kelas di tahun ajaran yang sedang berjalan",
+          },
+          {
+            label: "Siswa dalam kelas",
+            value: classrooms.reduce(
               (sum, item) => sum + Number(item.students_count || 0),
               0,
             ),
-          ],
-        ].map(([label, value]) => (
+          },
+        ].map(({ label, value, hint }) => (
           <Card key={label}>
             <CardContent className="p-5">
               <p className="text-2xl font-semibold">{value}</p>
               <p className="text-sm text-muted-foreground">{label}</p>
+              {hint && (
+                <p className="text-xs text-muted-foreground/70 mt-1">
+                  {hint}
+                </p>
+              )}
             </CardContent>
           </Card>
         ))}

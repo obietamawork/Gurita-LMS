@@ -195,6 +195,42 @@ class RolePermissionSeeder extends Seeder
             'dashboard.admin',
         ]);
 
+        // === ADMINISTRATOR ROLE ===
+        // Same functional/LMS-management permissions as admin ("Superadmin"
+        // in the UI), minus everything security-monitoring related. Lets a
+        // school assign day-to-day admin work without granting IDS/activity
+        // log/AI monitoring visibility.
+        $administratorRole = Role::firstOrCreate(['name' => 'administrator', 'guard_name' => 'api']);
+        $administratorRole->syncPermissions([
+            // User management
+            'users.view', 'users.create', 'users.edit', 'users.delete', 'users.import', 'users.export',
+            // Academic structure
+            'departments.view', 'departments.manage',
+            'academic-years.view', 'academic-years.manage',
+            'classrooms.view', 'classrooms.manage', 'classrooms.assign-students',
+            // Course management
+            'courses.view-all', 'courses.create', 'courses.edit-all', 'courses.delete', 'courses.publish',
+            'modules.view', 'modules.manage',
+            'lessons.view', 'lessons.manage',
+            // Assignments & quizzes
+            'assignments.view-all', 'assignments.create', 'assignments.edit', 'assignments.delete', 'assignments.grade',
+            'quizzes.view-all', 'quizzes.create', 'quizzes.edit', 'quizzes.delete', 'quizzes.grade', 'quizzes.view-results',
+            'exams.manage-sessions',
+            // Announcements
+            'announcements.view', 'announcements.create-school', 'announcements.create-class', 'announcements.edit', 'announcements.delete',
+            // Discussions
+            'discussions.view', 'discussions.create', 'discussions.reply', 'discussions.moderate', 'discussions.delete',
+            // Grades & Reports
+            'grades.view-all', 'grades.manage', 'grades.export',
+            'reports.view-school', 'reports.generate',
+            // AI - Admin features (excludes ai.log-analysis/threat-detection/pattern-recognition, those are auditor's)
+            'ai.school-analytics', 'ai.predictive-analytics', 'ai.report-generator', 'ai.anomaly-detection',
+            // System (excludes system.logs-view and all security.* — that's the security-team surface)
+            'system.settings', 'system.configurations', 'system.backup',
+            // Dashboard
+            'dashboard.admin',
+        ]);
+
         // === TEACHER (GURU) ROLE ===
         $teacherRole = Role::firstOrCreate(['name' => 'teacher', 'guard_name' => 'api']);
         $teacherRole->syncPermissions([

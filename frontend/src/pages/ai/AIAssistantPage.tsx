@@ -192,7 +192,7 @@ export default function AIAssistantPage() {
           conversation_id:
             messages.length > 0 ? "session-" + Date.now() : undefined,
         },
-        { timeout: 90000, signal: abortController.signal },
+        { timeout: 145000, signal: abortController.signal },
       );
 
       const assistantMessage: Message = {

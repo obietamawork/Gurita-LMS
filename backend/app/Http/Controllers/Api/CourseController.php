@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Models\Assignment;
 use App\Models\ClassroomStudent;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Models\Quiz;
 use App\Models\QuizAttempt;
+use App\Models\Submission;
 use App\Models\User;
 use App\Services\ImageService;
 use Illuminate\Http\JsonResponse;
@@ -689,8 +692,69 @@ class CourseController extends BaseController
                 return $items->pluck('lesson_id')->values();
             });
 
+        $courseIds = $enrollments->getCollection()->pluck('course_id')->filter()->unique()->values();
+
+        // Per-course quiz/assignment stats (not a blended cross-course average).
+        // Quiz/Assignment only carry lesson_id, so course scoping goes through
+        // lesson -> module -> course_id (Enrollment::calculateGrade() uses the
+        // wrong "quiz.module"/"assignment.module" shortcut and would error if
+        // it were ever actually called).
+        $quizStatsByCourse = QuizAttempt::query()
+            ->select([
+                'modules.course_id',
+                DB::raw('COUNT(*) as attempts_count'),
+                DB::raw('AVG(quiz_attempts.percentage) as avg_percentage'),
+            ])
+            ->join('quizzes', 'quiz_attempts.quiz_id', '=', 'quizzes.id')
+            ->join('lessons', 'quizzes.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->where('quiz_attempts.user_id', auth()->id())
+            ->whereIn('modules.course_id', $courseIds)
+            ->whereIn('quiz_attempts.status', ['submitted', 'graded'])
+            ->groupBy('modules.course_id')
+            ->get()
+            ->keyBy('course_id');
+
+        $assignmentStatsByCourse = Submission::query()
+            ->select([
+                'modules.course_id',
+                DB::raw('COUNT(*) as submissions_count'),
+                DB::raw('AVG(submissions.score) as avg_score'),
+            ])
+            ->join('assignments', 'submissions.assignment_id', '=', 'assignments.id')
+            ->join('lessons', 'assignments.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->where('submissions.user_id', auth()->id())
+            ->whereIn('modules.course_id', $courseIds)
+            ->where('submissions.status', 'graded')
+            ->groupBy('modules.course_id')
+            ->get()
+            ->keyBy('course_id');
+
+        // Totals so the UI can show "attempted/total" rather than a bare
+        // attempt count with no denominator.
+        $quizTotalsByCourse = Quiz::query()
+            ->select(['modules.course_id', DB::raw('COUNT(*) as total_quizzes')])
+            ->join('lessons', 'quizzes.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->where('quizzes.is_published', true)
+            ->whereIn('modules.course_id', $courseIds)
+            ->groupBy('modules.course_id')
+            ->get()
+            ->keyBy('course_id');
+
+        $assignmentTotalsByCourse = Assignment::query()
+            ->select(['modules.course_id', DB::raw('COUNT(*) as total_assignments')])
+            ->join('lessons', 'assignments.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->where('assignments.is_published', true)
+            ->whereIn('modules.course_id', $courseIds)
+            ->groupBy('modules.course_id')
+            ->get()
+            ->keyBy('course_id');
+
         $enrollments->setCollection(
-            $enrollments->getCollection()->map(function ($enrollment) use ($completedMap) {
+            $enrollments->getCollection()->map(function ($enrollment) use ($completedMap, $quizStatsByCourse, $assignmentStatsByCourse, $quizTotalsByCourse, $assignmentTotalsByCourse) {
                 $course = $enrollment->course;
                 $completedLessonIds = collect($completedMap->get($enrollment->id, []));
 
@@ -750,11 +814,111 @@ class CourseController extends BaseController
                 $enrollment->setAttribute('next_lesson', $nextLesson ?: null);
                 $enrollment->setAttribute('first_lesson', $firstLesson ?: null);
 
+                $quizStats = $quizStatsByCourse->get($enrollment->course_id);
+                $assignmentStats = $assignmentStatsByCourse->get($enrollment->course_id);
+                $quizTotal = $quizTotalsByCourse->get($enrollment->course_id);
+                $assignmentTotal = $assignmentTotalsByCourse->get($enrollment->course_id);
+
+                $enrollment->setAttribute('quiz_attempts_count', (int) ($quizStats->attempts_count ?? 0));
+                $enrollment->setAttribute('total_quizzes', (int) ($quizTotal->total_quizzes ?? 0));
+                $enrollment->setAttribute(
+                    'quiz_average_percentage',
+                    $quizStats ? round((float) $quizStats->avg_percentage, 2) : null
+                );
+                $enrollment->setAttribute('assignment_submissions_count', (int) ($assignmentStats->submissions_count ?? 0));
+                $enrollment->setAttribute('total_assignments', (int) ($assignmentTotal->total_assignments ?? 0));
+                $enrollment->setAttribute(
+                    'assignment_average_score',
+                    $assignmentStats ? round((float) $assignmentStats->avg_score, 2) : null
+                );
+
                 return $enrollment;
             })
         );
 
         return $this->sendPaginatedResponse($enrollments);
+    }
+
+    /**
+     * Upcoming assignment/quiz deadlines for the authenticated student.
+     * Scoped to status='active' enrollments only, so completed/expired/
+     * cancelled courses never surface a deadline (archived courses don't
+     * need one — the student is no longer expected to act on them).
+     */
+    public function myUpcomingDeadlines(): JsonResponse
+    {
+        $userId = auth()->id();
+
+        $courseIds = Enrollment::query()
+            ->where('user_id', $userId)
+            ->where('status', 'active')
+            ->pluck('course_id');
+
+        if ($courseIds->isEmpty()) {
+            return $this->sendResponse([]);
+        }
+
+        $windowStart = now()->subDay();
+        $windowEnd = now()->addDays(30);
+
+        $assignments = Assignment::query()
+            ->select([
+                'assignments.id',
+                'assignments.title',
+                'assignments.due_date',
+                'courses.title as course_title',
+            ])
+            ->join('lessons', 'assignments.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->join('courses', 'modules.course_id', '=', 'courses.id')
+            ->where('assignments.is_published', true)
+            ->whereIn('modules.course_id', $courseIds)
+            ->whereNotNull('assignments.due_date')
+            ->whereBetween('assignments.due_date', [$windowStart, $windowEnd])
+            ->get()
+            ->map(function ($row) {
+                return [
+                    'id' => $row->id,
+                    'type' => 'assignment',
+                    'title' => $row->title,
+                    'course_title' => $row->course_title,
+                    'due_date' => $row->due_date,
+                    'is_overdue' => \Illuminate\Support\Carbon::parse($row->due_date)->isPast(),
+                ];
+            });
+
+        $quizzes = Quiz::query()
+            ->select([
+                'quizzes.id',
+                'quizzes.title',
+                'quizzes.available_until',
+                'courses.title as course_title',
+            ])
+            ->join('lessons', 'quizzes.lesson_id', '=', 'lessons.id')
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->join('courses', 'modules.course_id', '=', 'courses.id')
+            ->where('quizzes.is_published', true)
+            ->whereIn('modules.course_id', $courseIds)
+            ->whereNotNull('quizzes.available_until')
+            ->whereBetween('quizzes.available_until', [$windowStart, $windowEnd])
+            ->get()
+            ->map(function ($row) {
+                return [
+                    'id' => $row->id,
+                    'type' => 'quiz',
+                    'title' => $row->title,
+                    'course_title' => $row->course_title,
+                    'due_date' => $row->available_until,
+                    'is_overdue' => \Illuminate\Support\Carbon::parse($row->available_until)->isPast(),
+                ];
+            });
+
+        $deadlines = $assignments->concat($quizzes)
+            ->sortBy('due_date')
+            ->take(10)
+            ->values();
+
+        return $this->sendResponse($deadlines);
     }
 
     /**
