@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use App\Services\SecurityService;
+use App\Support\AuthCookie;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -45,12 +46,9 @@ class AuthController extends BaseController
             // Log successful registration
             $this->logLoginAttempt($request, $user->email, true);
 
-            return $this->sendResponse([
+            return $this->withAuthCookie($this->sendResponse([
                 'user' => $this->formatUserData($user),
-                'token' => $token,
-                'token_type' => 'bearer',
-                'expires_in' => config('jwt.ttl') * 60,
-            ], 'Registration successful', 201);
+            ], 'Registration successful', 201), $token);
         } catch (\Exception $e) {
             DB::rollBack();
             return $this->sendError('Registration failed', ['error' => $e->getMessage()], 500);
@@ -84,15 +82,12 @@ class AuthController extends BaseController
                 // Allow a limited post-login setup flow: user must complete 2FA setup promptly.
                 $this->logLoginAttempt($request, $request->email, true, 'Login allowed with 2FA setup required');
 
-                return $this->sendResponse([
+                return $this->withAuthCookie($this->sendResponse([
                     'user' => $this->formatUserData($user),
-                    'token' => $token,
-                    'token_type' => 'bearer',
-                    'expires_in' => config('jwt.ttl') * 60,
                     'requires_2fa_setup' => true,
                     'requires_2fa' => false,
                     'requires_password_change' => $user->needsPasswordChange(),
-                ], 'Login successful. Two-factor setup is required for your role.');
+                ], 'Login successful. Two-factor setup is required for your role.'), $token);
             }
 
             // Check if user is active (status column = 'active', 'inactive', or 'banned')
@@ -134,15 +129,12 @@ class AuthController extends BaseController
                 Log::warning('Could not log login attempt: ' . $logEx->getMessage());
             }
 
-            return $this->sendResponse([
+            return $this->withAuthCookie($this->sendResponse([
                 'user' => $this->formatUserData($user),
-                'token' => $token,
-                'token_type' => 'bearer',
-                'expires_in' => config('jwt.ttl') * 60,
                 'requires_2fa' => $user->hasTwoFactorEnabled(),
                 'requires_2fa_setup' => false,
                 'requires_password_change' => $user->needsPasswordChange(),
-            ], 'Login successful');
+            ], 'Login successful'), $token);
         } catch (JWTException $e) {
             Log::error('JWT Exception during login: ' . $e->getMessage());
             $this->logLoginAttempt($request, $request->email, false, 'Token creation failed');
@@ -160,7 +152,10 @@ class AuthController extends BaseController
     {
         try {
             JWTAuth::invalidate(JWTAuth::getToken());
-            return $this->sendResponse(null, 'Successfully logged out');
+            $response = $this->sendResponse(null, 'Successfully logged out');
+            $response->headers->setCookie(AuthCookie::forget());
+
+            return $response;
         } catch (JWTException $e) {
             return $this->sendError('Failed to logout', [], 500);
         }
@@ -174,11 +169,10 @@ class AuthController extends BaseController
         try {
             $token = JWTAuth::refresh(JWTAuth::getToken());
 
-            return $this->sendResponse([
-                'token' => $token,
-                'token_type' => 'bearer',
-                'expires_in' => config('jwt.ttl') * 60,
-            ], 'Token refreshed');
+            return $this->withAuthCookie(
+                $this->sendResponse(['expires_in' => config('jwt.ttl') * 60], 'Token refreshed'),
+                $token,
+            );
         } catch (JWTException $e) {
             return $this->sendUnauthorized('Token refresh failed');
         }
@@ -290,15 +284,22 @@ class AuthController extends BaseController
         $this->resetFailedAttempts($user->email);
         $this->logLoginAttempt($request, $user->email, true, '2FA verified');
 
-        return $this->sendResponse([
+        return $this->withAuthCookie($this->sendResponse([
             'user' => $this->formatUserData($user),
-            'token' => $token,
-            'token_type' => 'bearer',
-            'expires_in' => config('jwt.ttl') * 60,
             'requires_2fa' => false,
             'recovery_codes_remaining' => $user->recoveryCodesCount(),
             'requires_password_change' => $user->needsPasswordChange(),
-        ], 'Two-factor verification successful');
+        ], 'Two-factor verification successful'), $token);
+    }
+
+    /**
+     * Attach the JWT as an httpOnly cookie instead of exposing it to JS.
+     */
+    private function withAuthCookie(JsonResponse $response, string $token): JsonResponse
+    {
+        $response->headers->setCookie(AuthCookie::issue($token, (int) config('jwt.ttl')));
+
+        return $response;
     }
 
     /**

@@ -39,34 +39,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated,
     isLoading,
     setUser,
-    setToken,
-    setLoading,
     logout: storeLogout,
     hasRole,
     hasAnyRole,
     hasPermission,
   } = useAuthStore();
 
-  // Check authentication on mount
+  // Check authentication on mount by asking the backend directly - the
+  // httpOnly cookie (if any) is attached automatically, and there is no
+  // JS-readable token to check first.
   useEffect(() => {
     const checkAuth = async () => {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
       try {
         const response = await api.get("/auth/me");
         setUser(response.data.data.user);
-      } catch (error) {
+      } catch {
         storeLogout();
       }
     };
 
     checkAuth();
-  }, [setUser, setLoading, storeLogout]);
+  }, [setUser, storeLogout]);
 
   const login = async (email: string, password: string) => {
     let response;
@@ -90,11 +83,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw lastError;
     }
 
-    const { user, token, requires_2fa_setup, requires_2fa, challenge_id } =
+    const { user, requires_2fa_setup, requires_2fa, challenge_id } =
       response.data.data;
 
     if (!requires_2fa) {
-      setToken(token);
       setUser(user);
     }
 
@@ -114,9 +106,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       challenge_id: challengeId,
       ...(useRecoveryCode ? { recovery_code: code } : { otp: code }),
     });
-    const { user, token } = response.data.data;
+    const { user } = response.data.data;
 
-    setToken(token);
     setUser(user);
   };
 
@@ -132,16 +123,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       password_confirmation,
     });
-    const { user, token } = response.data.data;
+    const { user } = response.data.data;
 
-    setToken(token);
     setUser(user);
   };
 
   const logout = async () => {
     try {
       await api.post("/auth/logout");
-    } catch (error) {
+    } catch {
       // Ignore error
     } finally {
       storeLogout();

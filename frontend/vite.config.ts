@@ -46,8 +46,13 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     proxy: {
+      // Host-reachable target: `npm run dev` runs outside the Docker
+      // network, so the `backend` container hostname doesn't resolve here.
+      // Keeping API calls same-origin (relative /api/v1, proxied) instead of
+      // cross-origin is what lets the httpOnly auth cookie work under `npm
+      // run dev` the same way it does behind Traefik in Docker/production.
       '/api': {
-        target: 'http://backend:8000',
+        target: 'http://localhost:8000',
         changeOrigin: true,
       },
     },

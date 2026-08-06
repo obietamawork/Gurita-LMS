@@ -4,6 +4,7 @@ namespace Tests\Feature\Security;
 
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Models\User;
+use App\Support\AuthCookie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -113,7 +114,7 @@ class AuthTwoFactorFlowTest extends TestCase
     $this->assertSame('2FA challenge expired or invalid', $json['message']);
   }
 
-  public function test_verify_two_factor_with_valid_otp_returns_token(): void
+  public function test_verify_two_factor_with_valid_otp_sets_auth_cookie(): void
   {
     JWTAuth::shouldReceive('fromUser')->once()->andReturn('test-jwt-token');
 
@@ -136,13 +137,17 @@ class AuthTwoFactorFlowTest extends TestCase
     $json = $verify->getData(true);
     $this->assertTrue($json['success']);
     $this->assertFalse($json['data']['requires_2fa']);
-    $this->assertArrayHasKey('token', $json['data']);
-    $this->assertArrayHasKey('token_type', $json['data']);
-    $this->assertArrayHasKey('expires_in', $json['data']);
+    $this->assertArrayNotHasKey('token', $json['data']);
     $this->assertArrayHasKey('user', $json['data']);
+
+    $cookie = $verify->headers->getCookies()[0] ?? null;
+    $this->assertNotNull($cookie);
+    $this->assertSame(AuthCookie::NAME, $cookie->getName());
+    $this->assertSame('test-jwt-token', $cookie->getValue());
+    $this->assertTrue($cookie->isHttpOnly());
   }
 
-  public function test_verify_two_factor_with_recovery_code_returns_token_and_consumes_code(): void
+  public function test_verify_two_factor_with_recovery_code_sets_auth_cookie_and_consumes_code(): void
   {
     JWTAuth::shouldReceive('fromUser')->once()->andReturn('test-jwt-token');
 
@@ -162,7 +167,11 @@ class AuthTwoFactorFlowTest extends TestCase
     $this->assertTrue($json['success']);
     $this->assertFalse($json['data']['requires_2fa']);
     $this->assertSame(0, $json['data']['recovery_codes_remaining']);
-    $this->assertArrayHasKey('token', $json['data']);
+    $this->assertArrayNotHasKey('token', $json['data']);
+
+    $cookie = $verify->headers->getCookies()[0] ?? null;
+    $this->assertNotNull($cookie);
+    $this->assertSame(AuthCookie::NAME, $cookie->getName());
 
     $user->refresh();
     $this->assertSame(0, $user->recoveryCodesCount());
@@ -274,7 +283,7 @@ class AuthTwoFactorFlowTest extends TestCase
     $this->assertNull(Cache::get($cacheKey));
   }
 
-  public function test_login_privileged_user_without_two_factor_setup_returns_token_with_setup_flag(): void
+  public function test_login_privileged_user_without_two_factor_setup_sets_auth_cookie_with_setup_flag(): void
   {
     $email = 'security.admin.' . uniqid() . '@example.com';
 
@@ -305,10 +314,11 @@ class AuthTwoFactorFlowTest extends TestCase
     $response->assertJsonPath('data.requires_2fa_setup', true);
     $response->assertJsonPath('data.user.requires_two_factor_setup', true);
     $response->assertJsonPath('data.requires_2fa', false);
-    $response->assertJsonPath('data.token_type', 'bearer');
+    $response->assertJsonMissingPath('data.token');
     $response->assertJsonStructure([
-      'data' => ['token', 'user', 'expires_in'],
+      'data' => ['user', 'requires_2fa_setup', 'requires_2fa', 'requires_password_change'],
     ]);
+    $response->assertCookie(AuthCookie::NAME);
   }
 
   public function test_login_teacher_without_two_factor_does_not_require_setup(): void

@@ -82,15 +82,11 @@ const api = axios.create({
   timeout: 30000, // 30 seconds timeout
 });
 
-// Request interceptor - add token and request tracking
+// Request interceptor - request tracking. Auth is carried by the httpOnly
+// access-token cookie (sent automatically via withCredentials), not a
+// header set from JS-readable storage.
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    // Add request ID for tracking
     config.headers["X-Request-ID"] = crypto.randomUUID();
 
     return config;
@@ -135,46 +131,28 @@ api.interceptors.response.use(
 
     // Handle 401 Unauthorized
     if (status === 401 && !originalRequest._retry) {
-      // Check if it's a token expiry
+      // Check if it's a token expiry - the refresh endpoint reads the
+      // (still-valid-for-refresh) cookie itself, so just retry through it.
       if (data?.error_code === "TOKEN_EXPIRED") {
         originalRequest._retry = true;
 
-        // Try to refresh token
-        const token = localStorage.getItem("token");
-        if (token) {
-          try {
-            const response = await axios.post(
-              `${API_URL}/auth/refresh`,
-              {},
-              {
-                headers: {
-                  Authorization: `Bearer ${token}`,
-                },
-              },
-            );
+        try {
+          await axios.post(
+            `${API_URL}/auth/refresh`,
+            {},
+            { withCredentials: true },
+          );
 
-            const { token: newToken } = response.data.data;
-            localStorage.setItem("token", newToken);
-            originalRequest.headers.Authorization = `Bearer ${newToken}`;
-
-            return api(originalRequest);
-          } catch (_refreshError) {
-            // Refresh failed, logout user
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-            window.location.href = "/login?expired=true";
-            throw new ApiRequestError(
-              "Sesi Anda telah berakhir. Silakan login kembali.",
-              401,
-              "SESSION_EXPIRED",
-            );
-          }
+          return api(originalRequest);
+        } catch {
+          window.location.href = "/login?expired=true";
+          throw new ApiRequestError(
+            "Sesi Anda telah berakhir. Silakan login kembali.",
+            401,
+            "SESSION_EXPIRED",
+          );
         }
       }
-
-      // No token or invalid token
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
 
       // Only redirect if not already on login page
       if (!window.location.pathname.includes("/login")) {
@@ -248,60 +226,5 @@ api.interceptors.response.use(
     );
   },
 );
-
-// Helper functions for common operations
-export const apiHelpers = {
-  // Check if user is authenticated
-  isAuthenticated(): boolean {
-    return !!localStorage.getItem("token");
-  },
-
-  // Get current token
-  getToken(): string | null {
-    return localStorage.getItem("token");
-  },
-
-  // Set token
-  setToken(token: string): void {
-    localStorage.setItem("token", token);
-  },
-
-  // Clear auth data
-  clearAuth(): void {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-  },
-
-  // Format validation errors for form
-  formatValidationErrors(
-    errors?: Record<string, string[]>,
-  ): Record<string, string> {
-    if (!errors) return {};
-
-    const formatted: Record<string, string> = {};
-    for (const [key, messages] of Object.entries(errors)) {
-      formatted[key] = messages[0] || "Invalid value";
-    }
-    return formatted;
-  },
-
-  // Handle API error with toast
-  handleError(
-    error: unknown,
-    showToast?: (message: string, type: "error") => void,
-  ): string {
-    if (error instanceof ApiRequestError) {
-      const message = error.isValidationError()
-        ? error.getFirstError()
-        : error.message;
-      showToast?.(message, "error");
-      return message;
-    }
-
-    const message = "Terjadi kesalahan tidak terduga";
-    showToast?.(message, "error");
-    return message;
-  },
-};
 
 export default api;

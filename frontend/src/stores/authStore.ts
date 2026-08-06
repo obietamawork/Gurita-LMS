@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
 
 export interface User {
   id: string;
@@ -17,11 +16,9 @@ export interface User {
 
 interface AuthState {
   user: User | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   setUser: (user: User | null) => void;
-  setToken: (token: string | null) => void;
   setLoading: (loading: boolean) => void;
   logout: () => void;
   hasRole: (role: string) => boolean;
@@ -29,64 +26,46 @@ interface AuthState {
   hasPermission: (permission: string) => boolean;
 }
 
-export const useAuthStore = create<AuthState>()(
-  persist(
-    (set, get) => ({
-      user: null,
-      token: null,
-      isAuthenticated: false,
-      isLoading: true,
+// The access token lives only in an httpOnly cookie the browser controls -
+// it is never readable from JS, so there is nothing auth-related left here
+// for zustand's persist middleware to safely store. Session state is
+// re-derived on load via GET /auth/me (see AuthContext), which succeeds or
+// fails based on the cookie the browser already attached.
+export const useAuthStore = create<AuthState>()((set, get) => ({
+  user: null,
+  isAuthenticated: false,
+  isLoading: true,
 
-      setUser: (user) =>
-        set({
-          user,
-          isAuthenticated: !!user,
-          isLoading: false,
-        }),
-
-      setToken: (token) => {
-        if (token) {
-          localStorage.setItem("token", token);
-        } else {
-          localStorage.removeItem("token");
-        }
-        set({ token });
-      },
-
-      setLoading: (isLoading) => set({ isLoading }),
-
-      logout: () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("refresh_token");
-        set({
-          user: null,
-          token: null,
-          isAuthenticated: false,
-          isLoading: false,
-        });
-      },
-
-      hasRole: (role: string) => {
-        const { user } = get();
-        return user?.roles.includes(role) ?? false;
-      },
-
-      hasAnyRole: (roles: string[]) => {
-        const { user } = get();
-        if (!user || !user.roles) return false;
-        return roles.some((role) => user.roles.includes(role));
-      },
-
-      hasPermission: (permission: string) => {
-        const { user } = get();
-        return user?.permissions.includes(permission) ?? false;
-      },
+  setUser: (user) =>
+    set({
+      user,
+      isAuthenticated: !!user,
+      isLoading: false,
     }),
-    {
-      name: "auth-storage",
-      partialize: (state) => ({
-        token: state.token,
-      }),
-    },
-  ),
-);
+
+  setLoading: (isLoading) => set({ isLoading }),
+
+  logout: () => {
+    set({
+      user: null,
+      isAuthenticated: false,
+      isLoading: false,
+    });
+  },
+
+  hasRole: (role: string) => {
+    const { user } = get();
+    return user?.roles.includes(role) ?? false;
+  },
+
+  hasAnyRole: (roles: string[]) => {
+    const { user } = get();
+    if (!user || !user.roles) return false;
+    return roles.some((role) => user.roles.includes(role));
+  },
+
+  hasPermission: (permission: string) => {
+    const { user } = get();
+    return user?.permissions.includes(permission) ?? false;
+  },
+}));

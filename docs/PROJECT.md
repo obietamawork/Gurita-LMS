@@ -72,9 +72,17 @@ Common endpoints:
 
 | Service | Local URL |
 | --- | --- |
-| Frontend | `http://localhost:5173` |
-| API | `http://localhost:8000/api/v1` |
+| App (Traefik, frontend + `/api`) | `http://localhost` |
 | Mailpit | `http://localhost:8025` |
+
+Always browse the app via `http://localhost` (Traefik), not
+`http://localhost:5173` or `http://localhost:8000` directly. The auth cookie
+is issued same-origin through Traefik's routing (`/` to frontend, `/api` to
+backend, mirroring production's single-domain setup); hitting the frontend or
+backend container ports directly makes the browser treat them as different
+origins and login will not work. The direct container ports remain reachable
+for debugging (e.g. checking backend logs or the frontend build output) but
+are not where you sign in.
 
 ## Academic Data Model
 

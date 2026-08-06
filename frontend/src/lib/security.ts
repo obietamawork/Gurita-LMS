@@ -231,58 +231,6 @@ export function validateFile(
   };
 }
 
-// Secure storage wrapper
-const STORAGE_PREFIX = "gurita_";
-
-export const secureStorage = {
-  set(key: string, value: unknown, expiryMinutes?: number): void {
-    const data = {
-      value,
-      expiry: expiryMinutes ? Date.now() + expiryMinutes * 60 * 1000 : null,
-    };
-    try {
-      localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(data));
-    } catch (e) {
-      console.warn("Failed to save to localStorage:", e);
-    }
-  },
-
-  get<T>(key: string): T | null {
-    try {
-      const item = localStorage.getItem(STORAGE_PREFIX + key);
-      if (!item) return null;
-
-      const data = JSON.parse(item);
-
-      // Check expiry
-      if (data.expiry && Date.now() > data.expiry) {
-        localStorage.removeItem(STORAGE_PREFIX + key);
-        return null;
-      }
-
-      return data.value as T;
-    } catch (e) {
-      console.warn("Failed to read from localStorage:", e);
-      return null;
-    }
-  },
-
-  remove(key: string): void {
-    localStorage.removeItem(STORAGE_PREFIX + key);
-  },
-
-  clear(): void {
-    const keysToRemove: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key?.startsWith(STORAGE_PREFIX)) {
-        keysToRemove.push(key);
-      }
-    }
-    keysToRemove.forEach((key) => localStorage.removeItem(key));
-  },
-};
-
 // Rate limiting for client-side actions
 const rateLimiters: Record<string, { count: number; resetTime: number }> = {};
 

@@ -249,9 +249,9 @@ export const aiService = {
 
     const response = await fetch(`${api.defaults.baseURL}/ai/chat/stream`, {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("auth_token")}`,
         Accept: "text/event-stream",
       },
       body: JSON.stringify({

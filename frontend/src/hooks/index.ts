@@ -1,6 +1,7 @@
-// Auth hooks
+// Generic hooks. `useAuth` lives in @/contexts/AuthContext, not here - this
+// file used to also export a second, dead `useAuth` backed by the removed
+// localStorage-based authService.
 export {
-  useAuth,
   useAsync,
   useDebouncedSearch,
   usePagination,

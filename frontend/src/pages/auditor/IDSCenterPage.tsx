@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Card,
   CardContent,
@@ -104,6 +105,7 @@ const decisionLabels: Record<string, string> = {
 };
 
 export default function IDSCenterPage() {
+  const { user } = useAuth();
   const [summary, setSummary] = useState<IDSSummary>(EMPTY_SUMMARY);
   const [metrics, setMetrics] = useState<IDSMetrics>(EMPTY_METRICS);
   const [alerts, setAlerts] = useState<IDSAlert[]>([]);
@@ -179,25 +181,11 @@ export default function IDSCenterPage() {
   >([]);
 
   const getFilterStorageKey = () => {
-    try {
-      const rawUser = localStorage.getItem("user");
-      const parsedUser = rawUser ? JSON.parse(rawUser) : null;
-      const userId = parsedUser?.id || "anonymous";
-      return `ids-action-log-filters:${userId}`;
-    } catch {
-      return "ids-action-log-filters:anonymous";
-    }
+    return `ids-action-log-filters:${user?.id || "anonymous"}`;
   };
 
   const getVerifyHistoryStorageKey = () => {
-    try {
-      const rawUser = localStorage.getItem("user");
-      const parsedUser = rawUser ? JSON.parse(rawUser) : null;
-      const userId = parsedUser?.id || "anonymous";
-      return `ids-checksum-verify-history:${userId}`;
-    } catch {
-      return "ids-checksum-verify-history:anonymous";
-    }
+    return `ids-checksum-verify-history:${user?.id || "anonymous"}`;
   };
 
   const loadData = async () => {
