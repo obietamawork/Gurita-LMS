@@ -163,7 +163,7 @@ export default function TeacherDashboardPage() {
       case "enrollment":
         return <Users className="h-4 w-4 text-green-500" />;
       case "submission":
-        return <FileText className="h-4 w-4 text-blue-500" />;
+        return <FileText className="h-4 w-4 text-teal" />;
       case "quiz_attempt":
         return <CheckCircle2 className="h-4 w-4 text-purple-500" />;
       case "review":
@@ -294,7 +294,7 @@ export default function TeacherDashboardPage() {
               />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-orange-500">
+              <div className="text-2xl font-bold font-data text-orange-500">
                 {pendingReviewTotal}
               </div>
               <p className="text-xs text-muted-foreground">
@@ -313,7 +313,7 @@ export default function TeacherDashboardPage() {
               <BookOpen className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{stats?.total_courses}</div>
+              <div className="text-2xl font-bold font-data">{stats?.total_courses}</div>
               <p className="text-xs text-muted-foreground">
                 {stats?.published_courses} dipublikasikan,{" "}
                 {stats?.draft_courses} draf
@@ -327,7 +327,7 @@ export default function TeacherDashboardPage() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{stats?.total_students}</div>
+              <div className="text-2xl font-bold font-data">{stats?.total_students}</div>
               <p className="text-xs text-muted-foreground">
                 Terdaftar di semua kursus
               </p>
@@ -342,7 +342,7 @@ export default function TeacherDashboardPage() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{averageCourseProgress}%</div>
+              <div className="text-2xl font-bold font-data">{averageCourseProgress}%</div>
               <p className="text-xs text-muted-foreground">
                 Progres seluruh kursus
               </p>
@@ -372,7 +372,7 @@ export default function TeacherDashboardPage() {
                   <FileText className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{stats?.total_lessons}</p>
+                  <p className="text-2xl font-bold font-data">{stats?.total_lessons}</p>
                   <p className="text-sm text-muted-foreground">Total Materi</p>
                 </div>
               </div>
@@ -385,7 +385,7 @@ export default function TeacherDashboardPage() {
                   <CheckCircle2 className="h-5 w-5 text-purple-500" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{stats?.total_quizzes}</p>
+                  <p className="text-2xl font-bold font-data">{stats?.total_quizzes}</p>
                   <p className="text-sm text-muted-foreground">Total Kuis</p>
                 </div>
               </div>
@@ -394,11 +394,11 @@ export default function TeacherDashboardPage() {
           <Card className={`bg-muted/50 ${interactiveCardClass}`}>
             <CardContent className="pt-3 sm:pt-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 dark:bg-blue-900/20 rounded-lg">
-                  <Award className="h-5 w-5 text-blue-500" />
+                <div className="p-2 bg-teal/10 rounded-lg">
+                  <Award className="h-5 w-5 text-teal" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">
+                  <p className="text-2xl font-bold font-data">
                     {stats?.total_assignments}
                   </p>
                   <p className="text-sm text-muted-foreground">Total Tugas</p>

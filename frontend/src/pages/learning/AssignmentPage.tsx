@@ -219,7 +219,7 @@ export default function AssignmentPage() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex-1">
-          <h1 className="text-2xl font-bold">{assignment.title}</h1>
+          <h1 className="text-2xl font-bold font-data">{assignment.title}</h1>
           <p className="text-muted-foreground">{assignment.description}</p>
         </div>
       </div>
@@ -272,7 +272,7 @@ export default function AssignmentPage() {
                     ? "bg-green-100 text-green-800"
                     : submission.status === "returned"
                       ? "bg-yellow-100 text-yellow-800"
-                      : "bg-blue-100 text-blue-800"
+                      : "bg-teal/10 text-teal"
                 }
               >
                 {submission.status === "graded"

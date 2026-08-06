@@ -159,7 +159,7 @@ export default function CourseAnalyticsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold">Analitik Kursus</h1>
+          <h1 className="text-2xl font-bold font-data">Analitik Kursus</h1>
           <p className="text-muted-foreground text-sm">
             Ringkasan performa, target peserta, dan antrean review kursus.
           </p>
@@ -217,7 +217,7 @@ export default function CourseAnalyticsPage() {
                   >
                     {course.status === "published" ? "Dipublikasikan" : "Draf"}
                   </Badge>
-                  <h2 className="text-2xl font-bold">{course.title}</h2>
+                  <h2 className="text-2xl font-bold font-data">{course.title}</h2>
                   <p className="text-sm text-muted-foreground">
                     {course.description || "Belum ada deskripsi kursus."}
                   </p>
@@ -266,7 +266,7 @@ export default function CourseAnalyticsPage() {
                 <CardContent className="flex items-center justify-between p-5">
                   <div>
                     <p className="text-sm text-muted-foreground">{label}</p>
-                    <p className="mt-1 text-2xl font-bold">{value}</p>
+                    <p className="mt-1 text-2xl font-bold font-data">{value}</p>
                   </div>
                   <Icon className="h-5 w-5 text-muted-foreground" />
                 </CardContent>

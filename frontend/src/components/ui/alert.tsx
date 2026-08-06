@@ -21,7 +21,7 @@ const alertVariants = cva(
           "border-green-500/50 text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-950 [&>svg]:text-green-500",
         warning:
           "border-yellow-500/50 text-yellow-700 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-950 [&>svg]:text-yellow-500",
-        info: "border-blue-500/50 text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 [&>svg]:text-blue-500",
+        info: "border-teal/50 text-teal bg-teal/10 [&>svg]:text-teal",
       },
     },
     defaultVariants: {

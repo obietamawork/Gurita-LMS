@@ -15,12 +15,11 @@ import {
   Lightbulb,
   FileQuestion,
   AlertCircle,
-  Loader2,
   Trash2,
   ShieldCheck,
   Sparkles,
-  Clock,
   Square,
+  Loader2,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import api from "@/lib/api";
@@ -47,6 +46,7 @@ export default function AIAssistantPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isTakingAWhile, setIsTakingAWhile] = useState(false);
   const messageEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -174,8 +174,13 @@ export default function AIAssistantPage() {
     setMessages((prev) => [...prev, userMessage, loadingMessage]);
     setInput("");
     setIsLoading(true);
+    setIsTakingAWhile(false);
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
+    const slowResponseTimer = setTimeout(
+      () => setIsTakingAWhile(true),
+      15000,
+    );
 
     try {
       // Different payload for different endpoints
@@ -253,6 +258,8 @@ export default function AIAssistantPage() {
         });
       }
     } finally {
+      clearTimeout(slowResponseTimer);
+      setIsTakingAWhile(false);
       setIsLoading(false);
       abortControllerRef.current = null;
     }
@@ -291,10 +298,6 @@ export default function AIAssistantPage() {
               <Badge variant="outline" className="gap-1">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Monitored
-              </Badge>
-              <Badge variant="outline" className="gap-1">
-                <Clock className="h-3.5 w-3.5" />
-                90s timeout
               </Badge>
             </div>
           </div>
@@ -367,9 +370,17 @@ export default function AIAssistantPage() {
                       }`}
                     >
                       {message.isLoading ? (
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Menganalisis permintaan...</span>
+                        <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+                          <div className="flex items-center gap-2">
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            <span>Menganalisis permintaan...</span>
+                          </div>
+                          {isTakingAWhile && (
+                            <span className="pl-6 text-xs">
+                              Pertanyaan ini butuh waktu lebih lama dari
+                              biasanya, masih diproses.
+                            </span>
+                          )}
                         </div>
                       ) : (
                         renderMessage(message)

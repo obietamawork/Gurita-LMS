@@ -219,6 +219,7 @@ function App() {
             <Route path="/auditor/ids" element={<IDSCenterPage />} />
             <Route path="/auditor/logs" element={<SecurityLogsPage />} />
             <Route path="/auditor/sessions" element={<ActiveSessionsPage />} />
+            <Route path="/admin/audit-logs" element={<AuditLogsPage />} />
           </Route>
 
           {/* Admin Routes */}
@@ -238,7 +239,6 @@ function App() {
               element={<TeachersManagementPage />}
             />
             <Route path="/admin/classes" element={<ClassManagementPage />} />
-            <Route path="/admin/audit-logs" element={<AuditLogsPage />} />
             <Route path="/admin/ai-logs" element={<AILogsPage />} />
           </Route>
 

@@ -32,6 +32,7 @@ interface StudentStats {
 interface CourseProgress {
   id: string;
   title: string;
+  description?: string;
   thumbnail?: string;
   teacher_name: string;
   progress_percentage: number;
@@ -110,6 +111,7 @@ export default function StudentDashboardPage() {
           return {
             id: String(course.id),
             title: course.title || "Untitled Course",
+            description: course.short_description || course.description || "",
             thumbnail: course.thumbnail,
             teacher_name: course.teacher?.name || "-",
             progress_percentage: Number.isFinite(progress) ? progress : 0,
@@ -215,7 +217,7 @@ export default function StudentDashboardPage() {
             <BookOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {stats?.in_progress_courses}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -231,7 +233,7 @@ export default function StudentDashboardPage() {
             <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {stats?.total_lessons_completed}
             </div>
             <p className="text-xs text-muted-foreground">+5 minggu ini</p>
@@ -243,7 +245,7 @@ export default function StudentDashboardPage() {
             <Target className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {stats?.total_quizzes_taken}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -259,10 +261,14 @@ export default function StudentDashboardPage() {
             <Award className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-500">
+            <div className="text-2xl font-bold font-data text-green-500">
               {stats?.completed_courses}
             </div>
-            <p className="text-xs text-muted-foreground">Sertifikat tersedia</p>
+            <p className="text-xs text-muted-foreground">
+              {stats?.completed_courses
+                ? "Kursus telah diselesaikan"
+                : "Belum ada kursus selesai"}
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -290,6 +296,7 @@ export default function StudentDashboardPage() {
                 <CourseSummaryCard
                   key={course.id}
                   title={course.title}
+                  description={course.description}
                   teacherName={course.teacher_name}
                   thumbnail={course.thumbnail}
                   classroomNames={course.classroom_names}

@@ -72,7 +72,12 @@ class AuditLog
                 'new_values' => $this->sanitizeRequestData($request->all()),
                 'ip_address' => $request->ip(),
                 'user_agent' => mb_substr($request->userAgent() ?? '', 0, 255),
-                'created_at' => now(),
+                // audit.activity_logs.created_at is `timestamp with time
+                // zone`. Binding a bare Asia/Jakarta wall-clock string here
+                // gets misread by Postgres as UTC (server session tz=UTC),
+                // storing the row 7 hours in the future. Convert explicitly
+                // to UTC so the stored instant is unambiguous.
+                'created_at' => now()->utc(),
             ];
 
             // Insert into audit schema

@@ -45,6 +45,7 @@ const teacherNavigation = [
 // Auditor navigation - Security focused
 const auditorNavigation = [
   { name: "IDS Center", href: "/auditor/ids", icon: Siren },
+  { name: "Log Aktivitas", href: "/admin/audit-logs", icon: ClipboardList },
   { name: "Log Keamanan", href: "/auditor/logs", icon: FileText },
   { name: "Sesi Aktif", href: "/auditor/sessions", icon: Activity },
 ];
@@ -59,12 +60,10 @@ const studentNavigation = [
 const adminNavigation = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Kursus", href: "/admin/courses", icon: BookOpen },
-  { name: "IDS Center", href: "/auditor/ids", icon: Siren },
   { name: "Kelola Pengguna", href: "/admin/users", icon: Users },
   { name: "Kelola Siswa", href: "/admin/students", icon: GraduationCap },
   { name: "Kelola Guru", href: "/admin/teachers", icon: UserRoundCheck },
   { name: "Kelola Kelas", href: "/admin/classes", icon: FolderOpen },
-  { name: "Log Aktivitas", href: "/admin/audit-logs", icon: ClipboardList },
 ];
 
 export default function DashboardLayout() {
@@ -147,10 +146,10 @@ export default function DashboardLayout() {
                   key={item.name}
                   to={item.href}
                   className={cn(
-                    "flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                    "flex items-center px-3 py-2 rounded-full text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "hover:bg-muted",
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-foreground/80 hover:bg-accent hover:text-accent-foreground",
                   )}
                   onClick={() => setSidebarOpen(false)}
                 >
@@ -173,10 +172,10 @@ export default function DashboardLayout() {
                   key={item.name}
                   to={item.href}
                   className={cn(
-                    "flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                    "flex items-center px-3 py-2 rounded-full text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "hover:bg-muted",
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-foreground/80 hover:bg-accent hover:text-accent-foreground",
                   )}
                   onClick={() => setSidebarOpen(false)}
                 >

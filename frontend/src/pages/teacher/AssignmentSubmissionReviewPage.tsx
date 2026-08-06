@@ -167,7 +167,7 @@ export default function AssignmentSubmissionReviewPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Review Tugas</h1>
+            <h1 className="text-2xl font-bold font-data">Review Tugas</h1>
             <p className="text-sm text-muted-foreground">
               {submission.assignment.title} - {submission.student.name}
             </p>

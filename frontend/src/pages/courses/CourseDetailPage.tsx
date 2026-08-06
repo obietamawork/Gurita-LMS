@@ -171,7 +171,7 @@ export default function CourseDetailPage() {
   if (!course) {
     return (
       <div className="container py-8 text-center">
-        <h1 className="text-2xl font-bold mb-4">
+        <h1 className="text-2xl font-bold font-data mb-4">
           Mata Pelajaran Tidak Ditemukan
         </h1>
         <Button onClick={() => navigate("/courses")}>Kembali</Button>

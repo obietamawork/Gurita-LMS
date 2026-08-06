@@ -212,7 +212,7 @@ export default function AuditorDashboardPage() {
       case "medium":
         return "bg-yellow-500 text-black";
       case "low":
-        return "bg-blue-500 text-white";
+        return "bg-teal text-teal-foreground";
       default:
         return "bg-gray-500 text-white";
     }
@@ -298,19 +298,19 @@ export default function AuditorDashboardPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div className="bg-white/10 rounded-lg p-3">
-                <p className="text-2xl font-bold">{stats?.threats_blocked}</p>
+                <p className="text-2xl font-bold font-data">{stats?.threats_blocked}</p>
                 <p className="text-xs text-white/80">Threats Blocked</p>
               </div>
               <div className="bg-white/10 rounded-lg p-3">
-                <p className="text-2xl font-bold">{stats?.blocked_ips}</p>
+                <p className="text-2xl font-bold font-data">{stats?.blocked_ips}</p>
                 <p className="text-xs text-white/80">Blocked IPs</p>
               </div>
               <div className="bg-white/10 rounded-lg p-3">
-                <p className="text-2xl font-bold">{stats?.active_sessions}</p>
+                <p className="text-2xl font-bold font-data">{stats?.active_sessions}</p>
                 <p className="text-xs text-white/80">Active Sessions</p>
               </div>
               <div className="bg-white/10 rounded-lg p-3">
-                <p className="text-2xl font-bold">{stats?.pending_reviews}</p>
+                <p className="text-2xl font-bold font-data">{stats?.pending_reviews}</p>
                 <p className="text-xs text-white/80">Pending Reviews</p>
               </div>
             </div>
@@ -326,7 +326,7 @@ export default function AuditorDashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {stats?.total_users.toLocaleString()}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -343,7 +343,7 @@ export default function AuditorDashboardPage() {
             <Lock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-500">
+            <div className="text-2xl font-bold font-data text-orange-500">
               {stats?.failed_logins_today}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -360,7 +360,7 @@ export default function AuditorDashboardPage() {
             <AlertTriangle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-500">
+            <div className="text-2xl font-bold font-data text-red-500">
               {stats?.suspicious_activities}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -375,7 +375,7 @@ export default function AuditorDashboardPage() {
             <Globe className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats?.blocked_ips}</div>
+            <div className="text-2xl font-bold font-data">{stats?.blocked_ips}</div>
             <p className="text-xs text-muted-foreground">IP address diblokir</p>
           </CardContent>
         </Card>
@@ -408,7 +408,7 @@ export default function AuditorDashboardPage() {
                     <Activity className="h-4 w-4 text-gray-500" />
                   )}
                 </div>
-                <p className="text-2xl font-bold">{threat.count}</p>
+                <p className="text-2xl font-bold font-data">{threat.count}</p>
                 <p
                   className={`text-xs ${threat.trend === "up" ? "text-red-500" : threat.trend === "down" ? "text-green-500" : "text-gray-500"}`}
                 >

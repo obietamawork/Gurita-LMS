@@ -77,13 +77,13 @@ export default function AuditLogsPage() {
       case "login":
         return <LogIn className="h-4 w-4 text-green-500" />;
       case "logout":
-        return <LogOut className="h-4 w-4 text-blue-500" />;
+        return <LogOut className="h-4 w-4 text-teal" />;
       case "login_failed":
         return <Shield className="h-4 w-4 text-red-500" />;
       case "created":
         return <Edit className="h-4 w-4 text-green-500" />;
       case "updated":
-        return <RefreshCw className="h-4 w-4 text-blue-500" />;
+        return <RefreshCw className="h-4 w-4 text-teal" />;
       case "deleted":
         return <Trash className="h-4 w-4 text-red-500" />;
       case "viewed":
@@ -107,7 +107,7 @@ export default function AuditLogsPage() {
         return <Badge variant="destructive">Login Gagal</Badge>;
       case "created":
         return (
-          <Badge variant="default" className="bg-blue-500">
+          <Badge variant="default" className="bg-teal text-teal-foreground">
             Dibuat
           </Badge>
         );
@@ -220,7 +220,7 @@ export default function AuditLogsPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold font-data text-green-600">
               {logs.filter((l) => l.action === "login").length}
             </div>
             <p className="text-sm text-muted-foreground">Login Berhasil</p>
@@ -228,7 +228,7 @@ export default function AuditLogsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-red-600">
+            <div className="text-2xl font-bold font-data text-red-600">
               {logs.filter((l) => l.action === "login_failed").length}
             </div>
             <p className="text-sm text-muted-foreground">Login Gagal</p>
@@ -236,7 +236,7 @@ export default function AuditLogsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold font-data text-teal">
               {
                 logs.filter((l) => ["created", "updated"].includes(l.action))
                   .length
@@ -247,7 +247,7 @@ export default function AuditLogsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold">{filteredLogs.length}</div>
+            <div className="text-2xl font-bold font-data">{filteredLogs.length}</div>
             <p className="text-sm text-muted-foreground">Total Log</p>
           </CardContent>
         </Card>

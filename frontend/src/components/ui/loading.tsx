@@ -162,9 +162,9 @@ export function StatusIndicator({
     },
     info: {
       icon: Info,
-      color: "text-blue-500",
-      bg: "bg-blue-50 dark:bg-blue-950",
-      border: "border-blue-200 dark:border-blue-800",
+      color: "text-teal",
+      bg: "bg-teal/10",
+      border: "border-teal/30",
     },
     loading: {
       icon: Loader2,

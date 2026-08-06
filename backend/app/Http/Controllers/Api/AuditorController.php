@@ -229,7 +229,16 @@ class AuditorController extends BaseController
   public function activeSessions(): JsonResponse
   {
     try {
-      // Use window function to get latest activity per user (more reliable than ->unique('user_id'))
+      // "Active" means the user's JWT session is still valid, not that they
+      // performed a mutating action recently: an auditor or admin who is
+      // only viewing pages (GET requests) never appears in audit.activity_logs
+      // (which the AuditLog middleware only writes for non-GET/sensitive
+      // requests). Source this from successful logins within the JWT TTL
+      // window instead, which reflects real presence regardless of whether
+      // the user has done anything besides browse.
+      $sessionWindowMinutes = (int) config('jwt.ttl', 60);
+
+      // Use window function to get latest login per user (more reliable than ->unique('user_id'))
       $sessions = DB::select("
         SELECT s.id, s.user_id, s.user_name, s.user_email,
                s.last_activity, s.ip_address, s.user_agent,
@@ -237,30 +246,30 @@ class AuditorController extends BaseController
                (s.ip_address != s.prev_ip AND s.prev_ip IS NOT NULL) OR
                (s.user_agent != s.prev_ua AND s.prev_ua IS NOT NULL) AS is_suspicious
         FROM (
-          SELECT al.id,
-                 al.user_id,
+          SELECT la.id,
+                 u.id AS user_id,
                  u.name AS user_name,
                  u.email AS user_email,
-                 al.created_at AS last_activity,
-                 COALESCE(al.ip_address::text, 'Unknown') AS ip_address,
-                 COALESCE(al.user_agent, 'Unknown') AS user_agent,
-                 LAG(al.ip_address::text) OVER (
-                   PARTITION BY al.user_id ORDER BY al.created_at
+                 la.created_at AS last_activity,
+                 COALESCE(la.ip_address::text, 'Unknown') AS ip_address,
+                 COALESCE(la.user_agent, 'Unknown') AS user_agent,
+                 LAG(la.ip_address::text) OVER (
+                   PARTITION BY la.email ORDER BY la.created_at
                  ) AS prev_ip,
-                 LAG(al.user_agent) OVER (
-                   PARTITION BY al.user_id ORDER BY al.created_at
+                 LAG(la.user_agent) OVER (
+                   PARTITION BY la.email ORDER BY la.created_at
                  ) AS prev_ua,
                  ROW_NUMBER() OVER (
-                   PARTITION BY al.user_id ORDER BY al.created_at DESC
+                   PARTITION BY la.email ORDER BY la.created_at DESC
                  ) AS rn
-          FROM audit.activity_logs al
-          JOIN users u ON al.user_id = u.id
-          WHERE al.user_id IS NOT NULL
-            AND al.created_at >= ?
+          FROM audit.login_attempts la
+          JOIN users u ON u.email = la.email
+          WHERE la.successful = true
+            AND la.created_at >= ?
         ) s
         WHERE s.rn = 1
         ORDER BY s.last_activity DESC
-      ", [now()->subMinutes(30)]);
+      ", [now()->subMinutes($sessionWindowMinutes)]);
 
       // Cast to collection for easier mapping
       $sessions = collect($sessions)->map(function ($session) {

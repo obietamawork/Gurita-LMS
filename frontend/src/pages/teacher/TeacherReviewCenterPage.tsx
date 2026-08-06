@@ -228,7 +228,7 @@ export default function TeacherReviewCenterPage() {
 
   const summaryTone = (label: string) => {
     if (label === "Tugas masuk") return "border-amber-200 bg-amber-50";
-    if (label === "Quiz review") return "border-blue-200 bg-blue-50";
+    if (label === "Quiz review") return "border-teal/30 bg-teal/10";
     return "bg-background";
   };
 
@@ -365,7 +365,7 @@ export default function TeacherReviewCenterPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="text-2xl font-bold font-data tracking-tight sm:text-3xl">
             Pusat Review
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -708,7 +708,7 @@ export default function TeacherReviewCenterPage() {
                                       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 bg-muted/20 px-4 py-3 transition-colors hover:bg-muted/40">
                                         <div className="flex flex-wrap items-center gap-2">
                                           {item.kind === "quiz" ? (
-                                            <FileQuestion className="h-4 w-4 text-blue-600" />
+                                            <FileQuestion className="h-4 w-4 text-teal" />
                                           ) : (
                                             <FileText className="h-4 w-4 text-amber-600" />
                                           )}

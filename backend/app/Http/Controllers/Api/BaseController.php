@@ -18,9 +18,20 @@ class BaseController extends Controller
             return null;
         }
         try {
-            return \Carbon\Carbon::parse($value, 'UTC')
-                ->setTimezone('Asia/Jakarta')
-                ->toIso8601String();
+            // Most `timestamp without time zone` columns in this app are
+            // written by Eloquent using Carbon::now() under APP_TIMEZONE, so
+            // the raw string is already Asia/Jakarta wall-clock (no offset
+            // suffix). A few columns are genuine `timestamp with time zone`
+            // (e.g. audit.activity_logs, DEFAULT CURRENT_TIMESTAMP) and come
+            // back with an explicit UTC offset. Only assume Asia/Jakarta when
+            // the string does not already carry its own offset.
+            $hasOffset = (bool) preg_match('/(Z|[+\-]\d{2}:?\d{2})$/', trim($value));
+
+            $carbon = $hasOffset
+                ? \Carbon\Carbon::parse($value)
+                : \Carbon\Carbon::parse($value, 'Asia/Jakarta');
+
+            return $carbon->setTimezone('Asia/Jakarta')->toIso8601String();
         } catch (\Throwable $e) {
             return $value;
         }

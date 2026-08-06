@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -80,7 +81,7 @@ const badgeClassBySeverity: Record<string, string> = {
   critical: "bg-red-600 text-white",
   high: "bg-orange-500 text-white",
   medium: "bg-yellow-500 text-black",
-  low: "bg-blue-500 text-white",
+  low: "bg-teal text-teal-foreground",
 };
 
 export default function IDSCenterPage() {
@@ -681,6 +682,14 @@ export default function IDSCenterPage() {
         </Button>
       </div>
 
+      <Tabs defaultValue="overview" className="space-y-6">
+        <TabsList>
+          <TabsTrigger value="overview">Ringkasan</TabsTrigger>
+          <TabsTrigger value="triage">Triase Cepat</TabsTrigger>
+          <TabsTrigger value="queue">Antrean & Riwayat</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card className="overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b bg-muted/20 pb-3">
@@ -968,6 +977,17 @@ export default function IDSCenterPage() {
         </CardContent>
       </Card>
 
+      {!loading && summary.open_alerts === 0 && (
+        <Card className="border-green-200 bg-green-50/50 dark:bg-green-950/20 dark:border-green-900">
+          <CardContent className="pt-6 text-sm flex items-center gap-2 text-green-700 dark:text-green-300">
+            <ShieldCheck className="h-5 w-5" />
+            Tidak ada alert IDS terbuka saat ini.
+          </CardContent>
+        </Card>
+      )}
+        </TabsContent>
+
+        <TabsContent value="triage" className="space-y-6">
       <Card className="overflow-hidden">
         <CardHeader className="border-b bg-muted/20">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -1084,7 +1104,9 @@ export default function IDSCenterPage() {
           )}
         </CardContent>
       </Card>
+        </TabsContent>
 
+        <TabsContent value="queue" className="space-y-6">
       <Card>
         <CardHeader>
           <CardTitle>IDS Action Logs (Immutable)</CardTitle>
@@ -1591,15 +1613,8 @@ export default function IDSCenterPage() {
           </div>
         </CardContent>
       </Card>
-
-      {!loading && summary.open_alerts === 0 && (
-        <Card className="border-green-200 bg-green-50/50 dark:bg-green-950/20 dark:border-green-900">
-          <CardContent className="pt-6 text-sm flex items-center gap-2 text-green-700 dark:text-green-300">
-            <ShieldCheck className="h-5 w-5" />
-            Tidak ada alert IDS terbuka saat ini.
-          </CardContent>
-        </Card>
-      )}
+        </TabsContent>
+      </Tabs>
 
       <Dialog
         open={mitigationDialogOpen}

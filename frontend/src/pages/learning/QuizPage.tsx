@@ -294,7 +294,7 @@ export default function QuizPage() {
                   result.grading_status === "pending_teacher_review";
 
                 const cardClass = isPendingEssay
-                  ? "bg-blue-50 border-blue-200"
+                  ? "bg-teal/10 border-teal/30"
                   : answer?.isCorrect
                     ? "bg-green-50 border-green-200"
                     : "bg-red-50 border-red-200";
@@ -306,7 +306,7 @@ export default function QuizPage() {
                   >
                     <div className="flex items-start gap-2">
                       {isPendingEssay ? (
-                        <Clock className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                        <Clock className="h-5 w-5 text-teal shrink-0 mt-0.5" />
                       ) : answer?.isCorrect ? (
                         <CheckCircle className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
                       ) : (
@@ -321,7 +321,7 @@ export default function QuizPage() {
                           <span
                             className={
                               isPendingEssay
-                                ? "text-blue-700"
+                                ? "text-teal"
                                 : answer?.isCorrect
                                   ? "text-green-700"
                                   : "text-red-700"
@@ -502,8 +502,8 @@ export default function QuizPage() {
       </div>
 
       {submitting && (
-        <Card className="border-blue-200 bg-blue-50">
-          <CardContent className="py-3 text-sm text-blue-800">
+        <Card className="border-teal/30 bg-teal/10">
+          <CardContent className="py-3 text-sm text-teal">
             {hasEssay
               ? "Jawaban sedang dikirim dan esai sedang dinilai AI. Tetap di halaman ini sampai hasil muncul."
               : "Jawaban sedang dikirim. Tetap di halaman ini sampai hasil muncul."}

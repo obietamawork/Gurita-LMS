@@ -1,50 +1,104 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibmplexmono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibmplexmono-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibmplexmono-600.woff2") format("woff2");
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /*
+      Deep-sea ink & brass — the "Gurita" (octopus) identity: an ink-teal
+      anchor with a warm brass accent for aspiration ("cita"), grounded in
+      SMK Negeri 1 Sragen's vocational-craft context. Named anchors below;
+      every shadcn slot derives from these so the identity cascades through
+      every shared component automatically.
+    */
+    --ink-900: 192 62% 13%; /* #0c2c33 deep ocean ink */
+    --ink-700: 190 50% 21%; /* #17454f secondary ink */
+    --teal-500: 187 55% 39%; /* #2c8c99 tentacle teal */
+    --brass-500: 33 57% 51%; /* #c98a3b aspiration brass */
+    --paper-50: 40 27% 97%; /* #f8f6f0 warm paper */
+    --ink-50: 182 22% 95%; /* #eef4f4 pale ink tint */
+
+    --background: var(--paper-50);
+    --foreground: 200 32% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 200 32% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    --popover-foreground: 200 32% 11%;
+    --primary: var(--ink-900);
+    --primary-foreground: 40 27% 97%;
+    --secondary: var(--ink-50);
+    --secondary-foreground: var(--ink-900);
+    --muted: 40 16% 93%;
+    --muted-foreground: 200 14% 40%;
+    --accent: 33 48% 93%;
+    --accent-foreground: var(--ink-900);
+    --destructive: 3 72% 48%;
+    --destructive-foreground: 40 27% 97%;
+    --border: 40 16% 87%;
+    --input: 40 16% 87%;
+    --ring: var(--teal-500);
+    --brass: var(--brass-500);
+    --brass-foreground: 200 32% 11%;
+    --teal: var(--teal-500);
+    --teal-foreground: 40 27% 97%;
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --background: 200 34% 7%;
+    --foreground: 40 20% 94%;
+    --card: 199 32% 10%;
+    --card-foreground: 40 20% 94%;
+    --popover: 199 32% 10%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 187 55% 55%;
+    --primary-foreground: 200 34% 9%;
+    --secondary: 199 28% 15%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 199 28% 15%;
+    --muted-foreground: 200 12% 65%;
+    --accent: 33 40% 20%;
+    --accent-foreground: 40 20% 94%;
+    --destructive: 3 68% 55%;
+    --destructive-foreground: 40 20% 94%;
+    --border: 199 28% 18%;
+    --input: 199 28% 18%;
+    --ring: 33 57% 55%;
+    --brass: 33 57% 58%;
+    --brass-foreground: 200 34% 9%;
+    --teal: 187 55% 58%;
+    --teal-foreground: 200 34% 9%;
   }
 }
 
@@ -77,8 +131,10 @@
   h2,
   h3,
   h4 {
-    @apply text-balance font-semibold tracking-normal;
-    line-height: 1.15;
+    @apply text-balance tracking-tight;
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
   }
 
   p,
@@ -95,10 +151,30 @@
   }
 
   ::selection {
-    @apply bg-primary/15 text-foreground;
+    background-color: hsl(var(--brass) / 0.25);
+    color: hsl(var(--foreground));
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+  }
+
+  .font-data {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
+      monospace;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ink-glow {
+    box-shadow:
+      0 1px 2px hsl(var(--ink-900) / 0.06),
+      0 8px 24px -12px hsl(var(--ink-900) / 0.25);
   }
 }

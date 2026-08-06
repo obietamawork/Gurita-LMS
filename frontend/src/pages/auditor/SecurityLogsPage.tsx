@@ -181,7 +181,7 @@ export default function SecurityLogsPage() {
       case "created":
         return "bg-green-500 text-white";
       case "updated":
-        return "bg-blue-500 text-white";
+        return "bg-teal text-teal-foreground";
       case "deleted":
         return "bg-red-500 text-white";
       case "login":

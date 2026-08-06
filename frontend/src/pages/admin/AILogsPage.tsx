@@ -372,7 +372,7 @@ export default function AILogsPage() {
             <Bot className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {loading ? "..." : summary.total_today}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -388,7 +388,7 @@ export default function AILogsPage() {
             <ShieldAlert className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">
+            <div className="text-2xl font-bold font-data text-red-600">
               {loading ? "..." : summary.blocked_today}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -402,7 +402,7 @@ export default function AILogsPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-emerald-600">
+            <div className="text-2xl font-bold font-data text-emerald-600">
               {loading ? "..." : `${summary.success_rate}%`}
             </div>
             <p className="text-xs text-muted-foreground">

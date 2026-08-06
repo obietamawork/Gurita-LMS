@@ -170,13 +170,13 @@ export default function MyEnrollmentsPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold">{enrollments.length}</div>
+            <div className="text-2xl font-bold font-data">{enrollments.length}</div>
             <p className="text-sm text-muted-foreground">Total Kursus</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-blue-600">
+            <div className="text-2xl font-bold font-data text-teal">
               {activeCount}
             </div>
             <p className="text-sm text-muted-foreground">Sedang Dipelajari</p>
@@ -184,7 +184,7 @@ export default function MyEnrollmentsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold font-data text-green-600">
               {completedCount}
             </div>
             <p className="text-sm text-muted-foreground">Selesai</p>
@@ -192,7 +192,7 @@ export default function MyEnrollmentsPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {enrollments.length > 0
                 ? Math.round(
                     enrollments.reduce(
@@ -252,7 +252,7 @@ export default function MyEnrollmentsPage() {
                       Selesai
                     </Badge>
                   ) : (
-                    <Badge className="bg-blue-100 text-blue-800">
+                    <Badge className="bg-teal/10 text-teal">
                       <PlayCircle className="mr-1 h-3 w-3" />
                       Sedang Belajar
                     </Badge>

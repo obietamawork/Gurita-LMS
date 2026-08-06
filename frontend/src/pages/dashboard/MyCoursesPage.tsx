@@ -199,13 +199,13 @@ export default function MyCoursesPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold">{courses.length}</div>
+            <div className="text-2xl font-bold font-data">{courses.length}</div>
             <p className="text-sm text-muted-foreground">Total Kursus</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold font-data text-green-600">
               {courses.filter((c) => c.status === "published").length}
             </div>
             <p className="text-sm text-muted-foreground">Published</p>
@@ -213,7 +213,7 @@ export default function MyCoursesPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-yellow-600">
+            <div className="text-2xl font-bold font-data text-yellow-600">
               {courses.filter((c) => c.status === "draft").length}
             </div>
             <p className="text-sm text-muted-foreground">Draft</p>
@@ -221,7 +221,7 @@ export default function MyCoursesPage() {
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {courses.reduce(
                 (acc, c) => acc + (Number(c.students_count) || 0),
                 0,

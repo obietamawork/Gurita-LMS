@@ -46,6 +46,10 @@ class SanitizeInput
     // Fields that should preserve plain text symbols (e.g. <href>)
     // and only remove null bytes / control chars.
     $plainTextFields = [
+      'title',
+      'name',
+      'short_description',
+      'instructions',
       'question',
       'question_text',
       'correct_answer',

@@ -186,7 +186,7 @@ export default function ActiveSessionsPage() {
       case "admin":
         return "bg-red-500 text-white";
       case "teacher":
-        return "bg-blue-500 text-white";
+        return "bg-teal text-teal-foreground";
       case "student":
         return "bg-green-500 text-white";
       case "auditor":
@@ -252,7 +252,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Total Active</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats?.total_active}</div>
+            <div className="text-2xl font-bold font-data">{stats?.total_active}</div>
           </CardContent>
         </Card>
         <Card>
@@ -260,7 +260,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Admin</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-500">
+            <div className="text-2xl font-bold font-data text-red-500">
               {stats?.admin_sessions}
             </div>
           </CardContent>
@@ -270,7 +270,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Teacher</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-500">
+            <div className="text-2xl font-bold font-data text-teal">
               {stats?.teacher_sessions}
             </div>
           </CardContent>
@@ -280,7 +280,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Student</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-500">
+            <div className="text-2xl font-bold font-data text-green-500">
               {stats?.student_sessions}
             </div>
           </CardContent>
@@ -290,7 +290,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Desktop</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold flex items-center gap-2">
+            <div className="text-2xl font-bold font-data flex items-center gap-2">
               <Monitor className="h-5 w-5" />
               {stats?.desktop_sessions}
             </div>
@@ -301,7 +301,7 @@ export default function ActiveSessionsPage() {
             <CardTitle className="text-sm font-medium">Mobile</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold flex items-center gap-2">
+            <div className="text-2xl font-bold font-data flex items-center gap-2">
               <Smartphone className="h-5 w-5" />
               {stats?.mobile_sessions}
             </div>

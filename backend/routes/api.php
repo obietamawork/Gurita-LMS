@@ -138,7 +138,6 @@ Route::prefix('v1')->group(function () {
             Route::patch('/users/{id}/status', [AdminController::class, 'updateUserStatus']);
             Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
             Route::get('/analytics', [AdminController::class, 'analytics']);
-            Route::get('/audit-logs', [AdminController::class, 'auditLogs']);
             Route::get('/ai-logs', [AdminController::class, 'aiLogs']);
 
             // Class Management (Kelas, Jurusan, Tahun Ajaran)
@@ -268,6 +267,11 @@ Route::prefix('v1')->group(function () {
             Route::get('/security-stats', [AuditorController::class, 'dashboardStats']);
             Route::get('/security-events', [AuditorController::class, 'securityLogs']);
             Route::get('/active-sessions', [AuditorController::class, 'activeSessions']);
+        });
+
+        // Activity log audit trail: accessible to admin and auditor alike.
+        Route::middleware(['role:auditor,admin'])->group(function () {
+            Route::get('/admin/audit-logs', [AdminController::class, 'auditLogs']);
         });
     });
 });

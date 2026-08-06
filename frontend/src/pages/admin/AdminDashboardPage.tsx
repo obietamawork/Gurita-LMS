@@ -179,7 +179,7 @@ export default function AdminDashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {loading ? "..." : stats?.totalUsers ?? 0}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -202,7 +202,7 @@ export default function AdminDashboardPage() {
             <BookOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {loading ? "..." : stats?.totalCourses ?? 0}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -229,7 +229,7 @@ export default function AdminDashboardPage() {
             <Bot className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {loading ? "..." : stats?.aiRequestsToday ?? 0}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -254,7 +254,7 @@ export default function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <div
-              className={`text-2xl font-bold ${(stats?.securityAlerts ?? 0) > 0 ? "text-red-600" : "text-green-600"}`}
+              className={`text-2xl font-bold font-data ${(stats?.securityAlerts ?? 0) > 0 ? "text-red-600" : "text-green-600"}`}
             >
               {loading ? "..." : stats?.securityAlerts ?? 0}
             </div>

@@ -53,3 +53,4 @@ Thumbs.db
 .vscode/
 .agents/
 .clinerules/
+.playwright-mcp/

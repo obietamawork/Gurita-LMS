@@ -154,7 +154,7 @@ export default function DashboardPage() {
             <BookOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {isTeacher
                 ? teacherStats.totalCourses
                 : studentStats.activeCourses}
@@ -176,7 +176,7 @@ export default function DashboardPage() {
             )}
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {isTeacher
                 ? teacherStats.totalStudents
                 : `${studentStats.avgProgress}%`}
@@ -194,7 +194,7 @@ export default function DashboardPage() {
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {isTeacher
                 ? teacherStats.pendingTasks
                 : studentStats.pendingTasks}
@@ -212,7 +212,7 @@ export default function DashboardPage() {
             <Award className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-bold font-data">
               {isTeacher
                 ? teacherStats.certificates
                 : studentStats.certificates}

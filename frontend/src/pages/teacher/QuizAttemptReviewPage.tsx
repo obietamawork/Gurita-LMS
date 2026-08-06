@@ -223,7 +223,7 @@ export default function QuizAttemptReviewPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Review Kuis</h1>
+            <h1 className="text-2xl font-bold font-data">Review Kuis</h1>
             <p className="text-muted-foreground">
               {attempt.quiz.title} - {attempt.student.name}
             </p>
@@ -258,9 +258,9 @@ export default function QuizAttemptReviewPage() {
                       {objectiveWrong}
                     </p>
                   </div>
-                  <div className="rounded-md border bg-blue-50 px-3 py-2">
+                  <div className="rounded-md border bg-teal/10 px-3 py-2">
                     <p className="text-muted-foreground">Esai</p>
-                    <p className="text-lg font-semibold text-blue-700">
+                    <p className="text-lg font-semibold text-teal">
                       {essayCount}
                     </p>
                   </div>
@@ -332,7 +332,7 @@ export default function QuizAttemptReviewPage() {
                     )}
                   </div>
                   {answer.feedback && (
-                    <div className="border-t bg-blue-50/60 px-4 py-3 text-xs text-blue-900">
+                    <div className="border-t bg-teal/10 px-4 py-3 text-xs text-teal">
                       <span className="font-medium">Catatan AI:</span>{" "}
                       {answer.feedback}
                     </div>
