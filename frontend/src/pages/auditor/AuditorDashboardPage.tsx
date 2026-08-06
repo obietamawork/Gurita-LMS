@@ -6,7 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,7 +19,6 @@ import {
   Search,
   RefreshCw,
   Download,
-  Filter,
   TrendingUp,
   TrendingDown,
   Clock,
@@ -28,7 +26,6 @@ import {
   ShieldAlert,
   ShieldCheck,
   Globe,
-  Server,
 } from "lucide-react";
 import { DashboardSkeleton } from "@/components/ui/skeleton";
 import api from "@/lib/api";
@@ -194,7 +191,7 @@ export default function AuditorDashboardPage() {
           percentage_change: 0,
         },
       ]);
-    } catch (error) {
+    } catch {
       setStats(EMPTY_STATS);
       setEvents([]);
       setThreats([]);

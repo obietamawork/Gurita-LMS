@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Home, ArrowLeft, RefreshCw, ShieldX } from "lucide-react";
+import { Home, ArrowLeft, ShieldX } from "lucide-react";
 
 export default function ForbiddenPage() {
   return (

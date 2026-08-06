@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   BarChart3,
   BookOpen,
-  CheckCircle2,
   Edit,
   FileQuestion,
   FileText,

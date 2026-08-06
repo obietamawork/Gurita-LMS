@@ -12,7 +12,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import {
   ArrowLeft,
   Clock,
@@ -53,7 +52,7 @@ interface Submission {
 }
 
 export default function AssignmentPage() {
-  const { courseId, assignmentId } = useParams<{
+  const { assignmentId } = useParams<{
     courseId: string;
     assignmentId: string;
   }>();

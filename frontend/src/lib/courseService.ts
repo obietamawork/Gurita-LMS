@@ -339,7 +339,7 @@ const courseService = {
     await api.delete(`/courses/${courseId}/modules/${moduleId}`);
   },
 
-  async reorderModules(courseId: string, moduleIds: string[]): Promise<void> {
+  async reorderModules(_courseId: string, _moduleIds: string[]): Promise<void> {
     unsupportedBackendRoute("Module reordering");
   },
 
@@ -385,7 +385,7 @@ const courseService = {
     return response.data.data;
   },
 
-  async markLessonIncomplete(lessonId: string): Promise<LessonProgress> {
+  async markLessonIncomplete(_lessonId: string): Promise<LessonProgress> {
     return unsupportedBackendRoute("Marking lessons incomplete");
   },
 
@@ -393,7 +393,7 @@ const courseService = {
   // Quizzes
   // =====================
 
-  async getQuizzes(moduleId: string): Promise<Quiz[]> {
+  async getQuizzes(_moduleId: string): Promise<Quiz[]> {
     return unsupportedBackendRoute("Module quiz listing");
   },
 
@@ -405,7 +405,7 @@ const courseService = {
   },
 
   async createQuiz(
-    data: Partial<Quiz> & {
+    _data: Partial<Quiz> & {
       module_id: string;
       questions?: Partial<QuizQuestion>[];
     },
@@ -413,11 +413,11 @@ const courseService = {
     return unsupportedBackendRoute("Quiz creation through courseService");
   },
 
-  async updateQuiz(quizId: string, data: Partial<Quiz>): Promise<Quiz> {
+  async updateQuiz(_quizId: string, _data: Partial<Quiz>): Promise<Quiz> {
     return unsupportedBackendRoute("Quiz update through courseService");
   },
 
-  async deleteQuiz(quizId: string): Promise<void> {
+  async deleteQuiz(_quizId: string): Promise<void> {
     unsupportedBackendRoute("Quiz deletion through courseService");
   },
 
@@ -436,7 +436,7 @@ const courseService = {
     return response.data.data;
   },
 
-  async getQuizAttempts(quizId: string): Promise<QuizAttempt[]> {
+  async getQuizAttempts(_quizId: string): Promise<QuizAttempt[]> {
     return unsupportedBackendRoute("Quiz attempt listing by quiz");
   },
 
@@ -449,41 +449,41 @@ const courseService = {
   // Assignments
   // =====================
 
-  async getAssignments(moduleId: string): Promise<Assignment[]> {
+  async getAssignments(_moduleId: string): Promise<Assignment[]> {
     return unsupportedBackendRoute("Module assignment listing");
   },
 
-  async getAssignment(assignmentId: string): Promise<Assignment> {
+  async getAssignment(_assignmentId: string): Promise<Assignment> {
     return unsupportedBackendRoute("Assignment lookup by assignment id");
   },
 
   async createAssignment(
-    data: Partial<Assignment> & { module_id: string },
+    _data: Partial<Assignment> & { module_id: string },
   ): Promise<Assignment> {
     return unsupportedBackendRoute("Assignment creation through courseService");
   },
 
   async updateAssignment(
-    assignmentId: string,
-    data: Partial<Assignment>,
+    _assignmentId: string,
+    _data: Partial<Assignment>,
   ): Promise<Assignment> {
     return unsupportedBackendRoute("Assignment update through courseService");
   },
 
-  async deleteAssignment(assignmentId: string): Promise<void> {
+  async deleteAssignment(_assignmentId: string): Promise<void> {
     unsupportedBackendRoute("Assignment deletion through courseService");
   },
 
   async submitAssignment(
-    assignmentId: string,
-    data: { content?: string; file?: File },
+    _assignmentId: string,
+    _data: { content?: string; file?: File },
   ): Promise<Submission> {
     return unsupportedBackendRoute("Assignment submission by assignment id");
   },
 
   async getSubmissions(
-    assignmentId: string,
-    params?: { page?: number },
+    _assignmentId: string,
+    _params?: { page?: number },
   ): Promise<
     PaginatedResponse<
       Submission & { user: { id: string; name: string; email: string } }
@@ -495,8 +495,8 @@ const courseService = {
   },
 
   async gradeSubmission(
-    submissionId: string,
-    data: { score: number; feedback?: string },
+    _submissionId: string,
+    _data: { score: number; feedback?: string },
   ): Promise<Submission> {
     return unsupportedBackendRoute("Assignment grading through courseService");
   },
@@ -514,7 +514,7 @@ const courseService = {
   // Progress & Stats
   // =====================
 
-  async getCourseProgress(courseId: string): Promise<{
+  async getCourseProgress(_courseId: string): Promise<{
     total_lessons: number;
     completed_lessons: number;
     progress_percentage: number;
@@ -523,7 +523,7 @@ const courseService = {
     return unsupportedBackendRoute("Course progress summary");
   },
 
-  async getCourseStats(courseId: string): Promise<{
+  async getCourseStats(_courseId: string): Promise<{
     enrolled_count: number;
     completed_count: number;
     average_progress: number;

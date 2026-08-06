@@ -62,6 +62,7 @@ interface CourseDetail {
 export default function CourseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated, user } = useAuth();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -179,7 +180,6 @@ export default function CourseDetailPage() {
     );
   }
 
-  const location = useLocation();
   const navigateBack = () => {
     // Prefer router history when there is at least one entry from this session.
     if (window.history.state && window.history.state.idx > 0) {

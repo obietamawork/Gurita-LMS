@@ -26,7 +26,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  Shield,
   Search,
   Download,
   RefreshCw,
@@ -163,7 +162,7 @@ export default function SecurityLogsPage() {
             total: responseData?.total || 0,
           },
       );
-    } catch (error) {
+    } catch {
       setLogs([]);
       setPagination({
         current_page: 1,

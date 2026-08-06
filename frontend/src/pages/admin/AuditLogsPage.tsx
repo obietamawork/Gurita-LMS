@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/select";
 import {
   Search,
-  Filter,
   Download,
   Loader2,
   LogIn,
@@ -65,7 +64,7 @@ export default function AuditLogsPage() {
       });
       const data = response.data?.data || [];
       setLogs(Array.isArray(data) ? data : []);
-    } catch (error) {
+    } catch {
       setLogs([]);
     } finally {
       setLoading(false);

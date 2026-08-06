@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   BookOpen,
-  CheckCircle2,
   ChevronDown,
   ClipboardList,
   Edit,

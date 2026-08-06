@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Home, WifiOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { RefreshCw, WifiOff } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export default function OfflinePage() {

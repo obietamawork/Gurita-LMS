@@ -15,7 +15,6 @@ export function useSecurityStats() {
   const [stats, setStats] = useState<SecurityStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const { toast } = useToast();
 
   const fetchStats = useCallback(async () => {
     setIsLoading(true);

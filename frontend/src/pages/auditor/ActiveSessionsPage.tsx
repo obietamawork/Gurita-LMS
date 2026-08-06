@@ -27,14 +27,13 @@ import {
   Smartphone,
   Laptop,
   LogOut,
-  Shield,
   Activity,
   MapPin,
   AlertTriangle,
 } from "lucide-react";
 import { TableSkeleton } from "@/components/ui/skeleton";
 import api from "@/lib/api";
-import { toWIB, toWIBTime } from "@/lib/utils";
+import { toWIBTime } from "@/lib/utils";
 
 interface ActiveSession {
   id: string;
@@ -162,7 +161,7 @@ export default function ActiveSessionsPage() {
           (s) => s.device_type !== "desktop",
         ).length,
       });
-    } catch (error) {
+    } catch {
       setSessions([]);
       setStats(EMPTY_STATS);
     } finally {

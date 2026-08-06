@@ -27,7 +27,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   User,
-  Mail,
   Shield,
   Key,
   Smartphone,
@@ -242,7 +241,7 @@ export default function ProfilePage() {
       setName(data.name);
       setEmail(data.email);
       setPhone(data.phone || "");
-    } catch (error) {
+    } catch {
       // Use auth context user as fallback
       if (user) {
         setProfile({

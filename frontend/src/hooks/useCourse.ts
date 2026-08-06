@@ -3,13 +3,10 @@ import courseService, {
   Course,
   Module,
   Lesson,
-  Quiz,
   QuizAttempt,
   QuizQuestion,
-  Assignment,
   Enrollment,
   CourseListParams,
-  PaginatedResponse,
 } from "../lib/courseService";
 import { ApiRequestError } from "../lib/api";
 import { usePagination } from "./useAuth";

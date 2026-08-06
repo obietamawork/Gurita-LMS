@@ -145,7 +145,7 @@ export default function AdminDashboardPage() {
             .slice(0, 5),
         );
       }
-    } catch (error) {
+    } catch {
       setStats(FALLBACK_STATS);
       setIdsSummary(FALLBACK_IDS);
       setAiSummary(AI_FALLBACK);
