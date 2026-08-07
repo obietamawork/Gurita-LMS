@@ -4,6 +4,10 @@ This is the only Markdown file that must be read inside `docs/evidence/`.
 JSON, CSV, NDJSON, JUnit, and SBOM/scan files are immutable generated evidence,
 not project documentation.
 
+To regenerate or verify any table below from a clean checkout, see
+`REPRODUCE.md` — one entry command per table, pinned environment/model,
+seeds where applicable, and a SHA-256 checksum per canonical artifact.
+
 ## Primary Artifacts
 
 | Evidence | Canonical artifact |

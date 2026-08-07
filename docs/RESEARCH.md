@@ -73,9 +73,15 @@ immediately before submission.
 7. **Full thesis and role-based black-box validation.** Execute signed,
    dated admin/teacher/student/auditor scenarios, expert validation, user
    response, feasibility analysis, and reliability analysis.
-8. **Clean-room reproducibility package.** Add one entry command per final
-   table, pinned environment/model metadata, seeds, checksums, expected output,
-   data statement, and an independent clean-clone rerun.
+8. **Clean-room reproducibility package.** Complete as
+   `docs/evidence/REPRODUCE.md`: one entry command per final table, pinned
+   environment/model metadata, seeds where the pipeline is deterministic
+   (explicitly flagged where LLM sampling makes exact reproduction
+   impossible), a SHA-256 checksum per canonical artifact, expected output,
+   and a data statement. One table (ASVS traceability) was verified with a
+   live rerun; a true separate-clone rerun and the remaining
+   Docker/LLM-dependent tables are documented but not yet executed — still
+   open.
 9. **Related work and frozen manuscript.** Use a documented search protocol;
    compare secure LMS, web/hybrid IDS, LLM-SOC, explainable IDS,
    prompt-injection, and alert-management work; produce final figures and
