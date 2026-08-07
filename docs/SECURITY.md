@@ -16,7 +16,7 @@ Top 10 for LLM Applications.
 
 | Area | Implemented | Evidence boundary |
 | --- | --- | --- |
-| Authentication | JWT, expiry/blacklist, login throttling | Browser bearer-token storage remains a P0 design risk |
+| Authentication | JWT via httpOnly SameSite=Strict cookie, expiry/blacklist, login throttling | Browser bearer-token P0 resolved 2026-08-07 (was localStorage, JS-readable); production still needs the corresponding frontend redeploy |
 | Privileged access | Admin/auditor 2FA challenge plus step-up setup policy; teacher 2FA remains optional | Unconfigured required-role users may read their dashboard; privileged writes remain blocked until setup |
 | Authorization | Role middleware and controller ownership checks | Strong baseline; broader object-level testing remains |
 | Input/output | Validation, threat signatures, Markdown without raw HTML | Remaining HTML authoring paths need an allowlist contract |
@@ -44,15 +44,43 @@ Top 10 for LLM Applications.
 2. Do not reuse the current Git history for a public repository; it contains a
    historical OpenRouter-shaped secret. Create a fresh initial history after
    the repository safety check passes.
-3. Replace or further harden browser `localStorage` bearer-token storage.
-4. Expand ASVS verification: the inventory has 345 requirements, but only 9
+3. Expand ASVS verification: the inventory has 345 requirements, but only 9
    are verified and 16 partial.
-5. Prove production TLS, CORS, CSP, backup/restore, log retention, monitoring,
-   and incident response on the actual VPS.
-6. Uploaded files are validated by type and size but are not malware-scanned.
+4. **[Found 2026-08-07, live VPS check] No production backup routine exists.**
+   `/srv/gurita-backups` (the path `DEPLOYMENT.md` documents) does not exist on
+   the VPS; no crontab or systemd timer is scheduled. The only database dump
+   present is a manual one-off from 2026-07-29 (pre-PostgreSQL-upgrade
+   snapshot). Set up a scheduled `pg_dump` plus a tested restore into a
+   separate staging environment before calling backups operational, per
+   `DEPLOYMENT.md`'s own "Backup and Restore" section.
+5. **[Found 2026-08-07, fixed in repo, not yet deployed] Frontend security
+   headers were configured but never actually sent.** `frontend/nginx.conf`
+   set CSP/HSTS/X-Frame-Options/X-Content-Type-Options/Referrer-Policy/
+   Permissions-Policy at the `server` level, but nginx does not inherit
+   server-level `add_header` into a `location` block that defines its own
+   `add_header` — every location in that file sets `Cache-Control`, so none
+   of the security headers were ever inherited into any real response
+   (confirmed by curling the frontend container directly, bypassing Traefik).
+   Fixed by moving the headers into `frontend/security-headers.conf` and
+   `include`-ing it in each location; verified locally (headers now present
+   on `/` and `/assets/*`). The production VPS still serves the old image
+   until the next deploy.
+6. **[Found 2026-08-07] Stray `.env.production` copies on the VPS.** Two
+   `/tmp/gurita-*-backup-20260806/` directories from manual deploy sessions
+   contain real production secrets (`.env.production`, `.env.production.bak`).
+   File permissions are `600` (not world-readable), but they should not
+   persist outside the designated secrets location; delete once confirmed
+   unneeded.
+7. **[Found 2026-08-07] Backend security response headers are duplicated.**
+   Every response carries each of X-Content-Type-Options, X-Frame-Options,
+   Referrer-Policy, Permissions-Policy, and Strict-Transport-Security twice —
+   Traefik and the Laravel `SecurityHeaders` middleware both appear to apply
+   them. Currently harmless (identical values) but a latent drift risk if only
+   one side is updated later; identify and remove the redundant layer.
+8. Uploaded files are validated by type and size but are not malware-scanned.
    The unused `scan_for_malware` claim was removed; add a real scanner only
    after privacy, failure-mode, and VPS resource review.
-7. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
+9. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
    publishes fixes.
 
 ## Repository Safety

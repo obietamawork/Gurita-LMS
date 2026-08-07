@@ -194,13 +194,19 @@ IDS evidence. Do not delete them merely because they resemble one-off tests.
 
 ## Current Engineering Gaps
 
-- Frontend lint passes with zero errors but has 96 warnings.
-- No frontend unit-test suite currently exists.
+- Frontend lint passes with zero errors and 36 warnings (down from 96 as of
+  2026-08-07; remaining warnings are react-hooks/exhaustive-deps left
+  unresolved deliberately, and shadcn/ui react-refresh structural warnings).
+- Frontend unit/integration test suite exists (vitest + Testing Library, 23
+  tests as of 2026-08-07) but only covers the auth/session flow and route
+  guarding; most components and pages remain untested.
 - Some unused frontend service helpers retain deprecated or unsupported API
   shapes and should be removed or covered before reuse.
 - The AI service audit TODO must either forward authoritative events to Laravel
   or explicitly remain secondary to Laravel audit logging.
-- Full role-based destructive black-box execution is still incomplete.
+- Full role-based black-box execution completed 2026-08-07 (61/61 cases, see
+  `docs/uji/hasil/uji-blackbox_2026-08-07.md`); re-run after each significant
+  feature change rather than treating it as permanently done.
 - Teacher subjects are not yet normalized into a curriculum catalog with
   explicit teacher-subject-class assignments.
 - Academic-year promotion is manually triggered; scheduling, rollback, and a

@@ -119,7 +119,12 @@ Also verify:
 
 - certificate chain and automatic renewal;
 - exact-origin CORS and production CSP;
-- required admin/auditor 2FA enrollment and optional teacher enrollment;
+- required admin/auditor 2FA enrollment and optional teacher enrollment (as of
+  2026-08-07, the production auditor account has not completed 2FA setup —
+  read-only dashboard access works, but resolve/mitigate/block actions are
+  blocked until it's finished; this is the app correctly enforcing policy,
+  not a bug, but blocks real auditor use until whoever holds that account
+  finishes setup);
 - role denial paths;
 - upload/download persistence after container recreation;
 - queue and scheduler activity;
