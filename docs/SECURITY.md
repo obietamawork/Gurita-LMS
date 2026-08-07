@@ -44,8 +44,14 @@ Top 10 for LLM Applications.
 2. Do not reuse the current Git history for a public repository; it contains a
    historical OpenRouter-shaped secret. Create a fresh initial history after
    the repository safety check passes.
-3. Expand ASVS verification: the inventory has 345 requirements, but only 9
-   are verified and 16 partial.
+3. Continue expanding ASVS verification. As of 2026-08-07, all 70 Level-1
+   requirements have an explicit status (up from 20 mapped): 41 verified, 27
+   partial, 39 not applicable (mostly the unused OAuth/OIDC chapter), 7
+   explicit gaps, 3 implemented-unverified. 227 of the full 345 requirements
+   (mostly Level 2/3) remain `not_assessed`. See
+   `docs/evidence/asvs-5-traceability/` for the full requirement-level
+   matrix and `docs/evidence/REPRODUCE.md` for how to regenerate it. Two new
+   gaps found during this pass are tracked separately below (items 11-12).
 4. **[Found 2026-08-07, live VPS check] No production backup routine exists.**
    `/srv/gurita-backups` (the path `DEPLOYMENT.md` documents) does not exist on
    the VPS; no crontab or systemd timer is scheduled. The only database dump
@@ -77,11 +83,30 @@ Top 10 for LLM Applications.
    Traefik and the Laravel `SecurityHeaders` middleware both appear to apply
    them. Currently harmless (identical values) but a latent drift risk if only
    one side is updated later; identify and remove the redundant layer.
-8. Uploaded files are validated by type and size but are not malware-scanned.
+9. Uploaded files are validated by type and size but are not malware-scanned.
    The unused `scan_for_malware` claim was removed; add a real scanner only
    after privacy, failure-mode, and VPS resource review.
-9. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
-   publishes fixes.
+10. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
+    publishes fixes.
+11. **[Found 2026-08-07, ASVS V6.3.2] Production accounts match seeder-pattern
+    credentials.** `DatabaseSeeder.php` correctly gates `AdminSeeder`'s
+    hardcoded demo accounts to `local`/`testing` only, but a live production
+    database check found accounts (`admin@smkn1sragen.sch.id`,
+    `guru@smkn1sragen.sch.id`, `auditor@smkn1sragen.sch.id`) matching that
+    seeder's exact email pattern, with prior successful logins on record —
+    meaning it was applied directly against production at some point outside
+    the documented `app:create-admin` flow. Rotate every production account
+    password immediately (this compounds item 1) and confirm no deployment
+    path can run `AdminSeeder` against a real environment.
+12. **[Found 2026-08-07, ASVS V7.4.2] Disabling a user does not invalidate
+    their existing session.** `AdminController::updateUserStatus`/
+    `bulkUpdateUserStatus` change the `status` column but never call
+    `JWTAuth::invalidate()`; account status is only checked at login and
+    2FA-verification time, not re-validated per request by any middleware. A
+    banned/deactivated user's existing JWT stays valid until natural expiry
+    (default 60 minutes). Re-validate status on every authenticated request,
+    or force-invalidate outstanding tokens when status changes away from
+    `active`.
 
 ## Repository Safety
 
