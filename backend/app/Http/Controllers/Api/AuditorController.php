@@ -313,31 +313,51 @@ class AuditorController extends BaseController
 
   /**
    * Terminate a session by invalidating the user's JWT token
+   *
+   * ASVS V7.4.5: $sessionId is the audit.login_attempts row id that
+   * activeSessions() actually returns (that endpoint has no concept of a
+   * per-device session — see its docblock), not an activity_logs id; the
+   * previous implementation looked it up in the wrong table, so it always
+   * 404'd and, even when a row happened to match, never invalidated
+   * anything. JWTs are stateless, so "terminate" here means: reject any
+   * token for this user issued before now (see Authenticate middleware).
    */
   public function terminateSession(string $sessionId): JsonResponse
   {
     try {
-      // Find the user_id from the session (activity_log entry)
-      $activity = DB::table('audit.activity_logs')
-        ->select('user_id', 'user_agent', 'ip_address')
+      $loginAttempt = DB::table('audit.login_attempts')
+        ->select('email', 'user_agent', 'ip_address')
         ->where('id', $sessionId)
+        ->where('successful', true)
         ->first();
 
-      if (!$activity || !$activity->user_id) {
-        return $this->sendError('Session not found', 404);
+      if (!$loginAttempt) {
+        return $this->sendError('Session not found', [], 404);
       }
+
+      $targetUser = \App\Models\User::where('email', $loginAttempt->email)->first();
+
+      if (!$targetUser) {
+        return $this->sendError('Session not found', [], 404);
+      }
+
+      if ($targetUser->id === auth()->id()) {
+        return $this->sendError('Use logout to end your own session', [], 422);
+      }
+
+      $targetUser->forceFill(['tokens_invalidated_at' => now()])->save();
 
       // Record the termination in immutable IDS action log
       $this->logIdsAction(
         actionType: 'session_terminated',
-        targetIp: (string) ($activity->ip_address ?? ''),
+        targetIp: (string) ($loginAttempt->ip_address ?? ''),
         severity: 'medium',
         decision: 'terminated',
         reason: 'Session terminated by ' . auth()->user()->name,
         metadata: [
           'session_id' => $sessionId,
-          'terminated_user_id' => $activity->user_id,
-          'user_agent' => $activity->user_agent,
+          'terminated_user_id' => $targetUser->id,
+          'user_agent' => $loginAttempt->user_agent,
           'via' => 'auditor_active_sessions',
         ]
       );
@@ -345,20 +365,20 @@ class AuditorController extends BaseController
       // Log to activity
       activity()
         ->causedBy(auth()->user())
-        ->performedOn(\App\Models\User::find($activity->user_id))
+        ->performedOn($targetUser)
         ->withProperties([
           'session_id' => $sessionId,
-          'terminated_user_agent' => $activity->user_agent,
-          'terminated_ip' => $activity->ip_address,
+          'terminated_user_agent' => $loginAttempt->user_agent,
+          'terminated_ip' => $loginAttempt->ip_address,
         ])
         ->log('session_terminated');
 
       return $this->sendResponse([
-        'terminated_user_id' => $activity->user_id,
+        'terminated_user_id' => $targetUser->id,
       ], 'Session terminated successfully');
     } catch (\Exception $e) {
       \Log::error('terminateSession error: ' . $e->getMessage());
-      return $this->sendError('Failed to terminate session', 500);
+      return $this->sendError('Failed to terminate session', [], 500);
     }
   }
 

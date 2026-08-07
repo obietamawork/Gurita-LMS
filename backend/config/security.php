@@ -22,7 +22,6 @@ return [
         'require_lowercase' => true,
         'require_numbers' => true,
         'require_special' => true,
-        'max_age_days' => 90, // Force password change after 90 days
         'history_count' => 5, // Cannot reuse last 5 passwords
     ],
 

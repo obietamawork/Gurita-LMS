@@ -32,12 +32,15 @@ require_value DB_HOST
 require_value DB_DATABASE
 require_value DB_USERNAME
 require_value DB_PASSWORD
+require_value DB_ADMIN_USERNAME
+require_value DB_ADMIN_PASSWORD
 require_value REDIS_PASSWORD
 
 if [ "${APP_ENV:-production}" = "production" ]; then
     require_production_secret APP_KEY
     require_production_secret JWT_SECRET
     require_production_secret DB_PASSWORD
+    require_production_secret DB_ADMIN_PASSWORD
     require_production_secret REDIS_PASSWORD
 
     if [ "${MAIL_MAILER:-log}" = "smtp" ]; then
@@ -67,12 +70,14 @@ if [ ! -d "vendor" ] || [ ! -f "vendor/autoload.php" ]; then
     fi
 fi
 
-# Wait for database to be ready using pg_isready or simple connection test
+# Wait for database to be ready using pg_isready or simple connection test.
+# Connects as the admin role: gurita_app (DB_USERNAME) may not exist yet on
+# first boot - the migration below is what creates it (ASVS V16.4.2).
 echo "Waiting for database connection..."
 max_attempts=30
 attempt=0
 while [ $attempt -lt $max_attempts ]; do
-    if php -r "try { new PDO('pgsql:host=${DB_HOST};port=${DB_PORT:-5432};dbname=${DB_DATABASE}', '${DB_USERNAME}', '${DB_PASSWORD}'); echo 'ok'; } catch(Exception \$e) { exit(1); }" 2>/dev/null; then
+    if php -r "try { new PDO('pgsql:host=${DB_HOST};port=${DB_PORT:-5432};dbname=${DB_DATABASE}', '${DB_ADMIN_USERNAME}', '${DB_ADMIN_PASSWORD}'); echo 'ok'; } catch(Exception \$e) { exit(1); }" 2>/dev/null; then
         echo "Database is ready!"
         break
     fi
@@ -81,9 +86,11 @@ while [ $attempt -lt $max_attempts ]; do
     attempt=$((attempt+1))
 done
 
-# Run migrations
+# Run migrations via the admin (superuser) connection: schema/role DDL
+# needs elevated privileges the app's own runtime role (DB_USERNAME,
+# gurita_app) deliberately does not have (ASVS V16.4.2).
 echo "Running migrations..."
-php artisan migrate --force
+php artisan migrate --force --database=pgsql_admin
 
 # Create storage link. If a regular directory exists at public/storage, replace it
 # because uploaded files are written to storage/app/public and would otherwise 404.

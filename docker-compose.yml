@@ -103,8 +103,10 @@ services:
       - DB_HOST=postgres
       - DB_PORT=5432
       - DB_DATABASE=gurita_lms
-      - DB_USERNAME=gurita_admin
-      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in the project .env file}
+      - DB_USERNAME=gurita_app
+      - DB_PASSWORD=${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in the project .env file}
+      - DB_ADMIN_USERNAME=gurita_admin
+      - DB_ADMIN_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in the project .env file}
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD:?Set REDIS_PASSWORD in the project .env file}
       - CACHE_DRIVER=redis
@@ -211,8 +213,10 @@ services:
       - DB_HOST=postgres
       - DB_PORT=5432
       - DB_DATABASE=gurita_lms
-      - DB_USERNAME=gurita_admin
-      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in the project .env file}
+      - DB_USERNAME=gurita_app
+      - DB_PASSWORD=${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in the project .env file}
+      - DB_ADMIN_USERNAME=gurita_admin
+      - DB_ADMIN_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in the project .env file}
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD:?Set REDIS_PASSWORD in the project .env file}
       - QUEUE_CONNECTION=redis

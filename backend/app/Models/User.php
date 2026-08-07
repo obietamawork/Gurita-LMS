@@ -42,6 +42,7 @@ class User extends Authenticatable implements JWTSubject
         'last_login_at',
         'last_login_ip',
         'password_changed_at',
+        'tokens_invalidated_at',
     ];
 
     /**
@@ -63,6 +64,7 @@ class User extends Authenticatable implements JWTSubject
         'two_factor_recovery_codes' => 'array',
         'last_login_at' => 'datetime',
         'password_changed_at' => 'datetime',
+        'tokens_invalidated_at' => 'datetime',
         'password' => 'hashed',
     ];
 
@@ -145,17 +147,16 @@ class User extends Authenticatable implements JWTSubject
     }
 
     /**
-     * Check if user needs password change
+     * Check if the user has never changed their initial (often
+     * admin-generated) password. Deliberately NOT age-based: forced
+     * periodic rotation is no longer recommended (ASVS V6.2.10) since it
+     * tends to push people toward weaker, predictable passwords. Only the
+     * breach check (Password::uncompromised()) and this one-time initial-
+     * password nudge apply here.
      */
     public function needsPasswordChange(): bool
     {
-        if (! $this->password_changed_at) {
-            return true;
-        }
-
-        $maxAgeDays = config('security.password.max_age_days', 90);
-
-        return $this->password_changed_at->addDays($maxAgeDays)->isPast();
+        return ! $this->password_changed_at;
     }
 
     /**

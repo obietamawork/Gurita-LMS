@@ -19,6 +19,23 @@ return [
             'sslmode' => 'prefer',
         ],
 
+        // ASVS V16.4.2: elevated (superuser) role, used only for migrations
+        // and the audit-log retention command - never for request-serving
+        // queries. See database/migrations/*_create_restricted_app_database_role.php.
+        'pgsql_admin' => [
+            'driver' => 'pgsql',
+            'host' => env('DB_HOST', 'postgres'),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('DB_DATABASE', 'lms_db'),
+            'username' => env('DB_ADMIN_USERNAME', env('DB_USERNAME', 'lms_user')),
+            'password' => env('DB_ADMIN_PASSWORD', env('DB_PASSWORD', '')),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DATABASE_URL'),

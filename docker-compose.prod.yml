@@ -17,8 +17,13 @@ x-backend-environment: &backend-environment
   DB_HOST: postgres
   DB_PORT: "5432"
   DB_DATABASE: gurita_lms
-  DB_USERNAME: gurita_admin
-  DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+  # DB_USERNAME/DB_PASSWORD is the restricted gurita_app role used at
+  # runtime; DB_ADMIN_* is gurita_admin (Postgres superuser), used only for
+  # migrations and the log-retention command (ASVS V16.4.2).
+  DB_USERNAME: gurita_app
+  DB_PASSWORD: ${DB_APP_PASSWORD:?Set DB_APP_PASSWORD in .env.production}
+  DB_ADMIN_USERNAME: gurita_admin
+  DB_ADMIN_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
   REDIS_HOST: redis
   REDIS_PORT: "6379"
   REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}

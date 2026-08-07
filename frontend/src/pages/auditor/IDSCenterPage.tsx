@@ -937,6 +937,7 @@ export default function IDSCenterPage() {
               ) : aiInsight ? (
                 <div className="max-w-none text-sm leading-7 text-foreground">
                   <ReactMarkdown
+                    skipHtml
                     components={{
                     h1: ({ children }) => (
                       <h3 className="mt-0 mb-3 text-base font-semibold">

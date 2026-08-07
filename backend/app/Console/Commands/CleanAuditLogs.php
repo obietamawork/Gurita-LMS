@@ -51,7 +51,11 @@ class CleanAuditLogs extends Command
                 continue;
             }
 
-            $query = DB::table($table)->where('created_at', '<', $cutoff);
+            // ASVS V16.4.2: audit.* tables are append-only for the app's
+            // normal runtime role (gurita_app has no DELETE there by
+            // design), so this operator-triggered retention purge runs
+            // through the admin connection instead.
+            $query = DB::connection('pgsql_admin')->table($table)->where('created_at', '<', $cutoff);
             $count = (clone $query)->count();
             $this->line("{$alias}: {$count} record(s)");
 

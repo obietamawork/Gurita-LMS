@@ -20,7 +20,7 @@ Top 10 for LLM Applications.
 | Privileged access | Admin/auditor 2FA challenge plus step-up setup policy; teacher 2FA remains optional | Unconfigured required-role users may read their dashboard; privileged writes remain blocked until setup |
 | Authorization | Role middleware and controller ownership checks | Strong baseline; broader object-level testing remains |
 | Input/output | Validation, threat signatures, Markdown without raw HTML | Remaining HTML authoring paths need an allowlist contract |
-| IDS/audit | Alerts, occurrence counts, action logs, checksum exports | Retention and tamper resistance need operational proof |
+| IDS/audit | Alerts, occurrence counts, action logs, checksum exports, DB-role-enforced append-only audit schema | Retention now runs via a separate admin connection (item 10); operational proof over time still accrues |
 | AI safety | Moderation, model-aware cache, poisoned-log prompt, fallback | Advisory only; never claim universal injection resistance |
 | Supply chain | Lockfiles, SBOMs, image scans, pinned images | Upstream infrastructure findings remain tracked |
 | Exceptional conditions | Fail-closed limiter and provider/database/cache fallbacks | Seven controlled cases passed; infrastructure chaos remains |
@@ -44,17 +44,17 @@ Top 10 for LLM Applications.
 2. Do not reuse the current Git history for a public repository; it contains a
    historical OpenRouter-shaped secret. Create a fresh initial history after
    the repository safety check passes.
-3. Continue expanding ASVS verification. As of 2026-08-07, 256/345
-   requirements (74%) have an explicit status, up from 25/345 at the start
-   of that day: 87 verified, 47 partial, 79 not applicable (mostly the
-   unused OAuth/OIDC and WebRTC chapters), 39 explicit gaps, 3
-   implemented-unverified, 89 `not_assessed` (mostly Level 3, the
-   highest-assurance tier — not a realistic target for this project's
-   scale). All Level-1 and most Level-2 requirements are covered. See
-   `docs/evidence/asvs-5-traceability/` for the full requirement-level
+3. Continue expanding ASVS verification. As of 2026-08-08, 256/345
+   requirements (74%) have an explicit status: 91 verified, 47 partial, 79
+   not applicable (mostly the unused OAuth/OIDC and WebRTC chapters), 35
+   explicit gaps, 3 implemented-unverified, 89 `not_assessed` (mostly Level
+   3, the highest-assurance tier — not a realistic target for this
+   project's scale). All Level-1 and most Level-2 requirements are covered.
+   See `docs/evidence/asvs-5-traceability/` for the full requirement-level
    matrix and `docs/evidence/REPRODUCE.md` for how to regenerate it. The
-   most significant individual findings from this pass are items 6-10
-   below; the rest are lower-severity and tracked only in the full matrix.
+   most significant individual findings from the 2026-08-07/08 passes are
+   items 6-10 below (all four 2026-08-08 findings are now fixed); the rest
+   are lower-severity and tracked only in the full matrix.
 4. Uploaded files are validated by type and size but are not malware-scanned.
    The unused `scan_for_malware` claim was removed; add a real scanner only
    after privacy, failure-mode, and VPS resource review.
@@ -73,46 +73,60 @@ Top 10 for LLM Applications.
    the real production environment, and replace these accounts with real
    school-email accounts before the actual school rollout (ties to the
    account provisioning approval already required in `docs/RESEARCH.md`).
-7. **[Found 2026-08-07, ASVS V6.2.10] Forced 90-day password rotation
-   conflicts with current guidance.** `config/security.php` sets
-   `max_age_days = 90` with an explicit "force password change" comment,
-   surfaced to users via `User::needsPasswordChange()`. Modern ASVS
-   guidance is the opposite: passwords should stay valid until known to be
-   compromised or the user rotates them voluntarily — forced periodic
-   rotation tends to push people toward weaker, predictable passwords
-   (e.g. `Semester1!`, `Semester2!`). Remove the forced-rotation policy and
-   rely on the breach-check (`Password::uncompromised()`) instead — once
-   that check is applied consistently (see item 3's evidence for V6.2.12,
-   currently registration-only).
-8. **[Found 2026-08-07, ASVS V1.3.5] AI-generated content is rendered
-   without HTML sanitization on two pages.** `LessonPage.tsx` and
-   `AssignmentPage.tsx` render Markdown with `ReactMarkdown`'s `skipHtml`
-   prop (raw HTML stripped), but `AIAssistantPage.tsx` (AI chat) and
-   `IDSCenterPage.tsx` (AI security insight) render AI output **without**
-   `skipHtml`. If the AI provider is ever prompt-injected into emitting
-   HTML/script-like Markdown, it would render as real HTML on those two
-   pages — add `skipHtml` to both for consistency with the rest of the app.
-9. **[Found 2026-08-07, ASVS V7.4.5] The auditor "terminate session" feature
-   does not actually terminate anything.** `AuditorController::
-   terminateSession()` (`POST /auditor/sessions/{id}/terminate`) only
-   writes an audit-log entry — it never calls `JWTAuth::invalidate()` or
-   any other invalidation mechanism, so the targeted session's JWT stays
-   fully valid and usable afterward. An auditor using this feature would
-   reasonably believe they've cut off a compromised session when they
-   haven't. Fixing this properly requires a per-session token registry
-   (JWT is otherwise stateless) or blacklisting by JTI if the specific
-   token can be identified — not a one-line fix, tracked here rather than
-   patched immediately.
-10. **[Found 2026-08-07, ASVS V16.4.2] Audit logs are not tamper-resistant
-    against a compromised application credential.** The single Postgres
-    role the backend connects as (`gurita_admin`) has full privileges,
-    including `UPDATE`/`DELETE`, on the `audit` schema — the same
-    credential that writes audit/security-event logs could also alter or
-    erase them if the application itself were compromised (e.g. via a
-    successful SQL injection). A separate, append-only database role for
-    audit writes would close this. Relates to the existing "Retention and
-    tamper resistance need operational proof" note in the Control Posture
-    table above.
+7. **[Found 2026-08-07, fixed 2026-08-08, ASVS V6.2.10] Forced 90-day
+   password rotation conflicted with current guidance.** `config/security.php`
+   set `max_age_days = 90` with an explicit "force password change"
+   comment, surfaced to users via `User::needsPasswordChange()`. Modern
+   ASVS guidance is the opposite: passwords should stay valid until known
+   to be compromised or the user rotates them voluntarily — forced
+   periodic rotation tends to push people toward weaker, predictable
+   passwords (e.g. `Semester1!`, `Semester2!`). **Fix:** removed the
+   forced-rotation config and rewrote `needsPasswordChange()` to only flag
+   a never-changed initial password; rotation now relies on the existing
+   breach-check (`Password::uncompromised()`) and voluntary user-initiated
+   changes.
+8. **[Found 2026-08-07, fixed 2026-08-08, ASVS V1.3.5] AI-generated content
+   was rendered without HTML sanitization on two pages.** `LessonPage.tsx`
+   and `AssignmentPage.tsx` render Markdown with `ReactMarkdown`'s
+   `skipHtml` prop (raw HTML stripped), but `AIAssistantPage.tsx` (AI chat)
+   and `IDSCenterPage.tsx` (AI security insight) rendered AI output
+   **without** `skipHtml`. If the AI provider were ever prompt-injected
+   into emitting HTML/script-like Markdown, it would have rendered as real
+   HTML on those two pages. **Fix:** added `skipHtml` to both, matching the
+   rest of the app.
+9. **[Found 2026-08-07, fixed 2026-08-08, ASVS V7.4.5] The auditor
+   "terminate session" feature did not actually terminate anything.**
+   `AuditorController::terminateSession()` (`POST
+   /auditor/sessions/{id}/terminate`) only wrote an audit-log entry — it
+   never called `JWTAuth::invalidate()` or any other invalidation
+   mechanism, so the targeted session's JWT stayed fully valid and usable
+   afterward. It also looked up the session id in the wrong table
+   (`audit.activity_logs`, when `activeSessions()` actually returns
+   `audit.login_attempts` ids), so in practice the endpoint mostly just
+   404'd. **Fix:** added a per-user `tokens_invalidated_at` watermark,
+   checked on every request (any JWT issued before that timestamp is
+   rejected — JWTs are otherwise stateless, so this is how a forced logout
+   has to work); `terminateSession()` now looks up the correct table and
+   sets the watermark on the target user. Self-termination is explicitly
+   blocked. See `backend/tests/Feature/Security/TerminateSessionTest.php`.
+10. **[Found 2026-08-07, fixed 2026-08-08, ASVS V16.4.2] Audit logs were not
+    tamper-resistant against a compromised application credential — and the
+    gap was deeper than first described.** The backend connected as
+    `gurita_admin`, which turned out to be the Postgres **cluster
+    superuser** (`POSTGRES_USER` in `docker-compose.yml`), not merely an
+    over-privileged role — meaning GRANT/REVOKE on the `audit` schema would
+    have had no effect at all, since superusers bypass every permission
+    check. A compromised application credential (e.g. via SQL injection)
+    had unrestricted read/write/delete over the entire database, audit
+    trail included. **Fix:** created a new non-superuser role,
+    `gurita_app`, that the app now connects as for all request handling —
+    full CRUD on business data in `public`, but only `SELECT`/`INSERT` on
+    the `audit` schema (verified live: `UPDATE`/`DELETE` both return
+    permission-denied for this role). `gurita_admin` is now used only for
+    migrations and the `audit:clean` retention command, via a separate
+    `pgsql_admin` Laravel connection — neither reachable from untrusted
+    HTTP input. See
+    `backend/database/migrations/2026_08_08_023703_create_restricted_app_database_role.php`.
 
 ## Repository Safety
 

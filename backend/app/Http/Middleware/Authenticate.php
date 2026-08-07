@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Factory as Auth;
 use Symfony\Component\HttpFoundation\Response;
+use Tymon\JWTAuth\JWTGuard;
 
 class Authenticate
 {
@@ -52,10 +53,33 @@ class Authenticate
         // request, not just at login. The JWT guard re-resolves the user
         // from the database each request (no cross-request caching in
         // PHP-FPM), so this reads the current status, not a stale one.
-        $user = $this->auth->guard($guard)->user();
+        $resolvedGuard = $this->auth->guard($guard);
+        $user = $resolvedGuard->user();
         if ($user && $user->status !== 'active') {
           $this->unauthenticated($request, $guards);
           return;
+        }
+
+        // ASVS V7.4.5: JWTs are stateless and stay valid until natural
+        // expiry, so a forced logout (e.g. an auditor's "terminate session")
+        // has to work by rejecting tokens issued before that action rather
+        // than by revoking the token itself. Compare the token's issued-at
+        // claim against the user's tokens_invalidated_at watermark. Both are
+        // second-precision (JWT `iat` is defined in whole seconds), so a
+        // token minted in the same second as the invalidation is rejected
+        // too (<=, not <) - the safe default when the two can't be ordered
+        // more precisely than that.
+        if ($user && $user->tokens_invalidated_at && $resolvedGuard instanceof JWTGuard) {
+          try {
+            $issuedAt = $resolvedGuard->getPayload()->get('iat');
+            if ($issuedAt !== null && $issuedAt <= $user->tokens_invalidated_at->getTimestamp()) {
+              $this->unauthenticated($request, $guards);
+              return;
+            }
+          } catch (\Throwable) {
+            $this->unauthenticated($request, $guards);
+            return;
+          }
         }
 
         $this->auth->shouldUse($guard);

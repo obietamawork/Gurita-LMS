@@ -124,6 +124,7 @@ export default function AIAssistantPage() {
     return (
       <div className="space-y-3 text-sm leading-7 text-foreground [&_strong]:font-semibold [&_em]:italic [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:bg-muted/60 [&_pre]:p-3">
         <ReactMarkdown
+          skipHtml
           components={{
           a: ({ children, href }) => (
             <a
