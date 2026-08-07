@@ -139,7 +139,7 @@ firewall or an outbound proxy.
 
 ## Backup and Restore
 
-Create a database backup outside the repository:
+Create a one-off database backup outside the repository:
 
 ```bash
 install -d -m 700 /srv/gurita-backups
@@ -147,6 +147,16 @@ docker compose --env-file .env.production -f docker-compose.prod.yml \
   exec -T postgres pg_dump -U gurita_admin -Fc gurita_lms \
   > /srv/gurita-backups/gurita-$(date +%F-%H%M%S).dump
 sha256sum /srv/gurita-backups/gurita-*.dump
+```
+
+For an ongoing schedule, use `scripts/vps-backup.sh` (same commands, plus a
+`.sha256` file per dump and retention pruning) via cron from the deployment
+directory:
+
+```bash
+chmod +x scripts/vps-backup.sh
+sudo crontab -u deploy -e
+# Add: 0 2 * * * cd /opt/gurita-lms && ./scripts/vps-backup.sh >> /var/log/gurita-backup.log 2>&1
 ```
 
 Back up the `backend_public_storage` and `traefik_letsencrypt` volumes using an
