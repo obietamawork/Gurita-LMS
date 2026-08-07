@@ -60,19 +60,19 @@ Top 10 for LLM Applications.
    after privacy, failure-mode, and VPS resource review.
 5. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
    publishes fixes.
-6. **[Found 2026-08-07, ASVS V6.3.2] The current `gurita.online` deployment
-    has accounts matching AdminSeeder's hardcoded demo-account pattern.**
-    `DatabaseSeeder.php` correctly gates `AdminSeeder` to `local`/`testing`
-    only, but a live check found accounts (`admin@smkn1sragen.sch.id`,
-    `guru@smkn1sragen.sch.id`, `auditor@smkn1sragen.sch.id`) matching that
-    seeder's exact email pattern, meaning it was applied directly against
-    this deployment outside the documented `app:create-admin` flow. Per
-    project context, this deployment is still a testing/staging instance —
-    the real school rollout will use real school email addresses, so this is
-    not a live-user risk today. Still confirm no deployment path can run
-    `AdminSeeder` against the real production environment, and rotate/replace
-    these accounts before the actual school rollout (ties to the account
-    provisioning approval already required in `docs/RESEARCH.md`).
+6. **[Found 2026-08-07, ASVS V6.3.2 — passwords rotated same day]** The
+    `gurita.online` deployment had accounts matching AdminSeeder's hardcoded
+    demo-account pattern (`guru@smkn1sragen.sch.id`,
+    `auditor@smkn1sragen.sch.id`; `admin@smkn1sragen.sch.id` no longer
+    exists). `DatabaseSeeder.php` correctly gates `AdminSeeder` to
+    `local`/`testing` only, so it must have been applied directly against
+    this deployment outside the documented `app:create-admin` flow at some
+    point. Passwords for both remaining accounts were rotated to fresh
+    random values (verified with a live login) — this closes the immediate
+    exposure. Still confirm no deployment path can run `AdminSeeder` against
+    the real production environment, and replace these accounts with real
+    school-email accounts before the actual school rollout (ties to the
+    account provisioning approval already required in `docs/RESEARCH.md`).
 
 ## Repository Safety
 

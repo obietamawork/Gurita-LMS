@@ -181,14 +181,16 @@ pwsh scripts/build-asvs-5-traceability.ps1
   (`$expectedSha256 = "6124DBA176DC..."`) and the script refuses to run if
   the CSV on disk doesn't match, so this is the strongest-reproducibility
   artifact in the package.
-- **Expected output:** 345 total requirements; 42 verified, 27 partial, 39
-  not applicable, 6 explicit gaps, 3 implemented-unverified, 227
+- **Expected output:** 345 total requirements; 42 verified, 28 partial, 39
+  not applicable, 5 explicit gaps, 3 implemented-unverified, 227
   `not_assessed` (all 70 Level-1 requirements now have an explicit status,
   up from 20 as of the 2026-07-29 artifact).
-- **Canonical artifact:** `asvs-5-traceability/asvs-5-traceability_20260807_161210.json`
+- **Canonical artifact:** `asvs-5-traceability/asvs-5-traceability_20260807_211047.json`
   (supersedes the 2026-07-29 artifact after a Level-1 expansion pass, then
-  updated the same day when the V7.4.2 gap it found was fixed)
-- **SHA-256:** `fc10b01342b3a14f5a16ad4211dbb2d2bff96497d26003dec27380e8ff16665d`
+  updated twice more the same day: the V7.4.2 gap it found was fixed, and
+  V6.3.2's finding was downgraded from gap to partial after rotating the
+  affected passwords)
+- **SHA-256:** `19edbe5281728343cf496724e5a36fc6f70509c716384410d3775f1fc1974720`
 
 ### 9. Exceptional-condition security experiment
 

@@ -1,5 +1,5 @@
 ﻿{
-    "generated_at":  "2026-08-07T16:12:10.2228193+07:00",
+    "generated_at":  "2026-08-07T21:10:47.6172265+07:00",
     "standard":  "OWASP ASVS 5.0.0",
     "source":  "external-datasets/owasp-asvs-5.0.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
     "source_sha256":  "6124DBA176DC563F66363A11AE0C47F9B86B8A4A84C66A793670BD196ED86CD5",
@@ -7,7 +7,7 @@
     "status_summary":  [
                            {
                                "status":  "gap",
-                               "count":  6
+                               "count":  5
                            },
                            {
                                "status":  "implemented_unverified",
@@ -27,7 +27,7 @@
                            },
                            {
                                "status":  "partial",
-                               "count":  27
+                               "count":  28
                            },
                            {
                                "status":  "verified",
@@ -75,7 +75,7 @@
                                 "total":  47,
                                 "assessed":  15,
                                 "verified":  9,
-                                "gaps":  3
+                                "gaps":  2
                             },
                             {
                                 "chapter":  "Session Management",
@@ -1710,11 +1710,11 @@
                              "chapter":  "Authentication",
                              "section":  "General Authentication Security",
                              "requirement":  "Verify that default user accounts (e.g., \"root\", \"admin\", or \"sa\") are not present in the application or are disabled.",
-                             "status":  "gap",
-                             "implementation":  "DatabaseSeeder correctly gates AdminSeeder\u0027s hardcoded demo accounts to local/testing only. However, a live production VPS check on 2026-08-07 found accounts (admin@smkn1sragen.sch.id, guru@..., auditor@...) matching AdminSeeder\u0027s exact hardcoded email pattern, with prior successful logins on record - meaning the seeder was applied directly against production at some point outside the documented app:create-admin flow.",
-                             "verification":  "Live production database query, 2026-08-07; DatabaseSeeder.php review.",
+                             "status":  "partial",
+                             "implementation":  "DatabaseSeeder correctly gates AdminSeeder\u0027s hardcoded demo accounts to local/testing only, but a live check on 2026-08-07 found accounts matching AdminSeeder\u0027s exact hardcoded email pattern already present in the gurita.online deployment, meaning the seeder was applied outside the documented app:create-admin flow at some point. Passwords for the remaining matching accounts were rotated to fresh random values the same day, verified with a live login.",
+                             "verification":  "Live production database query and rotation, 2026-08-07; DatabaseSeeder.php review.",
                              "evidence":  "backend/database/seeders/DatabaseSeeder.php; backend/database/seeders/AdminSeeder.php",
-                             "gap_or_next_action":  "Rotate all production account passwords immediately (ties to existing Open Security Risk #1) and confirm no other environment runs AdminSeeder against a real deployment."
+                             "gap_or_next_action":  "Confirm no deployment path can still run AdminSeeder against a real environment, and replace these accounts with real school-email accounts before the actual school rollout."
                          },
                          {
                              "asvs_id":  "v5.0.0-6.3.3",
