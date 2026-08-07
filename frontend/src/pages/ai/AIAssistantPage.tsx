@@ -184,10 +184,10 @@ export default function AIAssistantPage() {
     );
 
     try {
-      // Different payload for different endpoints
-      const endpoint = isTeacher ? "/ai/chat" : "/ai/chat";
+      // The backend picks the teacher vs. student AI prompt itself based on
+      // the authenticated user's role - same endpoint either way.
       const response = await api.post(
-        endpoint,
+        "/ai/chat",
         {
           message: content,
           conversation_id:

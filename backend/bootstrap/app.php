@@ -22,6 +22,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Traefik terminates TLS and proxies to backend-nginx, which
+        // fastcgi_pass-es to PHP-FPM, all over the private Docker network
+        // that only those containers can reach (port 9000 is `expose`d, not
+        // published). Without this, Laravel ignores X-Forwarded-Proto/-For,
+        // so asset()/url() emit http:// on an https:// site (mixed-content
+        // warnings) and $request->ip() never resolves the real client IP.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'auth' => \App\Http\Middleware\Authenticate::class,
             'role' => \App\Http\Middleware\CheckRole::class,

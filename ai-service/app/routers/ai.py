@@ -190,6 +190,75 @@ Berikan contoh sederhana untuk memperjelas."""
 # Teacher AI Endpoints
 # ============================
 
+@router.post("/teacher-chat", response_model=AIResponse)
+async def teacher_chat(
+    request: StudyHelpRequest,
+    http_request: Request,
+    openrouter: OpenRouterService = Depends(get_openrouter_service),
+    cache: CacheService = Depends(get_cache_service)
+):
+    """
+    Free-form AI assistant chat for teachers. Unlike /study-help, this is
+    not subject to check_student_query's academic-honesty moderation -
+    that moderation exists to stop students getting answers done for them,
+    but a teacher asking for quiz questions, lesson content, or rubrics is
+    the endpoint doing its job, not a bypass attempt. Laravel's own
+    prompt-injection keyword check (AIAssistantController::chat) still
+    applies to this request before it ever reaches here.
+    """
+    cache_input = f"{settings.DEFAULT_MODEL}:teacher:{request.question}"
+    cache_key = f"teacher_chat:{hashlib.sha256(cache_input.encode()).hexdigest()}"
+    cached = await cache.get(cache_key)
+    if cached:
+        return AIResponse(
+            success=True,
+            response=cached,
+            cached=True,
+            model=settings.DEFAULT_MODEL
+        )
+
+    system_prompt = """Anda adalah asisten AI untuk guru di platform LMS Gurita.
+
+Guru dapat meminta Anda untuk:
+1. Membuat soal quiz/ujian (pilihan ganda, esai, dll) beserta kunci jawaban
+2. Membuat rangkuman, garis besar, atau panduan belajar untuk materi
+3. Membuat rubrik penilaian
+4. Menjelaskan konsep untuk keperluan mengajar
+5. Memberi saran strategi pengajaran
+
+Ini semua adalah tugas normal seorang guru menyiapkan bahan ajar - JANGAN menolak
+permintaan ini dengan alasan "mengerjakan tugas akademik orang lain". Batasan
+akademik-kejujuran hanya berlaku untuk siswa, bukan guru yang menyiapkan materi.
+
+Jawab ringkas, profesional, dan langsung ke inti. Hindari emoji berlebihan."""
+
+    response = await generate_ai_response(
+        openrouter,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": request.question}
+        ],
+        context=request.course_context,
+        max_tokens=1200,
+        temperature=0.5
+    )
+
+    await cache.set(cache_key, response, ttl=settings.CACHE_TTL)
+
+    await log_ai_query(
+        http_request,
+        query_type="teacher_chat",
+        prompt=request.question,
+        response=response
+    )
+
+    return AIResponse(
+        success=True,
+        response=response,
+        cached=False,
+        model=settings.DEFAULT_MODEL
+    )
+
 @router.post("/generate-quiz", response_model=AIResponse)
 async def generate_quiz(
     request: QuizGenerationRequest,

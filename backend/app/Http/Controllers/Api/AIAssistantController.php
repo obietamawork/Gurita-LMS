@@ -244,8 +244,16 @@ class AIAssistantController extends BaseController
       try {
         Log::info('Calling AI service...');
 
+        // Teachers/admins get the unrestricted teacher-chat prompt, not
+        // study-help's academic-honesty moderation - that moderation exists
+        // to stop students getting their homework done for them, but was
+        // incorrectly also blocking teachers asking for quiz/content help,
+        // which is a normal part of their job (ai.quiz-generator permission).
+        $isTeacherOrAdmin = $user->hasRole('teacher') || $user->hasRole('admin');
+        $aiEndpoint = $isTeacherOrAdmin ? 'teacher-chat' : 'study-help';
+
         $response = Http::timeout(130)
-          ->post("{$aiServiceUrl}/api/v1/ai/study-help", [
+          ->post("{$aiServiceUrl}/api/v1/ai/{$aiEndpoint}", [
             'question' => $message,
             'course_context' => $courseContext,
           ]);
