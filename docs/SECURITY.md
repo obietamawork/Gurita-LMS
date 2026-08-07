@@ -44,35 +44,75 @@ Top 10 for LLM Applications.
 2. Do not reuse the current Git history for a public repository; it contains a
    historical OpenRouter-shaped secret. Create a fresh initial history after
    the repository safety check passes.
-3. Continue expanding ASVS verification. As of 2026-08-07, all 70 Level-1
-   requirements have an explicit status (up from 20 mapped): 42 verified, 27
-   partial, 39 not applicable (mostly the unused OAuth/OIDC chapter), 6
-   explicit gaps, 3 implemented-unverified. 227 of the full 345 requirements
-   (mostly Level 2/3) remain `not_assessed`. See
+3. Continue expanding ASVS verification. As of 2026-08-07, 256/345
+   requirements (74%) have an explicit status, up from 25/345 at the start
+   of that day: 87 verified, 47 partial, 79 not applicable (mostly the
+   unused OAuth/OIDC and WebRTC chapters), 39 explicit gaps, 3
+   implemented-unverified, 89 `not_assessed` (mostly Level 3, the
+   highest-assurance tier — not a realistic target for this project's
+   scale). All Level-1 and most Level-2 requirements are covered. See
    `docs/evidence/asvs-5-traceability/` for the full requirement-level
-   matrix and `docs/evidence/REPRODUCE.md` for how to regenerate it. One
-   finding from this pass is tracked separately below (item 6); a second
-   (V7.4.2, stale session not invalidated on account ban) was fixed the same
-   day — see `backend/app/Http/Middleware/Authenticate.php` and
-   `backend/tests/Feature/Security/BannedUserSessionTest.php`.
+   matrix and `docs/evidence/REPRODUCE.md` for how to regenerate it. The
+   most significant individual findings from this pass are items 6-10
+   below; the rest are lower-severity and tracked only in the full matrix.
 4. Uploaded files are validated by type and size but are not malware-scanned.
    The unused `scan_for_malware` claim was removed; add a real scanner only
    after privacy, failure-mode, and VPS resource review.
 5. Re-scan PostgreSQL, Traefik, and other infrastructure images when upstream
    publishes fixes.
 6. **[Found 2026-08-07, ASVS V6.3.2 — passwords rotated same day]** The
-    `gurita.online` deployment had accounts matching AdminSeeder's hardcoded
-    demo-account pattern (`guru@smkn1sragen.sch.id`,
-    `auditor@smkn1sragen.sch.id`; `admin@smkn1sragen.sch.id` no longer
-    exists). `DatabaseSeeder.php` correctly gates `AdminSeeder` to
-    `local`/`testing` only, so it must have been applied directly against
-    this deployment outside the documented `app:create-admin` flow at some
-    point. Passwords for both remaining accounts were rotated to fresh
-    random values (verified with a live login) — this closes the immediate
-    exposure. Still confirm no deployment path can run `AdminSeeder` against
-    the real production environment, and replace these accounts with real
-    school-email accounts before the actual school rollout (ties to the
-    account provisioning approval already required in `docs/RESEARCH.md`).
+   `gurita.online` deployment had accounts matching AdminSeeder's hardcoded
+   demo-account pattern (`guru@smkn1sragen.sch.id`,
+   `auditor@smkn1sragen.sch.id`; `admin@smkn1sragen.sch.id` no longer
+   exists). `DatabaseSeeder.php` correctly gates `AdminSeeder` to
+   `local`/`testing` only, so it must have been applied directly against
+   this deployment outside the documented `app:create-admin` flow at some
+   point. Passwords for both remaining accounts were rotated to fresh
+   random values (verified with a live login) — this closes the immediate
+   exposure. Still confirm no deployment path can run `AdminSeeder` against
+   the real production environment, and replace these accounts with real
+   school-email accounts before the actual school rollout (ties to the
+   account provisioning approval already required in `docs/RESEARCH.md`).
+7. **[Found 2026-08-07, ASVS V6.2.10] Forced 90-day password rotation
+   conflicts with current guidance.** `config/security.php` sets
+   `max_age_days = 90` with an explicit "force password change" comment,
+   surfaced to users via `User::needsPasswordChange()`. Modern ASVS
+   guidance is the opposite: passwords should stay valid until known to be
+   compromised or the user rotates them voluntarily — forced periodic
+   rotation tends to push people toward weaker, predictable passwords
+   (e.g. `Semester1!`, `Semester2!`). Remove the forced-rotation policy and
+   rely on the breach-check (`Password::uncompromised()`) instead — once
+   that check is applied consistently (see item 3's evidence for V6.2.12,
+   currently registration-only).
+8. **[Found 2026-08-07, ASVS V1.3.5] AI-generated content is rendered
+   without HTML sanitization on two pages.** `LessonPage.tsx` and
+   `AssignmentPage.tsx` render Markdown with `ReactMarkdown`'s `skipHtml`
+   prop (raw HTML stripped), but `AIAssistantPage.tsx` (AI chat) and
+   `IDSCenterPage.tsx` (AI security insight) render AI output **without**
+   `skipHtml`. If the AI provider is ever prompt-injected into emitting
+   HTML/script-like Markdown, it would render as real HTML on those two
+   pages — add `skipHtml` to both for consistency with the rest of the app.
+9. **[Found 2026-08-07, ASVS V7.4.5] The auditor "terminate session" feature
+   does not actually terminate anything.** `AuditorController::
+   terminateSession()` (`POST /auditor/sessions/{id}/terminate`) only
+   writes an audit-log entry — it never calls `JWTAuth::invalidate()` or
+   any other invalidation mechanism, so the targeted session's JWT stays
+   fully valid and usable afterward. An auditor using this feature would
+   reasonably believe they've cut off a compromised session when they
+   haven't. Fixing this properly requires a per-session token registry
+   (JWT is otherwise stateless) or blacklisting by JTI if the specific
+   token can be identified — not a one-line fix, tracked here rather than
+   patched immediately.
+10. **[Found 2026-08-07, ASVS V16.4.2] Audit logs are not tamper-resistant
+    against a compromised application credential.** The single Postgres
+    role the backend connects as (`gurita_admin`) has full privileges,
+    including `UPDATE`/`DELETE`, on the `audit` schema — the same
+    credential that writes audit/security-event logs could also alter or
+    erase them if the application itself were compromised (e.g. via a
+    successful SQL injection). A separate, append-only database role for
+    audit writes would close this. Relates to the existing "Retention and
+    tamper resistance need operational proof" note in the Control Posture
+    table above.
 
 ## Repository Safety
 
