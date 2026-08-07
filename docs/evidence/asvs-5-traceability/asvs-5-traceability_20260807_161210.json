@@ -1,5 +1,5 @@
 ﻿{
-    "generated_at":  "2026-08-07T15:51:41.3151867+07:00",
+    "generated_at":  "2026-08-07T16:12:10.2228193+07:00",
     "standard":  "OWASP ASVS 5.0.0",
     "source":  "external-datasets/owasp-asvs-5.0.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
     "source_sha256":  "6124DBA176DC563F66363A11AE0C47F9B86B8A4A84C66A793670BD196ED86CD5",
@@ -7,7 +7,7 @@
     "status_summary":  [
                            {
                                "status":  "gap",
-                               "count":  7
+                               "count":  6
                            },
                            {
                                "status":  "implemented_unverified",
@@ -31,7 +31,7 @@
                            },
                            {
                                "status":  "verified",
-                               "count":  41
+                               "count":  42
                            }
                        ],
     "chapter_summary":  [
@@ -81,8 +81,8 @@
                                 "chapter":  "Session Management",
                                 "total":  19,
                                 "assessed":  7,
-                                "verified":  4,
-                                "gaps":  1
+                                "verified":  5,
+                                "gaps":  0
                             },
                             {
                                 "chapter":  "Authorization",
@@ -2243,11 +2243,11 @@
                              "chapter":  "Session Management",
                              "section":  "Session Termination",
                              "requirement":  "Verify that the application terminates all active sessions when a user account is disabled or deleted (such as an employee leaving the company).",
-                             "status":  "gap",
-                             "implementation":  "Disabling/banning a user account does not invalidate that user\u0027s existing JWT. Account status is only checked at login and 2FA-verification time, not re-validated per request by any middleware, so a banned user\u0027s existing token remains valid until natural expiry (default 60 minutes).",
-                             "verification":  "AdminController::updateUserStatus and full middleware review.",
-                             "evidence":  "backend/app/Http/Controllers/Api/AdminController.php; backend/app/Http/Middleware",
-                             "gap_or_next_action":  "Re-validate user status on every authenticated request, or force-invalidate outstanding tokens when status changes to inactive/banned."
+                             "status":  "verified",
+                             "implementation":  "Fixed 2026-08-07: the Authenticate middleware now re-validates the authenticated user\u0027s status against the database on every request, not just at login, rejecting with 401 the moment status is not \u0027active\u0027 even if the JWT itself is still cryptographically valid and unexpired.",
+                             "verification":  "BannedUserSessionTest (3 cases) plus a live end-to-end check: log in for a real session, ban the account directly in the database, retry with the same untouched cookie -\u003e 401.",
+                             "evidence":  "backend/app/Http/Middleware/Authenticate.php; backend/tests/Feature/Security/BannedUserSessionTest.php",
+                             "gap_or_next_action":  ""
                          },
                          {
                              "asvs_id":  "v5.0.0-7.4.3",

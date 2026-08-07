@@ -4,19 +4,19 @@ Generated from the checksum-pinned official OWASP CSV. This is a traceability in
 
 - Source SHA-256: `6124DBA176DC563F66363A11AE0C47F9B86B8A4A84C66A793670BD196ED86CD5`
 - Total requirements: 345
-- Full requirement-level matrix: `asvs-5-traceability_20260807_155141.csv`
+- Full requirement-level matrix: `asvs-5-traceability_20260807_161210.csv`
 
 ## Status counts
 
 | Status | Count |
 | --- | ---: |
-| gap | 7 |
+| gap | 6 |
 | implemented_unverified | 3 |
 | not_applicable | 39 |
 | not_applicable_pending_review | 1 |
 | not_assessed | 227 |
 | partial | 27 |
-| verified | 41 |
+| verified | 42 |
 
 ## Chapter coverage
 
@@ -28,7 +28,7 @@ Generated from the checksum-pinned official OWASP CSV. This is a traceability in
 | API and Web Service | 16 | 2 | 1 | 0 |
 | File Handling | 13 | 5 | 2 | 0 |
 | Authentication | 47 | 15 | 9 | 3 |
-| Session Management | 19 | 7 | 4 | 1 |
+| Session Management | 19 | 7 | 5 | 0 |
 | Authorization | 13 | 4 | 2 | 0 |
 | Self-contained Tokens | 7 | 4 | 3 | 0 |
 | OAuth and OIDC | 36 | 36 | 0 | 0 |
