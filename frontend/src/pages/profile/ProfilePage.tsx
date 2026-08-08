@@ -366,6 +366,7 @@ export default function ProfilePage() {
         setUser({
           ...user,
           name: response.data?.data?.name || name,
+          phone: response.data?.data?.phone ?? phone,
           avatar: response.data?.data?.avatar || user.avatar,
         });
       }

@@ -311,6 +311,7 @@ class AuthController extends BaseController
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
+            'phone' => $user->phone,
             'avatar' => $user->avatar ? asset('storage/' . ltrim($user->avatar, '/')) : null,
             'avatar_path' => $user->avatar,
             'roles' => $user->getRoleNames(),
