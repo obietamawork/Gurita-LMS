@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
+  KeyRound,
   Loader2,
   Pencil,
   Plus,
@@ -94,6 +95,12 @@ export default function AccountManagementPage() {
   } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Account | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [resetTarget, setResetTarget] = useState<Account | null>(null);
+  const [resetting, setResetting] = useState(false);
+  const [resetCredential, setResetCredential] = useState<{
+    email: string;
+    password: string;
+  } | null>(null);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bulkWorking, setBulkWorking] = useState(false);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
@@ -289,6 +296,38 @@ export default function AccountManagementPage() {
     }
   };
 
+  const resetPassword = async () => {
+    if (!resetTarget) return;
+    setResetting(true);
+    try {
+      const response = await api.post(
+        `/admin/users/${resetTarget.id}/reset-password`,
+      );
+      const data = response.data?.data;
+      const nextCredential = {
+        email: data?.email || resetTarget.email,
+        password: data?.new_password || "",
+      };
+      setResetTarget(null);
+      setResetCredential(nextCredential);
+      if (nextCredential.password) {
+        downloadCredential(nextCredential.email, nextCredential.password);
+      }
+      toast({
+        title: "Password direset",
+        description: "Sesi aktif pengguna otomatis berakhir.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Gagal mereset password",
+        description: error?.getFirstError?.() || error?.message,
+        variant: "destructive",
+      });
+    } finally {
+      setResetting(false);
+    }
+  };
+
   const deleteAccount = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
@@ -481,6 +520,14 @@ export default function AccountManagementPage() {
                           <Button
                             size="icon"
                             variant="outline"
+                            title="Reset password"
+                            onClick={() => setResetTarget(account)}
+                          >
+                            <KeyRound className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="outline"
                             onClick={() => setDeleteTarget(account)}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -591,6 +638,58 @@ export default function AccountManagementPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog
+        open={Boolean(resetCredential)}
+        onOpenChange={(open) => !open && setResetCredential(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Password baru dibuat</DialogTitle>
+            <DialogDescription>
+              Password ini hanya ditampilkan satu kali. Sesi aktif pengguna
+              sudah berakhir dan mereka wajib login ulang.
+            </DialogDescription>
+          </DialogHeader>
+          {resetCredential && (
+            <div className="space-y-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950">
+              <p className="font-medium">Simpan kredensial sekarang</p>
+              <code className="block rounded bg-background p-3">
+                {resetCredential.email}
+                <br />
+                {resetCredential.password}
+              </code>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  downloadCredential(
+                    resetCredential.email,
+                    resetCredential.password,
+                  )
+                }
+              >
+                <Download className="mr-2 h-4 w-4" />
+                Unduh CSV
+              </Button>
+            </div>
+          )}
+          <DialogFooter>
+            <Button onClick={() => setResetCredential(null)}>Selesai</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmActionDialog
+        open={Boolean(resetTarget)}
+        onOpenChange={(open) => !open && !resetting && setResetTarget(null)}
+        title={`Reset password ${resetTarget?.name || "akun"}?`}
+        description="Password lama langsung tidak berlaku dan sesi login pengguna saat ini otomatis berakhir. Password baru hanya ditampilkan satu kali setelah ini."
+        confirmLabel="Reset Password"
+        destructive
+        busy={resetting}
+        onConfirm={resetPassword}
+      />
 
       <ConfirmActionDialog
         open={Boolean(deleteTarget)}

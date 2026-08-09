@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Download,
   GraduationCap,
+  KeyRound,
   Loader2,
   Pencil,
   Plus,
@@ -209,6 +210,14 @@ export default function UsersManagementPage() {
   const [actionBusy, setActionBusy] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [bulkBusy, setBulkBusy] = useState(false);
+  const [studentToReset, setStudentToReset] = useState<StudentUser | null>(
+    null,
+  );
+  const [resetting, setResetting] = useState(false);
+  const [resetCredential, setResetCredential] = useState<{
+    email: string;
+    password: string;
+  } | null>(null);
 
   const loadStudents = async (showLoading = true, targetPage = page) => {
     if (showLoading) setLoading(true);
@@ -531,6 +540,41 @@ export default function UsersManagementPage() {
       });
     } finally {
       setSavingStudent(false);
+    }
+  };
+
+  const resetStudentPassword = async () => {
+    if (!studentToReset) return;
+    setResetting(true);
+    try {
+      const response = await api.post(
+        `/admin/users/${studentToReset.id}/reset-password`,
+      );
+      const data = response.data?.data;
+      const nextCredential = {
+        email: data?.email || studentToReset.email,
+        password: data?.new_password || "",
+      };
+      setStudentToReset(null);
+      setResetCredential(nextCredential);
+      if (nextCredential.password) {
+        downloadCsv(`password-baru-${nextCredential.email}.csv`, [
+          ["email", "password_baru"],
+          [nextCredential.email, nextCredential.password],
+        ]);
+      }
+      toast({
+        title: "Password direset",
+        description: "Sesi login siswa saat ini otomatis berakhir.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Gagal mereset password",
+        description: error?.getFirstError?.() || error?.message,
+        variant: "destructive",
+      });
+    } finally {
+      setResetting(false);
     }
   };
 
@@ -958,6 +1002,14 @@ export default function UsersManagementPage() {
                           <Button
                             size="icon"
                             variant="outline"
+                            title="Reset password"
+                            onClick={() => setStudentToReset(student)}
+                          >
+                            <KeyRound className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="outline"
                             title="Tandai lulus"
                             disabled={
                               student.student_profile?.status === "graduated"
@@ -1278,6 +1330,42 @@ export default function UsersManagementPage() {
         busy={actionBusy}
         onConfirm={runPendingAction}
       />
+
+      <ConfirmActionDialog
+        open={Boolean(studentToReset)}
+        onOpenChange={(open) => !open && !resetting && setStudentToReset(null)}
+        title={`Reset password ${studentToReset?.name || "siswa"}?`}
+        description="Password lama langsung tidak berlaku dan sesi login siswa saat ini otomatis berakhir. Password baru hanya ditampilkan satu kali setelah ini."
+        confirmLabel="Reset Password"
+        destructive
+        busy={resetting}
+        onConfirm={resetStudentPassword}
+      />
+
+      <Dialog
+        open={Boolean(resetCredential)}
+        onOpenChange={(open) => !open && setResetCredential(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Password baru dibuat</DialogTitle>
+            <DialogDescription>
+              Password ini hanya ditampilkan satu kali. File CSV sudah
+              otomatis diunduh.
+            </DialogDescription>
+          </DialogHeader>
+          {resetCredential && (
+            <code className="block rounded border bg-muted p-3 text-sm">
+              {resetCredential.email}
+              <br />
+              {resetCredential.password}
+            </code>
+          )}
+          <DialogFooter>
+            <Button onClick={() => setResetCredential(null)}>Selesai</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

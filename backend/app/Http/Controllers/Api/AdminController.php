@@ -374,6 +374,43 @@ class AdminController extends BaseController
     }
 
     /**
+     * Reset a user's password to a new admin-issued one-time value. Mirrors
+     * the auditor's terminateSession pattern: bumping tokens_invalidated_at
+     * rejects any JWT already issued to this user (see Authenticate
+     * middleware), so the reset actually forces re-authentication instead
+     * of just changing a value nobody is using yet. password_changed_at is
+     * cleared so the user gets the same "you're on a temporary password"
+     * nudge as a freshly created account.
+     */
+    public function resetUserPassword(string $id): JsonResponse
+    {
+        $user = User::find($id);
+
+        if (! $user) {
+            return $this->sendError('User not found', [], 404);
+        }
+
+        if ($user->id === auth()->id()) {
+            return $this->sendError('Gunakan menu ganti password akun sendiri, bukan reset admin', [], 403);
+        }
+
+        $newPassword = $this->generateInitialPassword($user->name, $user->getRoleNames()->first() ?? 'User');
+
+        $user->forceFill([
+            'password' => Hash::make($newPassword),
+            'password_changed_at' => null,
+            'tokens_invalidated_at' => now(),
+        ])->save();
+
+        return $this->sendResponse([
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'new_password' => $newPassword,
+            'credentials_notice' => 'Password baru hanya ditampilkan satu kali. Sesi aktif pengguna otomatis berakhir.',
+        ], 'Password pengguna berhasil direset');
+    }
+
+    /**
      * Bulk update user status
      */
     public function bulkUpdateUserStatus(Request $request): JsonResponse

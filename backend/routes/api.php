@@ -141,6 +141,7 @@ Route::prefix('v1')->group(function () {
             Route::post('/users', [AdminController::class, 'storeUser']);
             Route::put('/users/{id}', [AdminController::class, 'updateUser']);
             Route::patch('/users/{id}/status', [AdminController::class, 'updateUserStatus']);
+            Route::post('/users/{id}/reset-password', [AdminController::class, 'resetUserPassword']);
             Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
             Route::get('/analytics', [AdminController::class, 'analytics']);
 

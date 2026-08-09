@@ -3,6 +3,7 @@ import {
   BookOpen,
   Copy,
   Download,
+  KeyRound,
   Loader2,
   Pencil,
   Plus,
@@ -124,6 +125,12 @@ export default function TeachersManagementPage() {
   } | null>(null);
   const [teacherToDelete, setTeacherToDelete] = useState<Teacher | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [teacherToReset, setTeacherToReset] = useState<Teacher | null>(null);
+  const [resetting, setResetting] = useState(false);
+  const [resetCredential, setResetCredential] = useState<{
+    email: string;
+    password: string;
+  } | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [previewing, setPreviewing] = useState(false);
@@ -260,6 +267,48 @@ export default function TeachersManagementPage() {
     } finally {
       setDeleting(false);
     }
+  };
+
+  const resetTeacherPassword = async () => {
+    if (!teacherToReset) return;
+    setResetting(true);
+    try {
+      const response = await api.post(
+        `/admin/users/${teacherToReset.id}/reset-password`,
+      );
+      const data = response.data?.data;
+      const nextCredential = {
+        email: data?.email || teacherToReset.email,
+        password: data?.new_password || "",
+      };
+      setTeacherToReset(null);
+      setResetCredential(nextCredential);
+      toast({
+        title: "Password direset",
+        description: "Sesi login guru saat ini otomatis berakhir.",
+      });
+    } catch (error: any) {
+      toast({
+        title: "Gagal mereset password",
+        description: error?.getFirstError?.() || error?.message,
+        variant: "destructive",
+      });
+    } finally {
+      setResetting(false);
+    }
+  };
+
+  const downloadResetCredential = () => {
+    if (!resetCredential) return;
+    const content = `email,password_baru\n"${resetCredential.email}","${resetCredential.password}"\n`;
+    const url = URL.createObjectURL(
+      new Blob([content], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `password-baru-${resetCredential.email}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   const downloadImportTemplate = async (format: "xlsx" | "csv") => {
@@ -499,6 +548,14 @@ export default function TeachersManagementPage() {
                           >
                             <Pencil className="mr-2 h-4 w-4" />
                             Edit
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            title="Reset password"
+                            onClick={() => setTeacherToReset(teacher)}
+                          >
+                            <KeyRound className="h-4 w-4" />
                           </Button>
                           <Button
                             size="icon"
@@ -774,6 +831,67 @@ export default function TeachersManagementPage() {
         busy={deleting}
         onConfirm={deleteTeacher}
       />
+
+      <ConfirmActionDialog
+        open={Boolean(teacherToReset)}
+        onOpenChange={(open) => !open && !resetting && setTeacherToReset(null)}
+        title={`Reset password ${teacherToReset?.name || "guru"}?`}
+        description="Password lama langsung tidak berlaku dan sesi login guru saat ini otomatis berakhir. Password baru hanya ditampilkan satu kali setelah ini."
+        confirmLabel="Reset Password"
+        destructive
+        busy={resetting}
+        onConfirm={resetTeacherPassword}
+      />
+
+      <Dialog
+        open={Boolean(resetCredential)}
+        onOpenChange={(open) => !open && setResetCredential(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Password baru dibuat</DialogTitle>
+            <DialogDescription>
+              Password ini hanya ditampilkan satu kali.
+            </DialogDescription>
+          </DialogHeader>
+          {resetCredential && (
+            <div className="space-y-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
+              <code className="block rounded bg-background p-3 text-sm">
+                {resetCredential.email}
+                <br />
+                {resetCredential.password}
+              </code>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    navigator.clipboard.writeText(
+                      `${resetCredential.email}\n${resetCredential.password}`,
+                    )
+                  }
+                >
+                  <Copy className="mr-2 h-4 w-4" />
+                  Salin
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={downloadResetCredential}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Unduh CSV
+                </Button>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button onClick={() => setResetCredential(null)}>Selesai</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
