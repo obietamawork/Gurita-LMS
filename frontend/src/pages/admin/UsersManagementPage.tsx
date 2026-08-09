@@ -172,6 +172,9 @@ export default function UsersManagementPage() {
   const { toast } = useToast();
   const [students, setStudents] = useState<StudentUser[]>([]);
   const [classrooms, setClassrooms] = useState<ClassroomOption[]>([]);
+  const [assignableClassrooms, setAssignableClassrooms] = useState<
+    ClassroomOption[]
+  >([]);
   const [departments, setDepartments] = useState<DepartmentOption[]>([]);
   const [gradeLevels, setGradeLevels] = useState<GradeLevelOption[]>([]);
   const [loading, setLoading] = useState(true);
@@ -248,7 +251,7 @@ export default function UsersManagementPage() {
 
   const loadFilterOptions = async () => {
     try {
-      const [classroomResponse, departmentResponse, gradeResponse] =
+      const [classroomResponse, assignableResponse, departmentResponse, gradeResponse] =
         await Promise.all([
           // Filters need every classroom a student could be in, not just
           // ones in the currently-active academic year (a filter's job is
@@ -256,12 +259,22 @@ export default function UsersManagementPage() {
           api.get("/admin/classrooms", {
             params: { active_only: false, all_years: true },
           }),
+          // The Tambah/Edit Siswa dialog, by contrast, may only assign a
+          // student into a classroom of the current active academic year —
+          // the backend rejects anything else — so it needs the default,
+          // active-year-only list, not the broad one above.
+          api.get("/admin/classrooms"),
           api.get("/admin/departments"),
           api.get("/admin/grade-levels"),
         ]);
       setClassrooms(
         Array.isArray(classroomResponse.data?.data)
           ? classroomResponse.data.data
+          : [],
+      );
+      setAssignableClassrooms(
+        Array.isArray(assignableResponse.data?.data)
+          ? assignableResponse.data.data
           : [],
       );
       setDepartments(
@@ -1055,7 +1068,7 @@ export default function UsersManagementPage() {
                   <SelectValue placeholder="Pilih kelas aktif" />
                 </SelectTrigger>
                 <SelectContent>
-                  {classrooms.map((classroom) => (
+                  {assignableClassrooms.map((classroom) => (
                     <SelectItem key={classroom.id} value={classroom.id}>
                       {classroom.full_name} ({classroom.students_count}/
                       {classroom.capacity})
