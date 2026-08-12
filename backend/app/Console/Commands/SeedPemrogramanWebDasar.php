@@ -346,17 +346,11 @@ class SeedPemrogramanWebDasar extends Command
             ]
         );
 
-        // Point the quiz lesson straight at its quiz via `resources.quiz_id`
-        // so the frontend links directly to /learn/{course}/quiz/{quizId}.
-        // The alternative (the lesson's "bootstrap" endpoint) only
-        // materializes quizzes authored through resources.quiz_questions and
-        // would reject an already-fully-built quiz like this one.
-        $quizLesson->update(['resources' => ['quiz_id' => $quiz->id]]);
-
         // Replace questions wholesale on every run (mirrors the pattern
         // already used by QuizController when questions are re-imported) so
         // re-running the command can't accumulate duplicate questions.
         Question::where('quiz_id', $quiz->id)->delete();
+        $questionsForResources = [];
         foreach ($quizSpec['questions'] as $qIndex => $q) {
             Question::create([
                 'quiz_id' => $quiz->id,
@@ -368,7 +362,39 @@ class SeedPemrogramanWebDasar extends Command
                 'points' => 20,
                 'order' => $qIndex + 1,
             ]);
+
+            // Same shape teachers get when authoring a quiz lesson through
+            // Edit Course (EditCoursePage.tsx `quiz_questions`/QuizController
+            // `ensureQuizFromLesson`), so this quiz reads/writes exactly like
+            // a browser-authored one instead of looking empty in the editor.
+            $questionsForResources[] = [
+                'type' => 'multiple_choice',
+                'question' => $q['question'],
+                'explanation' => $q['explanation'] ?? null,
+                'options' => $q['options'],
+                'correct_answer' => $q['correct_answer'],
+                'points' => 20,
+            ];
         }
+
+        // Store both the native draft format (quiz_questions/quiz_settings —
+        // what the Edit Course UI reads and, on save, wholesale-overwrites
+        // `resources` with) AND quiz_id (what lets the frontend link
+        // directly to /learn/{course}/quiz/{quizId} without an extra
+        // "bootstrap" click). If a teacher edits+saves this quiz later,
+        // `resources.quiz_id` gets dropped by that overwrite, but the
+        // lesson's "Mulai Kuis (Tersimpan)" bootstrap button self-heals: it
+        // calls QuizController::ensureQuizFromLesson, which finds this same
+        // Quiz row by lesson_id and rebuilds its Question rows from
+        // resources.quiz_questions — the edited content the teacher just
+        // saved.
+        $quizLesson->update([
+            'resources' => [
+                'quiz_id' => $quiz->id,
+                'quiz_questions' => $questionsForResources,
+                'quiz_settings' => ['max_attempts' => 1],
+            ],
+        ]);
 
         $assignmentTitle = null;
         if (! empty($spec['assignment'])) {
@@ -385,6 +411,8 @@ class SeedPemrogramanWebDasar extends Command
                 ]
             );
 
+            $dueDate = now()->addDays(7);
+
             $assignment = Assignment::updateOrCreate(
                 ['lesson_id' => $assignmentLesson->id],
                 [
@@ -392,7 +420,7 @@ class SeedPemrogramanWebDasar extends Command
                     'description' => $assignmentSpec['description'],
                     'instructions' => $assignmentSpec['instructions'],
                     'max_score' => 100,
-                    'due_date' => now()->addDays(7),
+                    'due_date' => $dueDate,
                     'allow_late_submission' => false,
                     'allowed_file_types' => ['zip'],
                     'max_file_size_mb' => 20,
@@ -401,6 +429,28 @@ class SeedPemrogramanWebDasar extends Command
                 ]
             );
             $assignmentTitle = $assignment->title;
+
+            // Same shape Edit Course's assignment tab reads via
+            // resources.assignment_data (EditCoursePage.tsx). Note this is
+            // display-only: unlike quizzes there is no sync-back path for
+            // assignments (no AssignmentController, and
+            // LessonController::getOrCreateLessonAssignment only creates
+            // once and never re-reads resources for an existing row), so
+            // editing these fields in Edit Course and saving will NOT
+            // actually change the live Assignment settings. Flagged here
+            // rather than silently left inconsistent.
+            $assignmentLesson->update([
+                'resources' => [
+                    'assignment_data' => [
+                        'instructions' => $assignmentSpec['instructions'],
+                        'max_score' => 100,
+                        'due_date' => $dueDate->toIso8601String(),
+                        'allow_late' => false,
+                        'max_file_size' => 20,
+                        'file_types' => ['zip'],
+                    ],
+                ],
+            ]);
         }
 
         return [
