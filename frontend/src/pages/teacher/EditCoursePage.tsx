@@ -110,6 +110,15 @@ export default function EditCoursePage() {
   const [lessonEditorOpen, setLessonEditorOpen] = useState(false);
   const [editingLesson, setEditingLesson] = useState<Lesson | null>(null);
   const [editingModuleId, setEditingModuleId] = useState<string>("");
+
+  // Drag-to-reorder state
+  const [draggedModuleIndex, setDraggedModuleIndex] = useState<number | null>(
+    null,
+  );
+  const [draggedLesson, setDraggedLesson] = useState<{
+    moduleIndex: number;
+    lessonIndex: number;
+  } | null>(null);
   const pendingSaveRef = useRef(false);
   const isSavingRef = useRef(false);
   const thumbnailInputRef = useRef<HTMLInputElement>(null);
@@ -516,6 +525,38 @@ export default function EditCoursePage() {
       ...course,
       modules: course.modules.filter((_, i) => i !== index),
     });
+  };
+
+  const moveModule = (fromIndex: number, toIndex: number) => {
+    if (!course || fromIndex === toIndex) return;
+    setHasModuleChanges(true);
+    const modules = [...course.modules];
+    const [moved] = modules.splice(fromIndex, 1);
+    modules.splice(toIndex, 0, moved);
+    setCourse({ ...course, modules });
+    // Schedule auto-save to backend after state update
+    pendingSaveRef.current = true;
+  };
+
+  const moveLesson = (
+    moduleIndex: number,
+    fromLessonIndex: number,
+    toLessonIndex: number,
+  ) => {
+    if (!course || fromLessonIndex === toLessonIndex) return;
+    setHasModuleChanges(true);
+    setCourse({
+      ...course,
+      modules: course.modules.map((m, i) => {
+        if (i !== moduleIndex || !m.lessons) return m;
+        const lessons = [...m.lessons];
+        const [moved] = lessons.splice(fromLessonIndex, 1);
+        lessons.splice(toLessonIndex, 0, moved);
+        return { ...m, lessons };
+      }),
+    });
+    // Schedule auto-save to backend after state update
+    pendingSaveRef.current = true;
   };
 
   const addLesson = (moduleIndex: number) => {
@@ -962,10 +1003,30 @@ export default function EditCoursePage() {
           </div>
 
           {course.modules.map((module, moduleIndex) => (
-            <Card key={module.id}>
+            <Card
+              key={module.id}
+              className={
+                draggedModuleIndex === moduleIndex ? "opacity-50" : undefined
+              }
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                if (
+                  draggedModuleIndex !== null &&
+                  draggedModuleIndex !== moduleIndex
+                ) {
+                  moveModule(draggedModuleIndex, moduleIndex);
+                }
+                setDraggedModuleIndex(null);
+              }}
+            >
               <CardHeader>
                 <div className="flex items-start gap-3">
-                  <div className="cursor-move text-muted-foreground mt-2">
+                  <div
+                    className="cursor-move text-muted-foreground mt-2"
+                    draggable
+                    onDragStart={() => setDraggedModuleIndex(moduleIndex)}
+                    onDragEnd={() => setDraggedModuleIndex(null)}
+                  >
                     <GripVertical className="h-5 w-5" />
                   </div>
                   <div className="flex-1 space-y-3">
@@ -1074,9 +1135,38 @@ export default function EditCoursePage() {
                       {module.lessons.map((lesson, lessonIndex) => (
                         <div
                           key={lesson.id}
-                          className="flex items-center gap-2 p-3 border rounded-md hover:bg-muted/50 transition-colors"
+                          className={`flex items-center gap-2 p-3 border rounded-md hover:bg-muted/50 transition-colors ${
+                            draggedLesson?.moduleIndex === moduleIndex &&
+                            draggedLesson?.lessonIndex === lessonIndex
+                              ? "opacity-50"
+                              : ""
+                          }`}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={() => {
+                            if (
+                              draggedLesson &&
+                              draggedLesson.moduleIndex === moduleIndex &&
+                              draggedLesson.lessonIndex !== lessonIndex
+                            ) {
+                              moveLesson(
+                                moduleIndex,
+                                draggedLesson.lessonIndex,
+                                lessonIndex,
+                              );
+                            }
+                            setDraggedLesson(null);
+                          }}
                         >
-                          <GripVertical className="h-4 w-4 text-muted-foreground cursor-move" />
+                          <span
+                            className="cursor-move"
+                            draggable
+                            onDragStart={() =>
+                              setDraggedLesson({ moduleIndex, lessonIndex })
+                            }
+                            onDragEnd={() => setDraggedLesson(null)}
+                          >
+                            <GripVertical className="h-4 w-4 text-muted-foreground" />
+                          </span>
                           <div className="flex items-center gap-2 flex-1 min-w-0">
                             {getContentIcon(lesson.content_type)}
                             <div className="flex-1 min-w-0">
