@@ -302,9 +302,37 @@ class SeedPemrogramanWebDasar extends Command
             ]
         );
 
+        // Safety net for a prior buggy run of this command that attached the
+        // Quiz/Assignment directly to this materi (type='text') lesson: the
+        // frontend only renders the quiz/assignment UI when the LESSON's own
+        // `type` is 'quiz'/'assignment' (see LessonPage.tsx), so a Quiz or
+        // Assignment row hanging off a type='text' lesson is invisible to
+        // students no matter how it's linked in the database. Clean up any
+        // such stale rows before creating the correctly-typed sibling
+        // lessons below.
+        $staleQuiz = Quiz::where('lesson_id', $lesson->id)->first();
+        if ($staleQuiz) {
+            Question::where('quiz_id', $staleQuiz->id)->delete();
+            $staleQuiz->delete();
+        }
+        Assignment::where('lesson_id', $lesson->id)->delete();
+
         $quizSpec = $spec['quiz'];
+        $quizLesson = Lesson::updateOrCreate(
+            ['module_id' => $module->id, 'title' => $quizSpec['title']],
+            [
+                'description' => $quizSpec['description'],
+                'type' => 'quiz',
+                'content' => $quizSpec['instructions'],
+                'duration_minutes' => 10,
+                'order' => 2,
+                'is_published' => true,
+                'is_free_preview' => false,
+            ]
+        );
+
         $quiz = Quiz::updateOrCreate(
-            ['lesson_id' => $lesson->id],
+            ['lesson_id' => $quizLesson->id],
             [
                 'title' => $quizSpec['title'],
                 'description' => $quizSpec['description'],
@@ -317,6 +345,13 @@ class SeedPemrogramanWebDasar extends Command
                 'is_published' => true,
             ]
         );
+
+        // Point the quiz lesson straight at its quiz via `resources.quiz_id`
+        // so the frontend links directly to /learn/{course}/quiz/{quizId}.
+        // The alternative (the lesson's "bootstrap" endpoint) only
+        // materializes quizzes authored through resources.quiz_questions and
+        // would reject an already-fully-built quiz like this one.
+        $quizLesson->update(['resources' => ['quiz_id' => $quiz->id]]);
 
         // Replace questions wholesale on every run (mirrors the pattern
         // already used by QuizController when questions are re-imported) so
@@ -338,8 +373,20 @@ class SeedPemrogramanWebDasar extends Command
         $assignmentTitle = null;
         if (! empty($spec['assignment'])) {
             $assignmentSpec = $spec['assignment'];
+            $assignmentLesson = Lesson::updateOrCreate(
+                ['module_id' => $module->id, 'title' => $assignmentSpec['title']],
+                [
+                    'description' => $assignmentSpec['description'],
+                    'type' => 'assignment',
+                    'content' => $assignmentSpec['instructions'],
+                    'order' => 3,
+                    'is_published' => true,
+                    'is_free_preview' => false,
+                ]
+            );
+
             $assignment = Assignment::updateOrCreate(
-                ['lesson_id' => $lesson->id],
+                ['lesson_id' => $assignmentLesson->id],
                 [
                     'title' => $assignmentSpec['title'],
                     'description' => $assignmentSpec['description'],
