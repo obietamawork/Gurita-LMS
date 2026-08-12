@@ -770,11 +770,13 @@ export default function LessonPage() {
                   </div>
 
                   <p className="text-sm font-medium">Instruksi</p>
-                  <p className="text-sm text-muted-foreground">
-                    {assignmentInfo?.instructions ||
-                      lesson.resources?.assignment_data?.instructions ||
-                      "Kumpulkan tugas sesuai arahan guru."}
-                  </p>
+                  <div className="prose prose-slate prose-sm max-w-none dark:prose-invert text-muted-foreground">
+                    <ReactMarkdown skipHtml>
+                      {assignmentInfo?.instructions ||
+                        lesson.resources?.assignment_data?.instructions ||
+                        "Kumpulkan tugas sesuai arahan guru."}
+                    </ReactMarkdown>
+                  </div>
 
                   <Textarea
                     placeholder="Tulis jawaban tugas Anda di sini..."
