@@ -167,7 +167,7 @@ production `https://gurita.online`).
 | --------- | ------- | ------------------- |
 | Uji Media (dokumen ini) | Kualitas medium: rekayasa perangkat lunak (dari sisi pakai) & komunikasi visual | Ahli media/RPL/UI-UX |
 | `uji-blackbox.md` | Kebenaran fungsional per skenario (login, kuis, tugas, IDS, dsb.) | Peneliti/penguji, disaksikan pembimbing |
-| `uji-pengguna.md` | Penerimaan dan kepuasan pengguna akhir per peran | Admin, guru, siswa, auditor sungguhan |
+| `uji-pengguna.md` | Penerimaan dan kepuasan pengguna akhir | Siswa sungguhan |
 | `docs/SECURITY.md` + evidence IDS | Ketahanan keamanan teknis | Pengujian otomatis/terukur |
 
 ### Penyimpanan Hasil

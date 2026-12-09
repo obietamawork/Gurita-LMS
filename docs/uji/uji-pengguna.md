@@ -1,73 +1,145 @@
-# Uji Pengguna
+# INSTRUMEN UJI PENGGUNA (SISWA)
 
-## Tujuan dan Batasan
+**[JUDUL SKRIPSI ANDA — isi sesuai judul resmi]**
 
-Uji pengguna mengukur penerimaan dan kepuasan pengguna akhir terhadap Gurita
-LMS setelah fitur dinyatakan lulus Uji Blackbox (`uji-blackbox.md`). Ini
-mengukur persepsi pengguna (mudah dipakai, sesuai kebutuhan), bukan menguji
-ulang kebenaran fungsional — jika responden melaporkan fitur tidak berjalan,
-catat sebagai temuan dan verifikasi lewat Uji Blackbox, bukan lewat kuisioner
-ini.
+**Studi Kasus: Gurita LMS — Platform Pembelajaran Digital SMK Negeri 1 Sragen**
 
-Responden mencakup keempat role: admin, teacher, student, auditor. Setiap
-role menjawab indikator yang sama (USE Questionnaire) tetapi dalam konteks
-tugas yang relevan dengan role mereka.
+Responden: Siswa
 
-## Responden
+---
 
-Ambil sampel yang merepresentasikan populasi riil sekolah untuk tiap role
-(mis. beberapa kelas berbeda tingkat/konsentrasi untuk student, seluruh atau
-sebagian besar guru aktif untuk teacher, admin dan auditor yang benar-benar
-akan mengoperasikan sistem). Catat jumlah responden per role beserta tanggal
-pengisian.
+## A. Identitas Responden
 
-## Instrumen
+| | |
+| --- | --- |
+| Nama Lengkap | |
+| Kelas | |
+| Jurusan/Konsentrasi | |
+| Tanggal Pengisian | |
 
-Skala Likert 1–5, diadaptasi dari USE Questionnaire (Usefulness, Ease of Use,
-Ease of Learning, Satisfaction). Kriteria penilaian mengikuti skala yang sama
-dengan `uji-media.md` agar konsisten dan dapat direkap bersama secara metodologis:
+## B. Tujuan dan Batasan
 
-| Skor | Kategori | Kriteria |
-| ---- | -------- | -------- |
-| 1 | Sangat Tidak Setuju (STS) | Responden sama sekali tidak merasakan pernyataan tersebut berlaku pada pengalamannya menggunakan sistem. |
-| 2 | Tidak Setuju (TS) | Pernyataan tersebut sebagian besar tidak sesuai dengan pengalaman responden. |
-| 3 | Ragu-ragu (RG) | Responden merasa netral atau belum yakin terhadap pernyataan tersebut. |
-| 4 | Setuju (S) | Pernyataan tersebut sesuai dengan pengalaman responden. |
-| 5 | Sangat Setuju (SS) | Pernyataan tersebut sangat sesuai dengan pengalaman responden. |
+Kuisioner ini mengukur penerimaan dan kepuasan **siswa** terhadap Gurita LMS
+setelah fitur dinyatakan lulus Uji Blackbox (`uji-blackbox.md`). Yang dinilai
+adalah persepsi siswa (mudah dipakai, bermanfaat, sesuai kebutuhan belajar
+sehari-hari) — **bukan** menguji ulang kebenaran fungsional sistem. Jika ada
+siswa yang melaporkan fitur tidak berjalan/error, catat sebagai temuan
+terpisah dan verifikasi lewat Uji Blackbox, bukan lewat skor kuisioner ini.
 
-| No | Aspek | Pernyataan | STS (1) | TS (2) | RG (3) | S (4) | SS (5) |
-| -- | ----- | ---------- | :-: | :-: | :-: | :-: | :-: |
-| 1  | Usefulness | Sistem membantu saya menyelesaikan tugas saya di sekolah lebih efektif | | | | | |
-| 2  | Usefulness | Fitur yang tersedia sesuai dengan kebutuhan peran saya | | | | | |
-| 3  | Ease of Use | Saya bisa menggunakan sistem tanpa kesulitan berarti | | | | | |
-| 4  | Ease of Use | Alur kerja (mis. mengumpulkan tugas, menilai, mengelola data) terasa sederhana | | | | | |
-| 5  | Ease of Learning | Saya bisa mempelajari cara pakai sistem dengan cepat tanpa pelatihan formal | | | | | |
-| 6  | Ease of Learning | Saya mudah mengingat cara menggunakan fitur setelah tidak membukanya beberapa waktu | | | | | |
-| 7  | Satisfaction | Saya puas dengan tampilan dan kenyamanan penggunaan sistem | | | | | |
-| 8  | Satisfaction | Saya akan merekomendasikan sistem ini untuk terus dipakai di sekolah | | | | | |
-| | | **Jumlah Skor** | | | | | |
+Instrumen ini **khusus untuk siswa**. Role lain (admin, guru, auditor)
+divalidasi lewat instrumen terpisah — lihat tabel perbandingan di bagian F.
 
-## Contoh Konteks Pernyataan per Role
+## C. Petunjuk Pengisian
 
-Gunakan pernyataan di atas apa adanya, atau sesuaikan konteksnya bila
-diperlukan agar responden memahami cakupan tugasnya:
+1. Isi kuisioner ini setelah kamu benar-benar menggunakan Gurita LMS untuk
+   belajar, minimal mencakup: masuk (login), dashboard siswa, melihat daftar
+   kursus/kelas yang diikuti ("Kelas Saya"), membuka materi (teks/dokumen/
+   video), mengerjakan minimal satu kuis, mengerjakan minimal satu tugas, dan
+   mencoba Asisten Belajar AI.
+2. Beri tanda centang (✓) pada kolom skor 1–5 sesuai pengalamanmu memakai
+   sistem. Tidak ada jawaban benar atau salah — isi sesuai apa yang kamu
+   rasakan.
+3. Tuliskan saran atau keluhan pada kolom komentar di setiap baris (bila
+   ada), dan/atau pada kolom saran umum di akhir lembar.
+4. Kriteria penilaian setiap skor:
 
-- **Admin**: kelola pengguna, struktur akademik, import siswa, audit log.
-- **Teacher**: buat kursus/kuis/tugas, menilai lewat Review Center.
-- **Student**: mengikuti lesson, mengerjakan kuis dan tugas, memantau progres.
-- **Auditor**: memantau IDS Center, menindaklanjuti alert, meninjau log keamanan.
+   | Skor | Kategori | Kriteria |
+   | ---- | -------- | -------- |
+   | 1 | Sangat Tidak Setuju (STS) | Aku sama sekali tidak merasakan pernyataan ini sesuai pengalamanku. |
+   | 2 | Tidak Setuju (TS) | Pernyataan ini sebagian besar tidak sesuai dengan pengalamanku. |
+   | 3 | Ragu-ragu (RG) | Aku merasa netral atau belum yakin dengan pernyataan ini. |
+   | 4 | Setuju (S) | Pernyataan ini sesuai dengan pengalamanku. |
+   | 5 | Sangat Setuju (SS) | Pernyataan ini sangat sesuai dengan pengalamanku. |
 
-## Perhitungan Kelayakan
+## D. Kisi-Kisi Instrumen
+
+Instrumen diadaptasi dari USE Questionnaire (Lund, 2001) — empat aspek:
+**Usefulness**, **Ease of Use**, **Ease of Learning**, **Satisfaction** —
+dikontekstualkan pada alur belajar siswa: kursus, materi (teks/dokumen/
+video), kuis, tugas, pemantauan progres ("Kelas Saya"), dan Asisten Belajar
+AI.
+
+| No | Aspek | No. Item | Indikator |
+| -- | ----- | -------- | --------- |
+| 1 | Usefulness | 1 | Sistem membantu mengikuti pelajaran dan mengerjakan tugas sekolah lebih mudah |
+|   |  | 2 | Fitur yang tersedia (materi, kuis, tugas, progres belajar) sesuai kebutuhan belajar siswa |
+|   |  | 3 | Asisten Belajar AI membantu memahami materi atau menjawab pertanyaan seputar pelajaran |
+| 2 | Ease of Use | 4 | Membuka kursus dan materi (teks, dokumen, video) mudah dilakukan tanpa kesulitan |
+|   |  | 5 | Mengerjakan dan mengumpulkan kuis mudah dilakukan |
+|   |  | 6 | Mengerjakan dan mengumpulkan tugas (termasuk unggah berkas) mudah dilakukan |
+|   |  | 7 | Memantau progres belajar (kursus diikuti, nilai, status tugas) lewat menu "Kelas Saya" mudah dilakukan |
+| 3 | Ease of Learning | 8 | Cara memakai sistem bisa dipelajari dengan cepat tanpa perlu diajari ulang |
+|   |  | 9 | Cara menggunakan fitur (membuka materi, mengerjakan kuis/tugas) mudah diingat walau sudah lama tidak membuka sistem |
+| 4 | Satisfaction | 10 | Tampilan sistem nyaman dilihat dan digunakan |
+|   |  | 11 | Tidak ditemukan error/gangguan yang berarti selama menggunakan sistem |
+|   |  | 12 | Lebih puas belajar dengan sistem ini dibanding cara sebelumnya (mis. hanya WhatsApp/kertas) |
+|   |  | 13 | Ingin sistem ini terus dipakai di sekolah |
+
+Instrumen ini secara sengaja **tidak** menilai kebenaran fungsional mendalam
+(mis. akurasi jawaban Asisten Belajar AI, ketepatan penilaian otomatis kuis)
+maupun kualitas media/komunikasi visual secara ahli — dua hal tersebut sudah
+divalidasi terpisah lewat Uji Blackbox dan Uji Media.
+
+## E. Lembar Penilaian
+
+| No | Indikator | STS (1) | TS (2) | RG (3) | S (4) | SS (5) | Catatan |
+| -- | --------- | :-: | :-: | :-: | :-: | :-: | --- |
+| 1 | Sistem membantu mengikuti pelajaran dan mengerjakan tugas sekolah lebih mudah | | | | | | |
+| 2 | Fitur yang tersedia sesuai kebutuhan belajar saya | | | | | | |
+| 3 | Asisten Belajar AI membantu memahami materi/menjawab pertanyaan seputar pelajaran | | | | | | |
+| 4 | Membuka kursus dan materi (teks, dokumen, video) mudah dilakukan | | | | | | |
+| 5 | Mengerjakan dan mengumpulkan kuis mudah dilakukan | | | | | | |
+| 6 | Mengerjakan dan mengumpulkan tugas (termasuk unggah berkas) mudah dilakukan | | | | | | |
+| 7 | Memantau progres belajar lewat "Kelas Saya" mudah dilakukan | | | | | | |
+| 8 | Cara memakai sistem bisa dipelajari dengan cepat tanpa diajari ulang | | | | | | |
+| 9 | Cara menggunakan fitur mudah diingat walau sudah lama tidak membuka sistem | | | | | | |
+| 10 | Tampilan sistem nyaman dilihat dan digunakan | | | | | | |
+| 11 | Tidak ditemukan error/gangguan yang berarti selama menggunakan sistem | | | | | | |
+| 12 | Lebih puas belajar dengan sistem ini dibanding cara sebelumnya | | | | | | |
+| 13 | Ingin sistem ini terus dipakai di sekolah | | | | | | |
+| | **Jumlah Skor** | | | | | | |
+
+**Saran/Masukan Secara Umum:**
+
+______________________________________________________________________
+
+______________________________________________________________________
+
+______________________________________________________________________
+
+<br>
+
+<div align="right">
+
+Sragen, ......................... 2026
+
+Responden,
+
+<br><br><br>
+
+(......................................)
+
+</div>
+
+---
+
+## F. Catatan untuk Peneliti (tidak termasuk lembar cetak responden)
+
+### Ketentuan Responden
+
+Ambil sampel siswa yang merepresentasikan populasi riil sekolah — beberapa
+kelas berbeda tingkat/jurusan (bukan hanya satu kelas), sudah benar-benar
+memakai sistem untuk belajar (bukan sekadar login sekali). Catat jumlah
+responden beserta tanggal pengisian.
+
+### Perhitungan Persentase Kelayakan
 
 ```text
 Persentase Kelayakan = (Total Skor / Skor Maksimal) x 100%
-Skor Maksimal = Jumlah Pernyataan x 5 x Jumlah Responden
+Skor Maksimal = 13 Indikator x 5 x Jumlah Responden
 ```
 
-Hitung juga per role secara terpisah untuk melihat apakah ada role dengan
-penerimaan jauh lebih rendah dari role lain, selain skor gabungan.
-
-Skala interpretasi sama dengan Uji Media:
+### Skala Interpretasi (Riduwan, 2013; Sugiyono, 2015)
 
 | Rentang | Kategori |
 | ------- | -------- |
@@ -77,14 +149,28 @@ Skala interpretasi sama dengan Uji Media:
 | 61–80%  | Layak |
 | 81–100% | Sangat Layak |
 
-## Kriteria Kelulusan
+### Kriteria Kelulusan
 
-Sesuai target di `README.md`: minimal 61% ("Layak") secara gabungan. Role
-dengan skor di bawah target didalami lebih lanjut (wawancara singkat atau
-kolom komentar terbuka) untuk menemukan penyebabnya sebelum revisi.
+Sesuai target di `README.md`: minimal **61% ("Layak")**. Jika hasil di bawah
+ambang tersebut, dalami penyebabnya lewat kolom komentar terbuka atau
+wawancara singkat ke beberapa siswa dengan skor rendah, sebelum revisi.
+Perhatikan juga aspek (Usefulness/Ease of Use/Ease of Learning/Satisfaction)
+mana yang paling rendah — ini menunjukkan area perbaikan yang lebih spesifik
+daripada skor gabungan saja.
 
-## Penyimpanan Hasil
+### Perbedaan dengan Instrumen Lain
 
-Simpan data mentah kuisioner (CSV/Excel dari Google Form atau sejenis) dan
-rekap skor per role di `docs/uji/hasil/uji-pengguna_<tanggal>.csv` dan
+| Instrumen | Menilai | Siapa yang mengisi |
+| --------- | ------- | ------------------- |
+| `uji-media.md` | Kualitas medium: rekayasa perangkat lunak (dari sisi pakai) & komunikasi visual | Ahli media/RPL/UI-UX |
+| `uji-blackbox.md` | Kebenaran fungsional per skenario (login, kuis, tugas, IDS, dsb.) | Peneliti/penguji, disaksikan pembimbing |
+| Uji Pengguna (dokumen ini) | Penerimaan dan kepuasan pengguna akhir | Siswa sungguhan |
+| `uji-auditor-usefulness.md` | Efek saran AI terhadap kualitas keputusan auditor | Auditor sungguhan |
+| `docs/SECURITY.md` + evidence IDS | Ketahanan keamanan teknis | Pengujian otomatis/terukur |
+
+### Penyimpanan Hasil
+
+Simpan data mentah kuisioner (CSV/Excel dari Google Form atau sejenis, atau
+scan/foto lembar cetak yang sudah diisi) di
+`docs/uji/hasil/uji-pengguna_<tanggal>.csv` dan rekap skor di
 `docs/uji/hasil/uji-pengguna-rekap.md`.
