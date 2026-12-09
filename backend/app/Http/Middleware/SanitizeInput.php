@@ -22,7 +22,7 @@ class SanitizeInput
    */
   public function handle(Request $request, Closure $next): Response
   {
-    // Fields that should allow HTML content
+    // Fields that should allow sanitized HTML content.
     $htmlAllowedFields = [
       'content',
       'description',
@@ -61,6 +61,13 @@ class SanitizeInput
       'options',
       'quiz_questions',
     ];
+
+    // Lesson content is Markdown. Preserve its source symbols so inline and
+    // fenced HTML examples survive storage; LessonPage renders it with raw
+    // HTML disabled. Keep generic `content` fields on the HTML sanitizer.
+    if ($request->is('api/v1/modules/*/lessons', 'api/v1/modules/*/lessons/*')) {
+      $plainTextFields[] = 'content';
+    }
 
     $input = $request->all();
     $sanitized = $this->sanitizeArray($input, $htmlAllowedFields, $skipFields, $plainTextFields);

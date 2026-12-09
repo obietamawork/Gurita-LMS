@@ -19,7 +19,7 @@ Top 10 for LLM Applications.
 | Authentication | JWT via httpOnly SameSite=Strict cookie, expiry/blacklist, login throttling, per-request account-status re-validation | Browser bearer-token P0 and stale-session-on-ban gap both resolved and deployed to production 2026-08-07 (were: localStorage/JS-readable token; status checked only at login, not per request) |
 | Privileged access | Admin/auditor 2FA challenge plus step-up setup policy; teacher 2FA remains optional | Unconfigured required-role users may read their dashboard; privileged writes remain blocked until setup |
 | Authorization | Role middleware and controller ownership checks | Strong baseline; broader object-level testing remains |
-| Input/output | Validation, threat signatures, Markdown without raw HTML | Remaining HTML authoring paths need an allowlist contract |
+| Input/output | Validation, threat signatures, lesson Markdown source preserved for code examples and rendered with raw HTML disabled | Remaining HTML authoring paths need an allowlist contract |
 | IDS/audit | Alerts, occurrence counts, action logs, checksum exports, DB-role-enforced append-only audit schema | Retention now runs via a separate admin connection (item 10); operational proof over time still accrues |
 | AI safety | Moderation, model-aware cache, poisoned-log prompt, fallback | Advisory only; never claim universal injection resistance |
 | Supply chain | Lockfiles, SBOMs, image scans, pinned images | Upstream infrastructure findings remain tracked |
