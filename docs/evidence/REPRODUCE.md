@@ -181,16 +181,19 @@ pwsh scripts/build-asvs-5-traceability.ps1
   (`$expectedSha256 = "6124DBA176DC..."`) and the script refuses to run if
   the CSV on disk doesn't match, so this is the strongest-reproducibility
   artifact in the package.
-- **Expected output:** 345 total requirements; 91 verified, 47 partial, 79
+- **Expected output:** 345 total requirements; 92 verified, 47 partial, 79
   not applicable, 35 explicit gaps, 3 implemented-unverified, 89
-  `not_assessed` (256/345 = 74% assessed, unchanged from 2026-08-07 - this
-  pass fixed 4 existing gaps rather than assessing new requirements; all 70
-  Level-1 requirements have an explicit status, and most of Level-2 does
-  too - remaining `not_assessed` is mostly Level-3).
-- **Canonical artifact:** `asvs-5-traceability/asvs-5-traceability_20260808_025141.json`
-  (supersedes the 2026-08-07 artifact; this pass closed V6.2.10, V1.3.5,
-  V7.4.5, and V16.4.2 after fixing each in code)
-- **SHA-256:** `e7b6e84e358c6132dd2b77820bbef04ffb00d757d8d12bccf2ee31a7501db112`
+  `not_assessed` (256/345 = 74% assessed; all 70 Level-1 requirements have
+  an explicit status, and most of Level-2 does too - remaining
+  `not_assessed` is mostly Level-3).
+- **Canonical artifact:** `asvs-5-traceability/asvs-5-traceability_20260809_185023.json`
+  (supersedes the 2026-08-08 artifact; this pass closed V1.5.1 (XXE) after
+  an empirical test — `backend/tests/Unit/SpreadsheetImportXxeTest.php` —
+  confirmed PhpSpreadsheet's `XmlScanner` rejects a crafted XXE payload
+  fed through `TeacherSpreadsheetImportService`/`StudentSpreadsheetImportService`
+  before any external entity is resolved, moving it from
+  `not_applicable_pending_review` to `verified`)
+- **SHA-256:** `e436b3e7f4df4801c9261c2e08d8a9ab81dde4b14b745ef50d635acd377e0112`
 
 ### 9. Exceptional-condition security experiment
 
@@ -248,6 +251,27 @@ runs to track the current doc layout — not because of any run-to-run
 randomness. No score, status, or count differed. The rerun output was deleted
 after verification (matches `docs/evidence/README.md`'s "repeated smoke
 snapshots are scratch data" rule); this paragraph is the record of it.
+
+**Performed on this session (2026-08-09):** V1.5.1 (XXE / unsafe
+deserialization, previously `not_applicable_pending_review`) was closed with
+an empirical test rather than a code-reading inference. A new test,
+`backend/tests/Unit/SpreadsheetImportXxeTest.php`, crafts a minimal `.xlsx`
+(hand-built via `ZipArchive`) carrying a classic
+`<!DOCTYPE foo [ <!ENTITY xxe SYSTEM "file:///etc/passwd"> ]>` payload — once
+in the worksheet XML, once in `_rels/.rels` — and feeds it to
+`TeacherSpreadsheetImportService::parse()` and
+`StudentSpreadsheetImportService::parse()`, the two code paths that hand
+user-uploaded spreadsheets to `PhpOffice\PhpSpreadsheet\IOFactory`. Run via
+`docker exec gurita-backend php artisan test --filter=SpreadsheetImportXxeTest`
+(4 tests, 8 assertions, all passed): both services reject the payload with a
+`PhpOffice\PhpSpreadsheet\Reader\Exception` naming "ENTITY" before any XML is
+parsed, matching PhpSpreadsheet's `Reader/Security/XmlScanner`, which scans
+every zip part for `<!DOCTYPE` and aborts the load; a benign control `.xlsx`
+built the same way still imports correctly, ruling out the rejection being an
+artifact of a malformed test fixture. `scripts/build-asvs-5-traceability.ps1`
+was updated and rerun to reflect the new `verified` status (count: 91 → 92);
+the new canonical artifact is
+`asvs-5-traceability/asvs-5-traceability_20260809_185023.json`.
 
 **Not performed this session:** a rerun from an actual separate clone, and
 reruns of tables 1-2, 5-7, 9 (require a running Docker stack; tables 3, 4, 7

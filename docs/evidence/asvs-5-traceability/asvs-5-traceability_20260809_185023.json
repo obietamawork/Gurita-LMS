@@ -1,5 +1,5 @@
 ﻿{
-    "generated_at":  "2026-08-08T02:51:41.4690634+07:00",
+    "generated_at":  "2026-08-09T18:50:23.7640278+07:00",
     "standard":  "OWASP ASVS 5.0.0",
     "source":  "external-datasets/owasp-asvs-5.0.0/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv",
     "source_sha256":  "6124DBA176DC563F66363A11AE0C47F9B86B8A4A84C66A793670BD196ED86CD5",
@@ -18,10 +18,6 @@
                                "count":  79
                            },
                            {
-                               "status":  "not_applicable_pending_review",
-                               "count":  1
-                           },
-                           {
                                "status":  "not_assessed",
                                "count":  89
                            },
@@ -31,7 +27,7 @@
                            },
                            {
                                "status":  "verified",
-                               "count":  91
+                               "count":  92
                            }
                        ],
     "chapter_summary":  [
@@ -39,7 +35,7 @@
                                 "chapter":  "Encoding and Sanitization",
                                 "total":  30,
                                 "assessed":  27,
-                                "verified":  9,
+                                "verified":  10,
                                 "gaps":  1
                             },
                             {
@@ -514,11 +510,11 @@
                              "chapter":  "Encoding and Sanitization",
                              "section":  "Safe Deserialization",
                              "requirement":  "Verify that the application configures XML parsers to use a restrictive configuration and that unsafe features such as resolving external entities are disabled to prevent XML eXternal Entity (XXE) attacks.",
-                             "status":  "not_applicable_pending_review",
-                             "implementation":  "No XML application interface is documented.",
-                             "verification":  "Architecture review only.",
-                             "evidence":  "docs/SECURITY.md",
-                             "gap_or_next_action":  "Confirm no XML parser is reachable through uploads or dependencies."
+                             "status":  "verified",
+                             "implementation":  "TeacherSpreadsheetImportService and StudentSpreadsheetImportService pass user-uploaded .xlsx files to PhpOffice/PhpSpreadsheet, which scans every XML part of the archive for DOCTYPE/ENTITY declarations (Reader/Security/XmlScanner) and aborts the load before any external entity can be resolved.",
+                             "verification":  "SpreadsheetImportXxeTest: crafted .xlsx files with an XXE payload in the worksheet XML and in _rels/.rels; both are rejected with a Reader\\Exception before parsing, and a benign control file still imports correctly.",
+                             "evidence":  "backend/tests/Unit/SpreadsheetImportXxeTest.php; backend/vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Reader/Security/XmlScanner.php",
+                             "gap_or_next_action":  ""
                          },
                          {
                              "asvs_id":  "v5.0.0-1.5.2",
